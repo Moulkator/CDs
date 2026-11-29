@@ -1,9 +1,9 @@
 """Types de disques MusicBrainz (Album / EP / Single + Compilation, Live, Remix…) pour le panneau
 « discographie » du site. Le navigateur n'arrive pas toujours à joindre MusicBrainz : le robot le fait ici.
 
-Écrit data/discos-mb.json :
-  {"maj": "AAAA-MM-JJ", "groupes": {"<nom normalisé>": {"mbid": "…", "maj": "AAAA-MM-JJ",
-      "rg": [[titre, date, type principal, "types secondaires séparés par des virgules"], …]}}}
+Écrit un fichier par groupe, data/discos-mb/<nom-normalisé>.json (chargé seulement quand on ouvre ce groupe) :
+  {"mbid": "…", "maj": "AAAA-MM-JJ", "rg": [[titre, date, type principal, "types secondaires", id du release-group], …]}
+plus data/discos-mb/_index.json : {"<nom normalisé>": "AAAA-MM-JJ"} pour savoir qui est à jour.
 
 À chaque passage, on (re)télécharge au plus MAX_PAR_PASSAGE groupes : d'abord ceux jamais vus,
 puis ceux dont la fiche a plus de RAFRAICHIR_JOURS jours (dans la limite de BUDGET_SECONDES).
@@ -17,7 +17,9 @@ from datetime import date, timedelta
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from update_sorties import mb_get, norm, load_json, DATA  # noqa: E402
 
-OUT = os.path.join(DATA, "discos-mb.json")
+DOSSIER = os.path.join(DATA, "discos-mb")
+INDEX = os.path.join(DOSSIER, "_index.json")
+ANCIEN = os.path.join(DATA, "discos-mb.json")
 MAX_PAR_PASSAGE = 400
 BUDGET_SECONDES = 12 * 60   # au premier passage, tout ne tient pas forcément : la suite au passage suivant
 RAFRAICHIR_JOURS = 30
@@ -45,15 +47,17 @@ def main():
         if a.get("mbid"):
             cibles[norm(a.get("groupe"))] = a["mbid"]
 
-    out = load_json(OUT, {"groupes": {}})
-    groupes = out.setdefault("groupes", {})
+    os.makedirs(DOSSIER, exist_ok=True)
+    index = load_json(INDEX, {})
     limite = (TODAY - timedelta(days=RAFRAICHIR_JOURS)).isoformat()
 
+    def fichier(k):
+        return os.path.join(DOSSIER, k.replace(" ", "-") + ".json")
+
     def priorite(k):
-        g = groupes.get(k)
-        if not g or g.get("mbid") != cibles[k]:
+        if k not in index or not os.path.exists(fichier(k)):
             return "0000"
-        return g.get("maj") or "0000"
+        return index[k]
 
     a_faire = [k for k in sorted(cibles, key=priorite) if priorite(k) < limite][:MAX_PAR_PASSAGE]
     print(f"Discographies MusicBrainz : {len(a_faire)} groupe(s) à mettre à jour sur {len(cibles)}")
@@ -65,18 +69,26 @@ def main():
         rgs = release_groups(cibles[k])
         if rgs is None:
             continue
-        groupes[k] = {
+        data = {
             "mbid": cibles[k],
             "maj": TODAY.isoformat(),
             "rg": [[g.get("title") or "", g.get("first-release-date") or "", g.get("primary-type") or "",
-                    ",".join(g.get("secondary-types") or [])] for g in rgs],
+                    ",".join(g.get("secondary-types") or []), g.get("id") or ""] for g in rgs],
         }
-    for k in list(groupes):
+        with open(fichier(k), "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
+        index[k] = TODAY.isoformat()
+    for k in list(index):
         if k not in cibles:
-            del groupes[k]
-    out["maj"] = TODAY.isoformat()
-    with open(OUT, "w", encoding="utf-8") as f:
-        json.dump(out, f, ensure_ascii=False, separators=(",", ":"))
+            del index[k]
+            try:
+                os.remove(fichier(k))
+            except OSError:
+                pass
+    with open(INDEX, "w", encoding="utf-8") as f:
+        json.dump(index, f, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+    if os.path.exists(ANCIEN):
+        os.remove(ANCIEN)   # ancien format (un seul gros fichier)
 
 
 if __name__ == "__main__":

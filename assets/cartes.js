@@ -13,9 +13,7 @@
   // Recherche « groupe album full album » sur YouTube (nouvel onglet, ou l'appli YouTube sur téléphone)
   function ytRecherche(g,a){ window.open('https://www.youtube.com/results?search_query='+encodeURIComponent((g||'')+' '+(a||'')+' full album'),'_blank','noopener'); }
   window.ytRecherche=ytRecherche;
-  function actions(card){ var L=actions0(card), ga=groupeAlbum(card);
-    if(ga) L.push(['🔎 Chercher sur YouTube','ytq',function(){ ytRecherche(ga[0],ga[1]); }]);
-    return L; }
+  function actions(card){ return actions0(card); }
   function actions0(card){
     var q=function(s){ return card.querySelector(s); }, L=[];
     // YouTube : en mode invité, seulement si la playlist de l'album est déjà enregistrée (la recherche demande une clé)
@@ -87,6 +85,7 @@
     var bar=document.createElement('div'); bar.className='ov-bar';
     var stop=card.querySelector('.ytbtn.on');
     var L=(stop?[['⏹ Fermer YouTube','stop',stop]]:[]).concat(actions(card));
+    var gq=groupeAlbum(card); if(gq) L.push(['🔎 Chercher sur YouTube','ytq',function(){ ytRecherche(gq[0],gq[1]); }]);
     var ex=card.querySelector('.ytextra'), ouv=ex&&ex.querySelector('a.ytopen'), mv=ex&&ex.querySelector('[data-act=ytbad]'), li=ex&&ex.querySelector('[data-act=ytlink]');
     if(ouv) L.push(['↗ Ouvrir dans YouTube','ext',function(){ window.open(ouv.href,'_blank','noopener'); }]);
     if(owner()){ if(mv) L.push(['✗ Mauvaise version','ext',mv]); if(li) L.push(['🔗 Autre lien','ext',li]); }

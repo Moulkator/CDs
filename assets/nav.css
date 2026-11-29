@@ -166,3 +166,11 @@ html.ap-lock,html.ap-lock body{overflow:hidden}
 #artPanel .ap-liens{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;font-size:.72rem}#artPanel .ap-liens a{color:var(--muted,#9a93c4);text-decoration:underline;text-underline-offset:2px}#artPanel .ap-liens a:hover{color:var(--text,#e8e4da)}
 #artPanel .ap-ma{flex:0 0 auto;border:1px solid var(--line,#2a2f3a);border-radius:999px;padding:7px 12px;font-size:.8rem;font-weight:700;color:var(--text,#e8e4da);text-decoration:none;background:var(--panel2,#1c2028)}#artPanel .ap-ma:hover{border-color:var(--gold,#c9a227);color:var(--gold,#c9a227)}
 @media (max-width:600px){#artPanel .ap-ma{padding:5px 9px;font-size:.72rem}}
+/* petites pochettes : icônes seules, plus serrées */
+.coverwrap{container-type:inline-size}
+@container (max-width:175px){
+  .ov-box.ov-tuiles{gap:5px;padding:7px}
+  .ov-tuiles .ov-b{padding:6px 2px;border-radius:10px}
+  .ov-tuiles .ov-i{font-size:1.15rem}
+  .ov-tuiles .ov-l{display:none}
+}

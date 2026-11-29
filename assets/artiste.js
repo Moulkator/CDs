@@ -26,8 +26,8 @@
   function getJSON(u){ return fetch(u+'?_='+Math.floor(Date.now()/60000)).then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; }); }
   function charger(){
     if(DATA) return Promise.resolve(DATA);
-    return Promise.all(['data/sorties.json','data/collection.json','data/wishlist.json','data/mes-badges.json','data/artists.json','data/mbid-cache.json','data/discos-mb.json'].map(getJSON)).then(function(r){
-      DATA={ sorties:(r[0]&&r[0].items)||[], coll:r[1]||[], wish:r[2]||[], badges:r[3]||{}, artists:r[4]||[], mbid:r[5]||{}, discos:(r[6]&&r[6].groupes)||{} }; return DATA;
+    return Promise.all(['data/sorties.json','data/collection.json','data/wishlist.json','data/mes-badges.json','data/artists.json','data/mbid-cache.json'].map(getJSON)).then(function(r){
+      DATA={ sorties:(r[0]&&r[0].items)||[], coll:r[1]||[], wish:r[2]||[], badges:r[3]||{}, artists:r[4]||[], mbid:r[5]||{} }; return DATA;
     });
   }
   function owner(){ return document.body.classList.contains('owner'); }
@@ -86,9 +86,12 @@
     return fetch('https://musicbrainz.org/ws/2/'+u+(u.indexOf('?')<0?'?':'&')+'fmt=json',{signal:c.signal}).then(function(r){ clearTimeout(t); return r.ok?r.json():null; }).catch(function(){ clearTimeout(t); return null; }); }
   function musicbrainz(nom,D){
     var ng=norm(nom), conf=D.artists.filter(function(a){ return norm(a.groupe)===ng; })[0]||{}, cache=(D.mbid||{})[ng]||{};
-    var id=conf.mbid||cache.mbid, dc=D.discos[ng];
+    var id=conf.mbid||cache.mbid;
     // copie préparée par le robot du site (le navigateur n'arrive pas toujours à joindre MusicBrainz)
-    if(dc && dc.rg) return Promise.resolve(dc.rg.map(function(x){ return {id:'', title:x[0], 'first-release-date':x[1], 'primary-type':x[2], 'secondary-types':x[3]?x[3].split(','):[]}; }));
+    return getJSON('data/discos-mb/'+ng.replace(/ /g,'-')+'.json').then(function(dc){
+      if(dc && dc.rg) return dc.rg.map(function(x){ return {id:x[4]||'', title:x[0], 'first-release-date':x[1], 'primary-type':x[2], 'secondary-types':x[3]?x[3].split(','):[]}; });
+      return direct(); });
+    function direct(){
     var echec=false; function g(u){ return mbGet(u).then(function(r){ if(!r) echec=true; return r; }); }
     var trouve=id?Promise.resolve(id):g('artist?query='+encodeURIComponent('artist:"'+nom+'"')+'&limit=5').then(function(r){
       var a=((r&&r.artists)||[]).filter(function(x){ return norm(x.name)===ng; })[0]; return a?a.id:null; });
@@ -100,6 +103,7 @@
         return tous; }); }
       return (id?Promise.resolve():attendre(1100)).then(function(){ return page(0); });
     }).then(function(l){ return echec&&!(l&&l.length)?null:l; }).catch(function(){ return null; });
+    }
   }
   function fusion(nom,D,ar,albums,mbs){
     var ng=norm(nom), today=new Date().toISOString().slice(0,10), par={}, alias={};
@@ -127,6 +131,8 @@
     statut(D.coll,'coll'); statut(D.wish,'wish');
     var cmd=(D.badges.commandes||[]); try{ cmd=cmd.concat(JSON.parse(localStorage.getItem('commandes-v1')||'[]')); }catch(e){}
     if(owner()) statut(cmd,'cmd');
+    var couv={}; Object.keys(par).forEach(function(k){ var x=par[k]; if(x.cover && !/coverartarchive/.test(x.cover)){ var b=norm(String(x.titre).replace(/[\(\[].*$/,'')); if(b && !couv[b]) couv[b]=x.cover; } });
+    Object.keys(par).forEach(function(k){ var x=par[k]; if(!x.cover || /coverartarchive/.test(x.cover)){ var b=norm(String(x.titre).replace(/[\(\[].*$/,'')); if(couv[b]) x.cover=couv[b]; } });
     var liste=Object.keys(par).map(function(k){ var x=par[k]; if(x.date && x.date>today) x.st.avenir=1; return x; });
     liste.sort(function(a,b){ return (b.date||'0')<(a.date||'0')?-1:(b.date||'0')>(a.date||'0')?1:0; });
     COURANT.liste=liste; COURANT.ar=ar; COURANT.mbOk=mbs!==null; afficher();
