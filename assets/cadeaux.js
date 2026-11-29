@@ -19,8 +19,9 @@
   function cle(g,a){ return (norm(g)+'|'+norm(a).replace(/\b(deluxe|edition|bonus|remastered|remaster|digipak|version)\b/g,'')).replace(/ /g,''); }
   function esc(s){ return (s==null?'':String(s)).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
   // Brouillage léger : un coup d'œil au Sheet ne gâche pas la surprise
-  function brouille(s){ s=String(s||''); if(!s) return ''; return btoa(unescape(encodeURIComponent(s))).split('').reverse().join(''); }
-  function debrouille(s){ s=String(s||''); if(!s) return ''; try{ return decodeURIComponent(escape(atob(s.split('').reverse().join('')))); }catch(e){ return ''; } }
+  // préfixe « ~ » : sans lui, Google Sheets prend un texte commençant par = ou + pour une formule (#ERROR!)
+  function brouille(s){ s=String(s||''); if(!s) return ''; return '~'+btoa(unescape(encodeURIComponent(s))).split('').reverse().join(''); }
+  function debrouille(s){ s=String(s||'').replace(/^~/,''); if(!s) return ''; try{ return decodeURIComponent(escape(atob(s.split('').reverse().join('')))); }catch(e){ return ''; } }
   function hasard(){ return 'r'+Math.random().toString(36).slice(2,10)+Date.now().toString(36); }
 
   function appel(params, ok, ko){
