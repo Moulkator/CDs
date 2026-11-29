@@ -26,8 +26,8 @@
   function getJSON(u){ return fetch(u+'?_='+Math.floor(Date.now()/60000)).then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; }); }
   function charger(){
     if(DATA) return Promise.resolve(DATA);
-    return Promise.all(['data/sorties.json','data/collection.json','data/wishlist.json','data/mes-badges.json','data/artists.json','data/mbid-cache.json'].map(getJSON)).then(function(r){
-      DATA={ sorties:(r[0]&&r[0].items)||[], coll:r[1]||[], wish:r[2]||[], badges:r[3]||{}, artists:r[4]||[], mbid:r[5]||{} }; return DATA;
+    return Promise.all(['data/sorties.json','data/collection.json','data/wishlist.json','data/mes-badges.json','data/artists.json','data/mbid-cache.json','data/discos-mb.json'].map(getJSON)).then(function(r){
+      DATA={ sorties:(r[0]&&r[0].items)||[], coll:r[1]||[], wish:r[2]||[], badges:r[3]||{}, artists:r[4]||[], mbid:r[5]||{}, discos:(r[6]&&r[6].groupes)||{} }; return DATA;
     });
   }
   function owner(){ return document.body.classList.contains('owner'); }
@@ -86,7 +86,9 @@
     return fetch('https://musicbrainz.org/ws/2/'+u+(u.indexOf('?')<0?'?':'&')+'fmt=json',{signal:c.signal}).then(function(r){ clearTimeout(t); return r.ok?r.json():null; }).catch(function(){ clearTimeout(t); return null; }); }
   function musicbrainz(nom,D){
     var ng=norm(nom), conf=D.artists.filter(function(a){ return norm(a.groupe)===ng; })[0]||{}, cache=(D.mbid||{})[ng]||{};
-    var id=conf.mbid||cache.mbid;
+    var id=conf.mbid||cache.mbid, dc=D.discos[ng];
+    // copie préparée par le robot du site (le navigateur n'arrive pas toujours à joindre MusicBrainz)
+    if(dc && dc.rg) return Promise.resolve(dc.rg.map(function(x){ return {id:'', title:x[0], 'first-release-date':x[1], 'primary-type':x[2], 'secondary-types':x[3]?x[3].split(','):[]}; }));
     var echec=false; function g(u){ return mbGet(u).then(function(r){ if(!r) echec=true; return r; }); }
     var trouve=id?Promise.resolve(id):g('artist?query='+encodeURIComponent('artist:"'+nom+'"')+'&limit=5').then(function(r){
       var a=((r&&r.artists)||[]).filter(function(x){ return norm(x.name)===ng; })[0]; return a?a.id:null; });
@@ -118,7 +120,7 @@
     albums.forEach(function(a){ ajoute(a.title,{date:a.release_date||'', type:a.record_type||'album', cover:a.cover_medium||'', big:a.cover_big||'', lien:a.link||''}); });
     (mbs||[]).forEach(function(g){ var pt=(g['primary-type']||'').toLowerCase(), sec=(g['secondary-types']||[]).map(function(x){ return String(x).toLowerCase(); });
       if(!pt && !sec.length) return;
-      ajoute(g.title,{date:g['first-release-date']||'', type:pt==='ep'?'ep':pt==='single'?'single':'album', mb:{pt:pt,sec:sec}, cover:'https://coverartarchive.org/release-group/'+g.id+'/front-250'}); });
+      ajoute(g.title,{date:g['first-release-date']||'', type:pt==='ep'?'ep':pt==='single'?'single':'album', mb:{pt:pt,sec:sec}, cover:g.id?'https://coverartarchive.org/release-group/'+g.id+'/front-250':''}); });
     D.sorties.forEach(function(i){ if(norm(i.groupe)===ng) ajoute(i.album,{date:i.date||'', type:i.type||'album', cover:i.pochette||''}); });
     function statut(liste,cle){ (liste||[]).forEach(function(r){ if(!r||norm(r.groupe)!==ng||!r.album) return; var k=tnorm(r.album)+'|';
       if(!par[k]) ajoute(r.album,{date:String(r.annee||'').slice(0,4), type:'album', cover:r.pochette||''}); if(par[k]) par[k].st[cle]=1; }); }
@@ -139,7 +141,7 @@
     p.querySelector('.ap-filtres').innerHTML=FILTRES.filter(function(F){ return F[0]==='tout' || n[F[0]]; }).map(function(F){ return '<button type="button" data-f="'+F[0]+'" class="'+(F[0]===f?'on':'')+'">'+F[1]+' <span>'+n[F[0]]+'</span></button>'; }).join('');
     var pic=C.ar&&(C.ar.picture_medium||C.ar.picture); p.querySelector('.ap-pic').style.backgroundImage=pic?'url("'+pic+'")':'';
     var sub=[n.album?n.album+' album'+(n.album>1?'s':'')+' studio':'', n.ep?n.ep+' EP':'', n.live?n.live+' live'+(n.live>1?'s':''):''].filter(Boolean).join(' · ');
-    p.querySelector('.ap-sub').textContent=(sub||'Aucun disque trouvé')+(nColl?' — '+nColl+' dans la collection':'')+(C.ar?'':' (introuvable sur Deezer)')+(C.mbOk?'':' · MusicBrainz injoignable, classement approximatif');
+    p.querySelector('.ap-sub').textContent=(sub||'Aucun disque trouvé')+(nColl?' — '+nColl+' dans la collection':'')+(C.ar?'':' (introuvable sur Deezer)')+(C.mbOk?'':' · classement approximatif (types MusicBrainz pas encore récupérés pour ce groupe)');
     var g=p.querySelector('.ap-grid'); C.vis=vis;
     g.innerHTML=vis.map(function(x,i){ return carte(x,i); }).join('') || '<div class="ap-vide">Rien trouvé pour ce groupe.</div>';
     Array.prototype.forEach.call(g.querySelectorAll('.ap-card'),function(el){ lier(el, vis[+el.getAttribute('data-i')]); });
