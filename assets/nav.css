@@ -109,3 +109,4 @@ body.collection-mode #cadeauxTip,body.collection-mode #vResa{display:none!import
 .rw-cov{position:relative;display:block;width:100%;line-height:0}
 .resa-cov.mien{background:#2f7d3a}
 #vCouv > .resa-cov{font-size:1rem;padding:8px 16px}
+#pageLists .card.resa-mien,#pageLists .cell.resa-mien,.rw-item.resa-mien{background:#15241a;border-color:#2f5d33}

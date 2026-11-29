@@ -80,6 +80,7 @@
     if(img && !wrap){ wrap=document.createElement('div'); wrap.id='vCouv'; img.parentNode.insertBefore(wrap,img); wrap.appendChild(img); var ph=document.getElementById('cardPh'); if(ph) wrap.appendChild(ph); }
     var r=(actif()&&d&&d.groupe)?resa(d.groupe,d.album):null;
     if(wrap){ badgeCouv(wrap,r); wrap.classList.toggle('resa-pris',!!(r&&!r.mien)); }
+    var carte=links.closest('.card'); if(carte) carte.classList.toggle('resa-mien',!!(r&&r.mien));
     if(!actif()||!d||!d.groupe){ box.innerHTML=''; box.style.display='none'; links.style.display=''; return; }
     box.style.display='';
     if(r && !r.mien){ links.style.display='none'; box.className='resa-box pris'; box.innerHTML='<span class="resa-badge">🎁 Déjà réservé'+(r.n?' par '+esc(r.n):'')+'</span><div class="resa-txt">Quelqu\'un compte déjà l\'offrir.</div>'; return; }
