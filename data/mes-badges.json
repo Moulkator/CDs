@@ -1,5 +1,5 @@
 {
- "maj": "2026-11-29T13:49:34.672Z",
+ "maj": "2026-11-29T13:49:38.740Z",
  "statuts_sorties": {
   "black messiah|walls of vanaheim": "À écouter",
   "zmey gorynich|i": "À écouter",
@@ -7830,6 +7830,72 @@
      "title": "Månegarm- Nattväsen (Album 2009)",
      "partout": true,
      "sc": 7
+    }
+   ],
+   "topic": false
+  },
+  "@artist|blind guardian": {
+   "channelId": "UCevshEcA1yKVc0uucxo4dfg",
+   "playlists": [
+    {
+     "id": "PLZX08acBnbB_cAwH8ibUifNHIDx2p8yGD",
+     "title": ""
+    }
+   ],
+   "t": 1795960176612
+  },
+  "blind guardian|battalions of fear  2017": {
+   "id": "Tkmku-Q30Ms",
+   "video": true,
+   "title": "Battalions of Fear - Blind Guardian [FULL ALBUM REMASTER]",
+   "t": 1795960177239,
+   "bad": [
+    "PLZX08acBnbB_cAwH8ibUifNHIDx2p8yGD"
+   ],
+   "v": 4,
+   "partout": true,
+   "cands": [
+    {
+     "id": "5xQZnQCU5so",
+     "video": true,
+     "title": "Blind Guardian - Battalions of Fear (1988) [full album vinyl rip]",
+     "partout": true,
+     "sc": 8
+    },
+    {
+     "id": "XXlBXiSBREs",
+     "video": true,
+     "title": "Blind Guardian – Battalions of Fear (1988) [Full Album | German Speed / Power Metal]",
+     "partout": true,
+     "sc": 8
+    },
+    {
+     "id": "E_Eo98N6k7U",
+     "video": true,
+     "title": "Blind Guardian - Battalions Of Fear [Full Album]",
+     "partout": true,
+     "sc": 8
+    },
+    {
+     "id": "T5cuI8rTnwk",
+     "video": true,
+     "title": "Blind Guardian - Battalions of Fear ( Full Album )",
+     "partout": true,
+     "sc": 8
+    },
+    {
+     "id": "ebPezmltHBU",
+     "video": true,
+     "title": "BLIND GUARDIAN \"Battalions of Fear\" Full Album / CD II - Original 1988 (GER).",
+     "partout": true,
+     "sc": 8
+    },
+    {
+     "id": "qVNW9k1XIjQ",
+     "video": true,
+     "title": "Blind Guardian | BATTALIONS OF FEAR | Full Album (1988)",
+     "partout": true,
+     "sc": 8
     }
    ],
    "topic": false
