@@ -1,5 +1,5 @@
 {
- "maj": "2026-11-29T10:36:28.845Z",
+ "maj": "2026-11-29T10:36:44.547Z",
  "statuts_sorties": {
   "black messiah|walls of vanaheim": "À écouter",
   "zmey gorynich|i": "À écouter",
@@ -7706,6 +7706,22 @@
      "sc": 8
     }
    ],
+   "topic": false
+  },
+  "@artist|fading light": {
+   "channelId": "UCQGVAjpqyQAieoC0HdOlC7w",
+   "playlists": [],
+   "t": 1795948602605
+  },
+  "fading light|the spell of a new dawn": {
+   "id": "as-loan8H70",
+   "video": true,
+   "title": "FADING LIGHT - The Spell of a new Dawn (FULL ALBUM)",
+   "t": 1795948603043,
+   "bad": [],
+   "v": 4,
+   "partout": true,
+   "cands": [],
    "topic": false
   }
  },
