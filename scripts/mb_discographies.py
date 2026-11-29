@@ -15,13 +15,13 @@ import time
 from datetime import date, timedelta
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from update_sorties import mb_get, norm, load_json, DATA  # noqa: E402
+from update_sorties import mb_get, deezer_get, norm, load_json, DATA  # noqa: E402
 
 DOSSIER = os.path.join(DATA, "discos-mb")
 INDEX = os.path.join(DOSSIER, "_index.json")
 ANCIEN = os.path.join(DATA, "discos-mb.json")
 MAX_PAR_PASSAGE = 400
-BUDGET_SECONDES = 14 * 60   # au premier passage, tout ne tient pas forcément : la suite au passage suivant
+BUDGET_SECONDES = 20 * 60   # au premier passage, tout ne tient pas forcément : la suite au passage suivant
 RAFRAICHIR_JOURS = 30
 TODAY = date.today()
 
@@ -37,6 +37,33 @@ def release_groups(mbid):
         off += 100
         if off >= (r.get("release-group-count") or 0) or off >= 400 or not rg:
             return out
+
+
+def deezer_disco(nom, deezer_id, titres_mb):
+    """Discographie Deezer (pochettes) : le navigateur se fait souvent limiter par Deezer, le robot la prépare."""
+    hits = []
+    if deezer_id:
+        hits = [{"id": deezer_id}]
+    else:
+        js = deezer_get("/search/artist", {"q": nom, "limit": 10}) or {}
+        hits = [a for a in js.get("data") or [] if norm(a.get("name", "")) == norm(nom)]
+    best, best_score = None, -1
+    for h in hits[:3]:
+        js = deezer_get(f"/artist/{h['id']}/albums", {"limit": 300}) or {}
+        albums = js.get("data") or []
+        score = sum(1 for al in albums if norm(al.get("title", "")) in titres_mb)
+        if score > best_score:
+            best, best_score = (h, albums), score
+    if not best:
+        return None, []
+    h, albums = best
+    pic = h.get("picture_medium") or ""
+    if not pic:
+        info = deezer_get(f"/artist/{h['id']}") or {}
+        pic = info.get("picture_medium") or ""
+    return {"id": h["id"], "pic": pic}, [
+        [al.get("title") or "", al.get("release_date") or "", al.get("record_type") or "album",
+         al.get("cover_medium") or "", al.get("id") or ""] for al in albums]
 
 
 def main():
@@ -57,7 +84,7 @@ def main():
     def priorite(k):
         if k not in index or not os.path.exists(fichier(k)):
             return "0000"
-        if "ma" not in load_json(fichier(k), {}):   # ancienne fiche sans le lien Metallum
+        if "dza" not in load_json(fichier(k), {}):   # ancienne fiche sans Metallum / Deezer
             return "0001"
         return index[k]
 
@@ -78,9 +105,15 @@ def main():
             if "metal-archives.com/band" in u:
                 ma = u
                 break
+        noms = {norm(a.get("groupe")): a for a in artists}
+        conf = noms.get(k, {})
+        dz, dza = deezer_disco(conf.get("search") or conf.get("groupe") or k, conf.get("deezer_id"),
+                               {norm(g.get("title") or "") for g in rgs})
         data = {
             "mbid": cibles[k],
             "ma": ma,
+            "dz": dz,
+            "dza": dza,
             "maj": TODAY.isoformat(),
             "rg": [[g.get("title") or "", g.get("first-release-date") or "", g.get("primary-type") or "",
                     ",".join(g.get("secondary-types") or []), g.get("id") or ""] for g in rgs],

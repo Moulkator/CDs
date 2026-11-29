@@ -59,7 +59,10 @@
     p.classList.add('on'); document.documentElement.classList.add('ap-lock'); p.querySelector('.ap-in').scrollTop=0;
     if(!ouvert){ ouvert=true; try{ history.pushState({artPanel:1},'',location.href); }catch(e){} }
     charger().then(function(D){ if(mon!==jeton) return;
-      var dz=new Promise(function(ok){ deezer(nom,D,function(ar,albums){ ok([ar,albums]); }); });
+      // fiche préparée par le robot (Deezer + MusicBrainz) ; à défaut, on interroge Deezer en direct
+      var fiche=getJSON('data/discos-mb/'+norm(nom).replace(/ /g,'-')+'.json');
+      var dz=fiche.then(function(dc){ if(dc && dc.dza && dc.dza.length) return [dc.dz?{id:dc.dz.id, picture_medium:dc.dz.pic}:{}, dc.dza.map(function(a){ return {title:a[0], release_date:a[1], record_type:a[2], cover_medium:a[3], link:a[4]?'https://www.deezer.com/album/'+a[4]:''}; })];
+        return new Promise(function(ok){ deezer(nom,D,function(ar,albums){ ok([ar,albums]); }); }); });
       Promise.all([dz, musicbrainz(nom,D)]).then(function(r){ if(mon!==jeton) return; fusion(nom,D,r[0][0],r[0][1],r[1]); }); });
   }
   function fermer(depuisHistorique){
@@ -70,11 +73,12 @@
   window.addEventListener('popstate',function(){ if(ouvert){ ouvert=false; fermer(true); } });
   document.addEventListener('keydown',function(e){ if(e.key==='Escape') fermer(); });
 
+  function jsonpDz(url,ok,ko,essai){ essai=essai||0; jsonp(url,function(r){ if(r && r.error && essai<2) return setTimeout(function(){ jsonpDz(url,ok,ko,essai+1); },2500); ok(r); },function(){ if(essai<1) return setTimeout(function(){ jsonpDz(url,ok,ko,essai+1); },1500); ko&&ko(); }); }
   function deezer(nom,D,fini){
     var ng=norm(nom), conf=D.artists.filter(function(a){ return norm(a.groupe)===ng; })[0]||{};
-    function albums(ar){ jsonp('https://api.deezer.com/artist/'+ar.id+'/albums?limit=300',function(r){ fini(ar,(r&&r.data)||[]); },function(){ fini(ar,[]); }); }
-    if(conf.deezer_id){ jsonp('https://api.deezer.com/artist/'+conf.deezer_id,function(a){ albums(a&&a.id?a:{id:conf.deezer_id,name:nom}); },function(){ albums({id:conf.deezer_id,name:nom}); }); return; }
-    jsonp('https://api.deezer.com/search/artist?q='+encodeURIComponent(conf.search||nom)+'&limit=10',function(r){
+    function albums(ar){ jsonpDz('https://api.deezer.com/artist/'+ar.id+'/albums?limit=300',function(r){ fini(ar,(r&&r.data)||[]); },function(){ fini(ar,[]); }); }
+    if(conf.deezer_id){ jsonpDz('https://api.deezer.com/artist/'+conf.deezer_id,function(a){ albums(a&&a.id?a:{id:conf.deezer_id,name:nom}); },function(){ albums({id:conf.deezer_id,name:nom}); }); return; }
+    jsonpDz('https://api.deezer.com/search/artist?q='+encodeURIComponent(conf.search||nom)+'&limit=10',function(r){
       var h=((r&&r.data)||[]), ex=h.filter(function(a){ return norm(a.name)===ng; }).sort(function(a,b){ return (b.nb_fan||0)-(a.nb_fan||0); })[0];
       if(ex) albums(ex); else fini(null,[]);
     },function(){ fini(null,[]); });
