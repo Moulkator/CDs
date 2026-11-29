@@ -2,7 +2,7 @@
 « discographie » du site. Le navigateur n'arrive pas toujours à joindre MusicBrainz : le robot le fait ici.
 
 Écrit un fichier par groupe, data/discos-mb/<nom-normalisé>.json (chargé seulement quand on ouvre ce groupe) :
-  {"mbid": "…", "maj": "AAAA-MM-JJ", "rg": [[titre, date, type principal, "types secondaires", id du release-group], …]}
+  {"mbid": "…", "ma": "lien Metallum du groupe", "maj": "AAAA-MM-JJ", "rg": [[titre, date, type principal, "types secondaires", id du release-group], …]}
 plus data/discos-mb/_index.json : {"<nom normalisé>": "AAAA-MM-JJ"} pour savoir qui est à jour.
 
 À chaque passage, on (re)télécharge au plus MAX_PAR_PASSAGE groupes : d'abord ceux jamais vus,
@@ -21,7 +21,7 @@ DOSSIER = os.path.join(DATA, "discos-mb")
 INDEX = os.path.join(DOSSIER, "_index.json")
 ANCIEN = os.path.join(DATA, "discos-mb.json")
 MAX_PAR_PASSAGE = 400
-BUDGET_SECONDES = 12 * 60   # au premier passage, tout ne tient pas forcément : la suite au passage suivant
+BUDGET_SECONDES = 14 * 60   # au premier passage, tout ne tient pas forcément : la suite au passage suivant
 RAFRAICHIR_JOURS = 30
 TODAY = date.today()
 
@@ -69,8 +69,16 @@ def main():
         rgs = release_groups(cibles[k])
         if rgs is None:
             continue
+        ma = ""
+        fiche = mb_get(f"/artist/{cibles[k]}", {"inc": "url-rels"})
+        for rel in (fiche or {}).get("relations") or []:
+            u = ((rel.get("url") or {}).get("resource")) or ""
+            if "metal-archives.com/band" in u:
+                ma = u
+                break
         data = {
             "mbid": cibles[k],
+            "ma": ma,
             "maj": TODAY.isoformat(),
             "rg": [[g.get("title") or "", g.get("first-release-date") or "", g.get("primary-type") or "",
                     ",".join(g.get("secondary-types") or []), g.get("id") or ""] for g in rgs],

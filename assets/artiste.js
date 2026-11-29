@@ -84,11 +84,14 @@
   function attendre(ms){ return new Promise(function(ok){ setTimeout(ok,ms); }); }
   function mbGet(u){ var c=new AbortController(), t=setTimeout(function(){ c.abort(); },9000);
     return fetch('https://musicbrainz.org/ws/2/'+u+(u.indexOf('?')<0?'?':'&')+'fmt=json',{signal:c.signal}).then(function(r){ clearTimeout(t); return r.ok?r.json():null; }).catch(function(){ clearTimeout(t); return null; }); }
+  var MA={};   // page Metallum du groupe (fournie par MusicBrainz)
+  function maLien(nom){ return MA[norm(nom)] || 'https://www.metal-archives.com/search?searchString='+encodeURIComponent(nom)+'&type=band_name'; }
   function musicbrainz(nom,D){
     var ng=norm(nom), conf=D.artists.filter(function(a){ return norm(a.groupe)===ng; })[0]||{}, cache=(D.mbid||{})[ng]||{};
     var id=conf.mbid||cache.mbid;
     // copie préparée par le robot du site (le navigateur n'arrive pas toujours à joindre MusicBrainz)
     return getJSON('data/discos-mb/'+ng.replace(/ /g,'-')+'.json').then(function(dc){
+      if(dc && dc.ma) MA[ng]=dc.ma;
       if(dc && dc.rg) return dc.rg.map(function(x){ return {id:x[4]||'', title:x[0], 'first-release-date':x[1], 'primary-type':x[2], 'secondary-types':x[3]?x[3].split(','):[]}; });
       return direct(); });
     function direct(){
@@ -135,7 +138,7 @@
     Object.keys(par).forEach(function(k){ var x=par[k]; if(!x.cover || /coverartarchive/.test(x.cover)){ var b=norm(String(x.titre).replace(/[\(\[].*$/,'')); if(couv[b]) x.cover=couv[b]; } });
     var liste=Object.keys(par).map(function(k){ var x=par[k]; if(x.date && x.date>today) x.st.avenir=1; return x; });
     liste.sort(function(a,b){ return (b.date||'0')<(a.date||'0')?-1:(b.date||'0')>(a.date||'0')?1:0; });
-    COURANT.liste=liste; COURANT.ar=ar; COURANT.mbOk=mbs!==null; afficher();
+    COURANT.liste=liste; COURANT.ar=ar; COURANT.mbOk=mbs!==null; panneau().querySelector('.ap-ma').href=maLien(nom); afficher();
   }
 
   function afficher(){
@@ -175,7 +178,7 @@
   function carte(x,i){
     var E=etat(x), cov=x.cover?'<img src="'+esc(x.cover)+'" alt="" loading="lazy" data-g="'+esc(COURANT.nom)+'" data-a="'+esc(x.titre)+'">':'<div class="ap-ph">♫</div>';
     return '<div class="ap-card card'+(E.st.coll?' possede':'')+'" data-i="'+i+'"><div class="coverwrap">'+cov+'</div>'+
-      '<div class="ap-t">'+esc(x.titre)+'</div><div class="ap-d">'+esc([fmtDate(x.date),TYPES[x.type]||x.type].filter(Boolean).join(' · '))+'</div><div class="ap-liens">'+(x.lien?'<a href="'+esc(x.lien)+'" target="_blank" rel="noopener">Deezer</a>':'')+'<a href="https://www.metal-archives.com/search/advanced/searching/albums?bandName='+encodeURIComponent(COURANT.nom)+'&releaseTitle='+encodeURIComponent(x.titre)+'" target="_blank" rel="noopener">Metallum</a><a href="https://www.youtube.com/results?search_query='+encodeURIComponent(COURANT.nom+' '+x.titre+' full album')+'" target="_blank" rel="noopener">YouTube 🔎</a></div>'+
+      '<div class="ap-t">'+esc(x.titre)+'</div><div class="ap-d">'+esc([fmtDate(x.date),TYPES[x.type]||x.type].filter(Boolean).join(' · '))+'</div><div class="ap-liens">'+(x.lien?'<a href="'+esc(x.lien)+'" target="_blank" rel="noopener">Deezer</a>':'')+'<a href="'+esc(maLien(COURANT.nom))+'" target="_blank" rel="noopener">Metallum</a><a href="https://www.youtube.com/results?search_query='+encodeURIComponent(COURANT.nom+' '+x.titre+' full album')+'" target="_blank" rel="noopener">YouTube 🔎</a></div>'+
       '<div class="ap-bs">'+badges(E.st)+'</div><div class="ap-acts">'+boutons(x,E)+'</div></div>';
   }
   function lier(el,x){
