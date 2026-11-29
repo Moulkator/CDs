@@ -1,5 +1,5 @@
 {
- "maj": "2026-11-29T10:41:11.365Z",
+ "maj": "2026-11-29T10:41:23.903Z",
  "statuts_sorties": {
   "black messiah|walls of vanaheim": "À écouter",
   "zmey gorynich|i": "À écouter",
@@ -2020,7 +2020,7 @@
      "title": ""
     }
    ],
-   "t": 1790181709061
+   "t": 1795948881901
   },
   "grimner|frost mot eld": {
    "id": "PLt7TgV437le39FnD6vQahyHQ71h8k4K_s",
@@ -7733,6 +7733,19 @@
    "bad": [
     "PLb0GuUcc8JnQsMh8Yo_5ofkQ_KC8L_qee"
    ]
+  },
+  "grimner|stormvingar": {
+   "id": "zaDN9Tv0o_A",
+   "video": true,
+   "title": "Grimner – Stormvingar [2026]",
+   "t": 1795948882401,
+   "bad": [
+    "PLt7TgV437le39FnD6vQahyHQ71h8k4K_s"
+   ],
+   "v": 4,
+   "partout": true,
+   "cands": [],
+   "topic": false
   }
  },
  "youtube_skip": [
