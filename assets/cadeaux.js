@@ -5,7 +5,7 @@
    - Remise à zéro automatique chaque année le 15 février (faite par le script du Sheet). */
 (function(){
   // Adresse de l'application web Apps Script (se termine par /exec)
-  var URL = '';
+  var URL = 'https://script.google.com/macros/s/AKfycbyZuk6APZTqQBGtOjKa9a_K-Fp_8mVy7sHAcd-ag66xHM6jJvddj8TYUIGm-7QRah48/exec';
 
   var LS_MIENS='cadeaux-miens-v1', LS_VU='cadeaux-vu-v1', LS_PRENOM='cadeaux-prenom-v1', LS_CACHE='cadeaux-cache-v1', LS_TIP='cadeaux-tip-ferme-v1';
   var resas={};          // clé album -> {id, n}
@@ -101,7 +101,7 @@
       var vu=ls(LS_VU,null);
       if(vu && (Date.now()-vu.t>30*864e5)){ lsSet(LS_VU,null); vu=null; }
       if(vu && charge && vu.sid!==session() && !resas[vu.k]) html+='<div class="resa-rappel">🛒 La dernière fois, tu as regardé <b>'+esc(vu.a)+'</b> de '+esc(vu.g)+'. Tu l\'as commandé ?<span><button type="button" class="resa-oui">Oui, je l\'offre</button><button type="button" class="resa-non">Non</button></span></div>';
-      if(!ls(LS_TIP,false)) html+='<div class="resa-conseil"><button type="button" class="resa-x" title="Masquer">✕</button>🎄 <b>Tu veux m\'offrir un CD ?</b> Clique sur « 🎁 Je compte l\'offrir » <b>avant</b> de l\'acheter : les autres verront qu\'il est pris, ça évite les doublons. Les albums grisés sont déjà réservés.</div>';
+      if(!ls(LS_TIP,false)) html+='<div class="resa-conseil"><button type="button" class="resa-x" title="Masquer">✕</button>🎄 <b>Tu veux m\'offrir un CD ?</b> Clique sur « 🎁 Je compte l\'offrir » <b>avant</b> de l\'acheter :<br>les autres verront qu\'il est pris, ça évite les doublons. Les albums grisés sont déjà réservés.</div>';
     }
     tip.innerHTML=html; tip.style.display=html?'':'none';
     var oui=tip.querySelector('.resa-oui'), non=tip.querySelector('.resa-non'), x=tip.querySelector('.resa-x');
