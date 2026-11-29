@@ -1,5 +1,5 @@
 {
- "maj": "2026-11-29T10:42:46.339Z",
+ "maj": "2026-11-29T10:42:59.638Z",
  "statuts_sorties": {
   "black messiah|walls of vanaheim": "À écouter",
   "zmey gorynich|i": "À écouter",
@@ -7768,6 +7768,25 @@
    "v": 4,
    "partout": true,
    "cands": [],
+   "topic": false
+  },
+  "zornheym|descending into madness": {
+   "id": "zbK0k0gb1uo",
+   "video": true,
+   "title": "Zornheym - Descending Into Madness (2026) | Full Album",
+   "t": 1795948978136,
+   "bad": [],
+   "v": 4,
+   "partout": true,
+   "cands": [
+    {
+     "id": "huTjlsA5o5k",
+     "video": true,
+     "title": "Ep. 346 - Zornheym - Descending Into Madness - October 11, 2026",
+     "partout": true,
+     "sc": 7
+    }
+   ],
    "topic": false
   }
  },
