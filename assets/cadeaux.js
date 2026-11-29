@@ -51,6 +51,7 @@
     var id=hasard(), s=hasard();
     appel({action:'add', id:id, k:brouille(k), n:brouille(p), s:s}, function(r){
       if(r.deja){ alert('Oups, quelqu\'un vient juste de le réserver !'); }
+      else if(r.plein){ alert('Impossible d\'enregistrer la réservation pour le moment (liste pleine). Préviens Alexis !'); }
       else if(r.ok){ var m=ls(LS_MIENS,{}); m[k]={id:id,s:s,g:g,a:a}; lsSet(LS_MIENS,m); var vu=ls(LS_VU,null); if(vu&&vu.k===k) lsSet(LS_VU,null); toast('🎁 Réservé ! Les autres verront qu\'il est pris.'); }
       if(r.list) appliquer(r.list); fini&&fini();
     }, function(){ alert('Impossible d\'enregistrer la réservation pour le moment. Réessaie dans un instant.'); });

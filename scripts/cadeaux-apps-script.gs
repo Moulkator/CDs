@@ -1,8 +1,10 @@
+/** @OnlyCurrentDoc */
 /* Réservations de cadeaux de La Moulkothèque — à coller dans Extensions > Apps Script d'un Google Sheet,
    puis Déployer > Nouveau déploiement > Application web (Exécuter en tant que : moi ; Accès : tout le monde).
    Colonnes : id | album (brouillé) | prénom (brouillé) | date | code d'annulation.
    Remise à zéro automatique : les réservations faites avant le dernier 15 février sont effacées. */
 var FEUILLE = 'Réservations';
+var MAX_LIGNES = 300;   // garde-fou contre le remplissage abusif
 
 function feuille_() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -31,6 +33,7 @@ function doGet(e) {
     var change = rows.length !== avant;
     if (p.action === 'add' && p.id && p.k) {
       if (rows.some(function (r) { return r[1] === p.k; })) { res.ok = false; res.deja = true; }
+      else if (rows.length >= MAX_LIGNES || String(p.k).length > 300 || String(p.n || '').length > 120) { res.ok = false; res.plein = true; }
       else { rows.push([String(p.id), String(p.k), String(p.n || ''), Date.now(), String(p.s || '')]); change = true; }
     }
     if (p.action === 'del' && p.id) {
