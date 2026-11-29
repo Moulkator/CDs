@@ -10,7 +10,7 @@
   // titre sans les mentions d'édition (Deluxe, Remastered…), pour regrouper les versions d'un même disque
   // titre sans les mentions d'édition (Deluxe, Bonus…) pour regrouper les versions d'un même disque ; les remasters / ré-enregistrements restent à part
   function tnorm(t){ return norm(String(t||'').replace(/[\(\[][^\)\]]*[\)\]]/g,function(m){ return /(deluxe|bonus|expanded|digipak|special|limited|edition|édition)/i.test(m) && !/(remaster|anniversary|re-?record|version|live)/i.test(m) ? '' : m; }).replace(/\bdeluxe\b/ig,'')); }
-  var RE_COMP=/best of|greatest hits|anthology|the very best|compilation|essentials|rarities|b-sides|the collection|\bcollected\b|singles collection/i, RE_SPLIT=/\bsplit\b|\s\/\s|\svs\.?\s/i, RE_LIVE=/\b(live|unplugged)\b|in concert|en concert/i, RE_REMA=/re-?record|remaster|remix|redux|re-?issue|anniversary|revisited|\bversion\b/i;
+  var RE_COMP=/\b\d+\s+years\b|\bdecade\b|\bhits\b|(19|20)\d\d\s*[-–]\s*(19|20)\d\d|best of|greatest hits|anthology|the very best|compilation|essentials|rarities|b-sides|the collection|\bcollected\b|singles collection/i, RE_SPLIT=/\bsplit\b|\s\/\s|\svs\.?\s/i, RE_LIVE=/\b(live|unplugged)\b|in concert|en concert/i, RE_REMA=/re-?record|remaster|remix|redux|re-?issue|anniversary|revisited|\bversion\b/i;
   function categorie(x){ var t=x.titre||''; if(RE_SPLIT.test(t)) return 'split';
     var sec=(x.mb&&x.mb.sec)||[]; if(sec.indexOf('compilation')>=0) return 'compile'; if(sec.indexOf('live')>=0) return 'live'; if(sec.indexOf('remix')>=0) return 'rema';
     if(sec.length || (x.mb && x.mb.pt==='other')) return 'autre'; if(RE_LIVE.test(t)) return 'live'; if(x.type==='compile' || RE_COMP.test(t)) return 'compile'; if(RE_REMA.test(t)) return 'rema';
@@ -87,22 +87,26 @@
   function musicbrainz(nom,D){
     var ng=norm(nom), conf=D.artists.filter(function(a){ return norm(a.groupe)===ng; })[0]||{}, cache=(D.mbid||{})[ng]||{};
     var id=conf.mbid||cache.mbid;
-    var trouve=id?Promise.resolve(id):mbGet('artist?query='+encodeURIComponent('artist:"'+nom+'"')+'&limit=5').then(function(r){
+    var echec=false; function g(u){ return mbGet(u).then(function(r){ if(!r) echec=true; return r; }); }
+    var trouve=id?Promise.resolve(id):g('artist?query='+encodeURIComponent('artist:"'+nom+'"')+'&limit=5').then(function(r){
       var a=((r&&r.artists)||[]).filter(function(x){ return norm(x.name)===ng; })[0]; return a?a.id:null; });
-    return trouve.then(function(mbid){ if(!mbid) return [];
+    return trouve.then(function(mbid){ if(!mbid) return echec?null:[];
       var tous=[];
-      function page(off){ return mbGet('release-group?artist='+mbid+'&limit=100&offset='+off).then(function(r){
+      function page(off){ return g('release-group?artist='+mbid+'&limit=100&offset='+off).then(function(r){
         var rg=(r&&r['release-groups'])||[]; tous=tous.concat(rg);
         if(r && off+100<(r['release-group-count']||0) && off<300) return attendre(1100).then(function(){ return page(off+100); });
         return tous; }); }
       return (id?Promise.resolve():attendre(1100)).then(function(){ return page(0); });
-    }).catch(function(){ return []; });
+    }).then(function(l){ return echec&&!(l&&l.length)?null:l; }).catch(function(){ return null; });
   }
   function fusion(nom,D,ar,albums,mbs){
     var ng=norm(nom), today=new Date().toISOString().slice(0,10), par={}, alias={};
     // « Titre : sous-titre » et « Titre » désignent le même disque (ex. Deezer coupe souvent le sous-titre)
     function ajoute(t,o){ if(!tnorm(t)) return; var suf='|'+(o.type==='single'?'s':''), k=tnorm(t)+suf, base=tnorm(String(t).split(/\s*(?::|–|—|\s-\s)\s*/)[0]), kb=base+suf;
-      if(!par[k]){ if(alias[k]) k=alias[k]; else if(base.length>=4 && kb!==k && par[kb]) k=kb; }
+      if(!par[k]){ if(alias[k]) k=alias[k]; else if(base.length>=4 && kb!==k && par[kb]) k=kb;
+        else if(o.date && o.date.length===10){ var mots=tnorm(t).split(' ').filter(function(m){ return m.length>2; });
+          Object.keys(par).some(function(k2){ var y=par[k2]; if(y.date!==o.date || k2.slice(-suf.length)!==suf) return false; var m2=k2.slice(0,-suf.length).split(' ').filter(function(m){ return m.length>2; });
+            var com=mots.filter(function(m){ return m2.indexOf(m)>=0; }).length; if(com>=2 && com>=Math.min(mots.length,m2.length)*0.5){ k=k2; return true; } return false; }); } }
       var x=par[k];
       if(!x){ par[k]=o; o.titre=t; o.titres=[t]; o.st={}; if(base.length>=4 && kb!==k && !alias[kb]) alias[kb]=k; return; }
       if(x.titres.indexOf(t)<0) x.titres.push(t);
@@ -123,7 +127,7 @@
     if(owner()) statut(cmd,'cmd');
     var liste=Object.keys(par).map(function(k){ var x=par[k]; if(x.date && x.date>today) x.st.avenir=1; return x; });
     liste.sort(function(a,b){ return (b.date||'0')<(a.date||'0')?-1:(b.date||'0')>(a.date||'0')?1:0; });
-    COURANT.liste=liste; COURANT.ar=ar; afficher();
+    COURANT.liste=liste; COURANT.ar=ar; COURANT.mbOk=mbs!==null; afficher();
   }
 
   function afficher(){
@@ -135,7 +139,7 @@
     p.querySelector('.ap-filtres').innerHTML=FILTRES.filter(function(F){ return F[0]==='tout' || n[F[0]]; }).map(function(F){ return '<button type="button" data-f="'+F[0]+'" class="'+(F[0]===f?'on':'')+'">'+F[1]+' <span>'+n[F[0]]+'</span></button>'; }).join('');
     var pic=C.ar&&(C.ar.picture_medium||C.ar.picture); p.querySelector('.ap-pic').style.backgroundImage=pic?'url("'+pic+'")':'';
     var sub=[n.album?n.album+' album'+(n.album>1?'s':'')+' studio':'', n.ep?n.ep+' EP':'', n.live?n.live+' live'+(n.live>1?'s':''):''].filter(Boolean).join(' · ');
-    p.querySelector('.ap-sub').textContent=(sub||'Aucun disque trouvé')+(nColl?' — '+nColl+' dans la collection':'')+(C.ar?'':' (introuvable sur Deezer)');
+    p.querySelector('.ap-sub').textContent=(sub||'Aucun disque trouvé')+(nColl?' — '+nColl+' dans la collection':'')+(C.ar?'':' (introuvable sur Deezer)')+(C.mbOk?'':' · MusicBrainz injoignable, classement approximatif');
     var g=p.querySelector('.ap-grid'); C.vis=vis;
     g.innerHTML=vis.map(function(x,i){ return carte(x,i); }).join('') || '<div class="ap-vide">Rien trouvé pour ce groupe.</div>';
     Array.prototype.forEach.call(g.querySelectorAll('.ap-card'),function(el){ lier(el, vis[+el.getAttribute('data-i')]); });
