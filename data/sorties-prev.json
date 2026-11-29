@@ -1,5 +1,5 @@
 {
-"jour": "2026-11-28",
+"jour": "2026-11-29",
 "items": [
 {
 "groupe": "Wolfchant",
@@ -14190,20 +14190,6 @@
 "duree": "78"
 },
 {
-"groupe": "Sinergy",
-"album": "Hyperloop VA",
-"date": "2023-12-18",
-"precision": "exact",
-"type": "ep",
-"pochette": "https://cdn-images.dzcdn.net/images/cover/f83e4d9f8097e4fce8f4f9631e083d5b/500x500-000000-80-0-0.jpg",
-"source": "deezer",
-"deezer_id": 524908812,
-"refs": [
-"dz:2759"
-],
-"duree": "22"
-},
-{
 "groupe": "3 Fromages",
 "album": "DOUX",
 "date": "2023-12-22",
@@ -16794,20 +16780,6 @@
 "duree": "48"
 },
 {
-"groupe": "Sinergy",
-"album": "DISCURSO MÁGICO",
-"date": "2025-05-07",
-"precision": "exact",
-"type": "album",
-"pochette": "https://cdn-images.dzcdn.net/images/cover/bcf44d1593c649bf7497b3ed5257bec8/500x500-000000-80-0-0.jpg",
-"source": "deezer",
-"deezer_id": 753389671,
-"refs": [
-"dz:2759"
-],
-"duree": "36"
-},
-{
 "groupe": "Behemoth",
 "album": "The Shit ov God",
 "date": "2025-05-09",
@@ -17133,20 +17105,6 @@
 "dz:1685436"
 ],
 "duree": "43"
-},
-{
-"groupe": "Sinergy",
-"album": "8 LETTERS TO MYSELF",
-"date": "2025-08-08",
-"precision": "exact",
-"type": "album",
-"pochette": "https://cdn-images.dzcdn.net/images/cover/1da675fb36de4b90be75c9dbc35b9f67/500x500-000000-80-0-0.jpg",
-"source": "deezer",
-"deezer_id": 801415801,
-"refs": [
-"dz:2759"
-],
-"duree": "20"
 },
 {
 "groupe": "Dissection",
@@ -19427,34 +19385,6 @@
 "duree": "60"
 },
 {
-"groupe": "Saor",
-"album": "The Awakening MMXXVI",
-"date": "2026-10-07",
-"precision": "exact",
-"type": "ep",
-"pochette": "https://cdn-images.dzcdn.net/images/cover/b45300b4dd2cbe2e8b45ac8ee13f6645/500x500-000000-80-0-0.jpg",
-"source": "deezer",
-"deezer_id": 1045181092,
-"refs": [
-"dz:6768301"
-],
-"duree": "19"
-},
-{
-"groupe": "Gloryhammer",
-"album": "Starfighters of Leuchars",
-"date": "2026-10-13",
-"precision": "exact",
-"type": "ep",
-"pochette": "https://cdn-images.dzcdn.net/images/cover/120ce6b11da5cae3c577812de1a444b8/500x500-000000-80-0-0.jpg",
-"source": "deezer",
-"deezer_id": 1019864311,
-"refs": [
-"dz:4506681"
-],
-"duree": "17"
-},
-{
 "groupe": "Gloryhammer",
 "album": "Space 1993: Wrath of Kor-Virliath",
 "date": "2026-10-16",
@@ -19615,9 +19545,14 @@
 "precision": "exact",
 "type": "album",
 "pochette": "https://f4.bcbits.com/img/a0115146291_10.jpg",
-"pochette_page": "",
-"note": "",
-"source": "manuel"
+"source": "deezer+manuel+musicbrainz",
+"mb_rg": "d432444a-a6a8-48d2-9af4-5a14e090ea77",
+"refs": [
+"dz:63102512",
+"mb:abd04e0d-a059-4d1c-ad3f-1b754ca67641"
+],
+"deezer_id": 1078546292,
+"duree": "39"
 },
 {
 "groupe": "Forlorn Citadel",
@@ -19680,20 +19615,6 @@
 ],
 "deezer_id": 1127111801,
 "duree": "55"
-},
-{
-"groupe": "Sinergy",
-"album": "Heaven & Hell",
-"date": "2026-11-26",
-"precision": "exact",
-"type": "album",
-"pochette": "https://cdn-images.dzcdn.net/images/cover/dd36bea1ea025fb6b77ff3928e07bd92/500x500-000000-80-0-0.jpg",
-"source": "deezer",
-"deezer_id": 1154632571,
-"refs": [
-"dz:2759"
-],
-"duree": "33"
 },
 {
 "groupe": "Aether Realm",

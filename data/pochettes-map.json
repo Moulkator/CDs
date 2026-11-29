@@ -1,5 +1,5 @@
 {
-"maj": "2026-11-28T22:55:04Z",
+"maj": "2026-11-29T11:38:01Z",
 "ok": {
 "https://cdn-images.dzcdn.net/images/cover/00089ece00a7edbf419ffc0c2dc1fe24/500x500-000000-80-0-0.jpg": "data/pochettes/mini/389d30cdf4f4c6c3.jpg",
 "https://cdn-images.dzcdn.net/images/cover/0016c164ef0515fe3aac8337996e1b95/500x500-000000-80-0-0.jpg": "data/pochettes/mini/3cc326744815c775.jpg",
@@ -178,7 +178,6 @@
 "https://cdn-images.dzcdn.net/images/cover/1c82cf70a73dd95000f43d74b11a6631/500x500-000000-80-0-0.jpg": "data/pochettes/mini/cd7a63b854e636d4.jpg",
 "https://cdn-images.dzcdn.net/images/cover/1cbaad51b3bcadd530fb3d3aafe03b6f/500x500-000000-80-0-0.jpg": "data/pochettes/mini/0c0e7785c65a5be2.jpg",
 "https://cdn-images.dzcdn.net/images/cover/1d1900fa6381574264007f570e735c6a/500x500-000000-80-0-0.jpg": "data/pochettes/mini/587534e320b680a0.jpg",
-"https://cdn-images.dzcdn.net/images/cover/1da675fb36de4b90be75c9dbc35b9f67/500x500-000000-80-0-0.jpg": "data/pochettes/mini/8b8c3c783443d08e.jpg",
 "https://cdn-images.dzcdn.net/images/cover/1deb98ece735feb5ba22daccbf8148b2/500x500-000000-80-0-0.jpg": "data/pochettes/mini/15e4f89a975b5c17.jpg",
 "https://cdn-images.dzcdn.net/images/cover/1e1fe6a71089727b86e193d2363b87a8/500x500-000000-80-0-0.jpg": "data/pochettes/mini/bbff1e9d361ebd86.jpg",
 "https://cdn-images.dzcdn.net/images/cover/1e96128270d4bcc35116535e300e1211/500x500-000000-80-0-0.jpg": "data/pochettes/mini/8f44612baa84c5a9.jpg",
@@ -1079,7 +1078,6 @@
 "https://cdn-images.dzcdn.net/images/cover/bcc304e6a4251e488828e577a8248d67/500x500-000000-80-0-0.jpg": "data/pochettes/mini/a034af1347640e63.jpg",
 "https://cdn-images.dzcdn.net/images/cover/bcf0eefcf55ea91cc692aad0ed1f1366/500x500-000000-80-0-0.jpg": "data/pochettes/mini/1a7a72ebc751c312.jpg",
 "https://cdn-images.dzcdn.net/images/cover/bcf4447d5ea47127ffca7d96c3b799aa/500x500-000000-80-0-0.jpg": "data/pochettes/mini/323b249483f7d9f8.jpg",
-"https://cdn-images.dzcdn.net/images/cover/bcf44d1593c649bf7497b3ed5257bec8/500x500-000000-80-0-0.jpg": "data/pochettes/mini/96f8b0b9d34c1de1.jpg",
 "https://cdn-images.dzcdn.net/images/cover/bd19327d01220aa9e34580d9d1fa2fcd/500x500-000000-80-0-0.jpg": "data/pochettes/mini/6759f38dff0e12ed.jpg",
 "https://cdn-images.dzcdn.net/images/cover/bd195aecabe5ef863a74b23abba544ba/500x500-000000-80-0-0.jpg": "data/pochettes/mini/b66f00cc20d3b298.jpg",
 "https://cdn-images.dzcdn.net/images/cover/bd5395333ddedd74cd43fc6eef3dd533/500x500-000000-80-0-0.jpg": "data/pochettes/mini/b153b9a61cd5d266.jpg",
@@ -1252,7 +1250,6 @@
 "https://cdn-images.dzcdn.net/images/cover/dbe68bcbfbbdac9a835d75c4c47e1c6e/500x500-000000-80-0-0.jpg": "data/pochettes/mini/1288a1c8f213194d.jpg",
 "https://cdn-images.dzcdn.net/images/cover/dc41255e397d3dfe870e016edf011d60/500x500-000000-80-0-0.jpg": "data/pochettes/mini/51d5ef63631ce625.jpg",
 "https://cdn-images.dzcdn.net/images/cover/dcc0947a6f015b8615602a7a63568d84/500x500-000000-80-0-0.jpg": "data/pochettes/mini/56e9aadfd46a3ca0.jpg",
-"https://cdn-images.dzcdn.net/images/cover/dd36bea1ea025fb6b77ff3928e07bd92/500x500-000000-80-0-0.jpg": "data/pochettes/mini/c4d10c2d637780b1.jpg",
 "https://cdn-images.dzcdn.net/images/cover/dd3c70b20e119ed9ccd73a52b35f78fe/500x500-000000-80-0-0.jpg": "data/pochettes/mini/9bf321f79c97d866.jpg",
 "https://cdn-images.dzcdn.net/images/cover/dd4cfe7a0de0ae23e47376d83aa29d31/500x500-000000-80-0-0.jpg": "data/pochettes/mini/523fc7c9ac6f6ce7.jpg",
 "https://cdn-images.dzcdn.net/images/cover/dd64277dc9b87493e127c580168cf1e8/500x500-000000-80-0-0.jpg": "data/pochettes/mini/d81d89a67219ee62.jpg",
@@ -1414,7 +1411,6 @@
 "https://cdn-images.dzcdn.net/images/cover/f7f55469d668de561490d0728de57547/500x500-000000-80-0-0.jpg": "data/pochettes/mini/60a1cc91b8b69a30.jpg",
 "https://cdn-images.dzcdn.net/images/cover/f8078c3bcd13cd6a39a0b5809c32fb1c/500x500-000000-80-0-0.jpg": "data/pochettes/mini/5d0ff7e7f141f8c0.jpg",
 "https://cdn-images.dzcdn.net/images/cover/f817b7b3e9820b224042f3e220e89cc5/500x500-000000-80-0-0.jpg": "data/pochettes/mini/529d74d93b00e51b.jpg",
-"https://cdn-images.dzcdn.net/images/cover/f83e4d9f8097e4fce8f4f9631e083d5b/500x500-000000-80-0-0.jpg": "data/pochettes/mini/d9bca0c8818224e1.jpg",
 "https://cdn-images.dzcdn.net/images/cover/f84f1fa837e2fca267df626d950dcc55/500x500-000000-80-0-0.jpg": "data/pochettes/mini/c454b80c40f60981.jpg",
 "https://cdn-images.dzcdn.net/images/cover/f84f8889b74c389d79d3a89aefa03095/500x500-000000-80-0-0.jpg": "data/pochettes/mini/b9707553cacb9c07.jpg",
 "https://cdn-images.dzcdn.net/images/cover/f857e7914f4c5ccb4c46001f6b63a624/500x500-000000-80-0-0.jpg": "data/pochettes/mini/f9d50b3a5dd196de.jpg",

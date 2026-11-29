@@ -2524,7 +2524,7 @@
   "name": "Vader",
   "verified": true,
   "fixed": true,
-  "checked": "2026-11-28"
+  "checked": "2026-11-29"
  },
  "valhalore": {
   "mbid": "9c1551d0-527e-409e-8056-fe8b9e91c9d8",
@@ -2784,5 +2784,12 @@
   "disambiguation": "Atmospheric Black Metal from Russia",
   "verified": true,
   "checked": "2026-11-21"
+ },
+ "fading light": {
+  "mbid": "abd04e0d-a059-4d1c-ad3f-1b754ca67641",
+  "name": "Fading Light",
+  "disambiguation": null,
+  "verified": true,
+  "checked": "2026-11-29"
  }
 }
