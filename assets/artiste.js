@@ -10,10 +10,10 @@
   // titre sans les mentions d'édition (Deluxe, Remastered…), pour regrouper les versions d'un même disque
   // titre sans les mentions d'édition (Deluxe, Bonus…) pour regrouper les versions d'un même disque ; les remasters / ré-enregistrements restent à part
   function tnorm(t){ return norm(String(t||'').replace(/[\(\[][^\)\]]*[\)\]]/g,function(m){ return /(deluxe|bonus|expanded|digipak|special|limited|edition|édition)/i.test(m) && !/(remaster|anniversary|re-?record|version|live)/i.test(m) ? '' : m; }).replace(/\bdeluxe\b/ig,'')); }
-  var RE_SPLIT=/\bsplit\b|\s\/\s|\svs\.?\s/i, RE_LIVE=/\b(live|unplugged)\b|in concert|en concert/i, RE_REMA=/re-?record|remaster|remix|redux|re-?issue|anniversary|revisited|\bversion\b/i;
-  function categorie(x){ var t=x.titre||''; if(RE_SPLIT.test(t)) return 'split'; if(RE_LIVE.test(t)) return 'live'; if(RE_REMA.test(t)) return 'rema';
+  var RE_COMP=/best of|greatest hits|anthology|the very best|compilation|essentials|rarities|b-sides|the collection|\bcollected\b|singles collection/i, RE_SPLIT=/\bsplit\b|\s\/\s|\svs\.?\s/i, RE_LIVE=/\b(live|unplugged)\b|in concert|en concert/i, RE_REMA=/re-?record|remaster|remix|redux|re-?issue|anniversary|revisited|\bversion\b/i;
+  function categorie(x){ var t=x.titre||''; if(RE_SPLIT.test(t)) return 'split'; if(RE_LIVE.test(t)) return 'live'; if(x.type==='compile' || RE_COMP.test(t)) return 'compile'; if(RE_REMA.test(t)) return 'rema';
     if(x.type==='ep') return 'ep'; if(x.type==='single') return 'single'; if(x.type==='compile') return 'compile'; return 'album'; }
-  var FILTRES=[['tout','Tout'],['album','Albums'],['rema','Remasters / Re-recordings'],['live','Lives'],['ep','EPs'],['single','Singles'],['split','Splits']];
+  var FILTRES=[['tout','Tout'],['album','Albums'],['rema','Remasters / Re-recordings'],['live','Lives'],['ep','EPs'],['single','Singles'],['split','Splits'],['compile','Compilations']];
   function jsonp(url, ok, ko){
     var cb='art_'+Date.now()+'_'+Math.floor(Math.random()*1e6), sc=document.createElement('script');
     var t=setTimeout(function(){ fin(); ko&&ko(); },12000);
