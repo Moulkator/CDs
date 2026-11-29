@@ -1,5 +1,5 @@
 {
- "maj": "2026-11-29T10:44:10.514Z",
+ "maj": "2026-11-29T10:44:46.645Z",
  "statuts_sorties": {
   "black messiah|walls of vanaheim": "À écouter",
   "zmey gorynich|i": "À écouter",
@@ -5192,7 +5192,7 @@
      "title": ""
     }
    ],
-   "t": 1791471290198
+   "t": 1795949084561
   },
   "wolfchant|bloody tales of disgraced lands re recorded": {
    "id": "PLNDXDJtQAOakGC1S49o5ixgd0PoGi0qK7",
@@ -7789,6 +7789,19 @@
      "sc": 7
     }
    ],
+   "topic": false
+  },
+  "wolfchant|echoes of a time once past": {
+   "id": "RROW6Yg3h1w",
+   "video": true,
+   "title": "Wolfchant - Echoes of a Time Once Past (2026)",
+   "t": 1795949085144,
+   "bad": [
+    "PLuNRpNUnKumI8_hIifvCd-etwTSsy-bP2"
+   ],
+   "v": 4,
+   "partout": true,
+   "cands": [],
    "topic": false
   }
  },
