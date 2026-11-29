@@ -110,3 +110,33 @@ body.collection-mode #cadeauxTip,body.collection-mode #vResa{display:none!import
 .resa-cov.mien{background:#2f7d3a}
 #vCouv > .resa-cov{font-size:1rem;padding:8px 16px}
 #pageLists .card.resa-mien,#pageLists .cell.resa-mien,.rw-item.resa-mien{background:#15241a;border-color:#2f5d33}
+/* Discographie d'un artiste (clic sur un nom de groupe) */
+#vGroupe,#listGrid .artistname,.rw-item > b,#pageSorties .card .g,#randG,.cmdrow b{cursor:pointer}
+#vGroupe:hover,#listGrid .artistname:hover,.rw-item > b:hover,#pageSorties .card .g:hover,#randG:hover,.cmdrow b:hover{text-decoration:underline;text-underline-offset:3px}
+html.ap-lock,html.ap-lock body{overflow:hidden}
+#artPanel{display:none;position:fixed;inset:0;z-index:200;background:rgba(6,7,10,.82);backdrop-filter:blur(3px)}
+#artPanel.on{display:block}
+#artPanel .ap-in{max-width:1080px;height:100%;margin:0 auto;overflow-y:auto;background:var(--panel,#15181e);border-left:1px solid var(--line,#2a2f3a);border-right:1px solid var(--line,#2a2f3a);padding:0 18px calc(24px + var(--mp-h,0px))}
+#artPanel .ap-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:14px;padding:14px 0 12px;margin-bottom:14px;background:var(--panel,#15181e);border-bottom:1px solid var(--line,#2a2f3a)}
+#artPanel .ap-pic{flex:0 0 58px;height:58px;border-radius:50%;background:#22263a center/cover no-repeat}
+#artPanel .ap-tit{flex:1;min-width:0}
+#artPanel .ap-name{color:var(--gold,#c9a227);font-weight:900;font-size:1.3rem;letter-spacing:1.5px;text-transform:uppercase;line-height:1.15}
+#artPanel .ap-sub{color:var(--muted,#9a93c4);font-size:.85rem;margin-top:3px}
+#artPanel .ap-opt{color:var(--muted,#9a93c4);font-size:.8rem;display:flex;align-items:center;gap:5px;cursor:pointer;white-space:nowrap}
+#artPanel .ap-close{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:1px solid var(--line,#2a2f3a);background:var(--panel2,#1c2028);color:var(--text,#e8e4da);font-size:1rem;cursor:pointer}
+#artPanel .ap-close:hover{border-color:var(--gold,#c9a227);color:var(--gold,#c9a227)}
+#artPanel .ap-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+#artPanel .ap-card{background:var(--panel2,#1c2028);border:1px solid var(--line,#2a2f3a);border-radius:12px;padding:8px;display:flex;flex-direction:column;gap:3px;text-align:center}
+#artPanel .ap-card.possede{border-color:#2f5d33}
+#artPanel .ap-card a{text-decoration:none}#artPanel .ap-card img,#artPanel .ap-ph{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:8px;display:block;margin-bottom:5px;background:#12141a}
+#artPanel .ap-ph{display:flex;align-items:center;justify-content:center;color:#4a3f5e;font-size:2rem}
+#artPanel .ap-t{font-weight:700;font-size:.86rem;line-height:1.2;color:var(--text,#e8e4da)}
+#artPanel .ap-d{font-size:.74rem;color:var(--muted,#9a93c4)}
+#artPanel .ap-bs{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;margin-top:4px}
+#artPanel .ap-b{font-size:.68rem;font-weight:700;border-radius:999px;padding:2px 8px;background:#262b35;color:#ddd}
+#artPanel .ap-b.ap-coll{background:#2f5d33;color:#d8f5d8}
+#artPanel .ap-b.ap-cmd{background:#1f4f7a;color:#d6ebff}
+#artPanel .ap-b.ap-wish{background:#7a5c12;color:#ffe9a8}
+#artPanel .ap-b.ap-avenir{background:#5a2a6a;color:#f0d6ff}
+#artPanel .ap-vide{color:var(--muted,#9a93c4);text-align:center;padding:30px;grid-column:1/-1}
+@media (max-width:600px){#artPanel .ap-in{padding:0 10px calc(20px + var(--mp-h,0px))}#artPanel .ap-grid{grid-template-columns:repeat(2,1fr);gap:10px}#artPanel .ap-pic{flex-basis:44px;height:44px}#artPanel .ap-name{font-size:1.05rem}}
