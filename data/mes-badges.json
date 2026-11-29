@@ -1,5 +1,5 @@
 {
- "maj": "2026-11-29T10:44:00.350Z",
+ "maj": "2026-11-29T10:44:10.514Z",
  "statuts_sorties": {
   "black messiah|walls of vanaheim": "À écouter",
   "zmey gorynich|i": "À écouter",
@@ -5376,7 +5376,9 @@
    "video": true,
    "title": "Forlorn Citadel - An Oath Undone (Full Album Premiere)",
    "t": 1791898039089,
-   "bad": []
+   "bad": [],
+   "v": 4,
+   "partout": true
   },
   "@artist|inferi": {
    "channelId": "UCzEWBVA5BRN1w7ftZigyUag",
