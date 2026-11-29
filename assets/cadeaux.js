@@ -95,7 +95,8 @@
     root=root||document; if(document.body.classList.contains('collection-mode')) return;
     Array.prototype.forEach.call(root.querySelectorAll('#listGrid .cell[data-idx], #recentWishGrid .rw-item'),function(el){
       var old=el.querySelector('.resa-tag'); if(old) old.remove(); el.classList.remove('resa-pris','resa-mien');
-      var hote=el.querySelector('.coverwrap')||el;
+      var hote=el.querySelector('.coverwrap')||el.querySelector(':scope > .rw-cov');
+      if(!hote){ var im=el.querySelector(':scope > img, :scope > .phsmall'); if(!im) return; hote=document.createElement('span'); hote.className='rw-cov'; im.parentNode.insertBefore(hote,im); hote.appendChild(im); }
       var ga=groupeAlbum(el), r=ga?resa(ga[0],ga[1]):null; badgeCouv(hote,r); if(!r) return;
       el.classList.add(r.mien?'resa-mien':'resa-pris');
       var t=document.createElement('span'); t.className='resa-tag'; t.textContent=r.mien?'🎁 Réservé par toi':'🎁 Déjà réservé'+(r.n?' ('+r.n+')':'');

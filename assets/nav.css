@@ -89,7 +89,7 @@ body:not(.owner) [data-act=ytbad],body:not(.owner) [data-act=ytlink]{display:non
 .resa-box.mien .resa-badge{background:#1d3a22;color:#a8e6a8;border-color:#2f5d33}
 .resa-annul{cursor:pointer;background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:5px 10px;font-size:.75rem}
 .resa-annul:hover{border-color:#a04040;color:#ff9a9a}
-.resa-pris .coverwrap img,.resa-pris > img,.resa-pris .phsmall{filter:grayscale(1) brightness(.55)}
+.resa-pris .coverwrap img,.resa-pris > img,.resa-pris .rw-cov img,.resa-pris .phsmall{filter:grayscale(1) brightness(.55)}
 .resa-pris{opacity:.8}
 .resa-tag{display:block;margin-top:4px;font-size:.72rem!important;font-weight:800;color:#ffe08a!important}
 .resa-mien .resa-tag{color:#a8e6a8!important}
@@ -105,7 +105,7 @@ body.collection-mode #cadeauxTip,body.collection-mode #vResa{display:none!import
 #vCouv{position:relative;display:inline-block;line-height:0}
 #vCouv.resa-pris #cardImg,#vCouv.resa-pris .ph{filter:grayscale(1) brightness(.55)}
 .rw-item{position:relative}
-.resa-cov{position:absolute;top:8px;left:8px;z-index:3;line-height:1.1;pointer-events:none;border-radius:999px;padding:4px 9px;font-size:.72rem;font-weight:800;color:#fff;background:#a8322f;box-shadow:0 2px 8px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.35)}
-.rw-item > .resa-cov{top:14px;left:14px}
+.resa-cov{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;z-index:3;line-height:1.1;pointer-events:none;border-radius:999px;padding:4px 9px;font-size:.72rem;font-weight:800;color:#fff;background:#a8322f;box-shadow:0 2px 8px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.35)}
+.rw-cov{position:relative;display:block;width:100%;line-height:0}
 .resa-cov.mien{background:#2f7d3a}
-#vCouv > .resa-cov{top:12px;left:12px;font-size:.9rem;padding:6px 12px}
+#vCouv > .resa-cov{font-size:1rem;padding:8px 16px}
