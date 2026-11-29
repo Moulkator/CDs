@@ -1,5 +1,5 @@
 {
- "maj": "2026-11-29T10:38:59.005Z",
+ "maj": "2026-11-29T10:39:12.357Z",
  "statuts_sorties": {
   "black messiah|walls of vanaheim": "À écouter",
   "zmey gorynich|i": "À écouter",
@@ -7723,6 +7723,13 @@
    "partout": true,
    "cands": [],
    "topic": false
+  },
+  "sinergy|heaven hell": {
+   "none": 1,
+   "t": 1795948741293,
+   "bad": [
+    "PLb0GuUcc8JnQsMh8Yo_5ofkQ_KC8L_qee"
+   ]
   }
  },
  "youtube_skip": [
@@ -8280,7 +8287,8 @@
   "nordheim|muscle mummy",
   "angelus apatrida|the reckoning",
   "trivium|crown in the grave",
-  "tyr|tyr"
+  "tyr|tyr",
+  "sinergy|heaven hell"
  ],
  "decouvertes": [
   "Dark Tranquillity",
