@@ -1,5 +1,5 @@
 {
- "maj": "2026-11-29T11:11:22.152Z",
+ "maj": "2026-11-29T13:49:34.672Z",
  "statuts_sorties": {
   "black messiah|walls of vanaheim": "À écouter",
   "zmey gorynich|i": "À écouter",
@@ -7804,6 +7804,34 @@
    "v": 4,
    "partout": true,
    "cands": [],
+   "topic": false
+  },
+  "manegarm|nattvasen": {
+   "id": "NwDgZUKfmtw",
+   "video": true,
+   "title": "Manegarm - Nattväsen [Full Album]",
+   "t": 1795960173170,
+   "bad": [
+    "PLnwUx43NhUZEkMMzjzxZIGTT9CuBAcMh8"
+   ],
+   "v": 4,
+   "partout": true,
+   "cands": [
+    {
+     "id": "CW4-iS_1JzA",
+     "video": true,
+     "title": "Månegarm - Nattväsen 2009 | FULL ALBUM",
+     "partout": true,
+     "sc": 8
+    },
+    {
+     "id": "YJQaTCydszg",
+     "video": true,
+     "title": "Månegarm- Nattväsen (Album 2009)",
+     "partout": true,
+     "sc": 7
+    }
+   ],
    "topic": false
   }
  },
