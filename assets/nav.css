@@ -117,7 +117,7 @@ html.ap-lock,html.ap-lock body{overflow:hidden}
 #artPanel{display:none;position:fixed;inset:0;z-index:200;background:rgba(6,7,10,.82);backdrop-filter:blur(3px)}
 #artPanel.on{display:block}
 #artPanel .ap-in{max-width:1080px;height:100%;margin:0 auto;overflow-y:auto;background:var(--panel,#15181e);border-left:1px solid var(--line,#2a2f3a);border-right:1px solid var(--line,#2a2f3a);padding:0 18px calc(24px + var(--mp-h,0px))}
-#artPanel .ap-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:14px;padding:14px 0 12px;margin-bottom:14px;background:var(--panel,#15181e);border-bottom:1px solid var(--line,#2a2f3a)}
+#artPanel .ap-top{position:sticky;top:0;z-index:2;background:var(--panel,#15181e);border-bottom:1px solid var(--line,#2a2f3a);margin-bottom:14px}#artPanel .ap-head{display:flex;align-items:center;gap:14px;padding:14px 0 10px}
 #artPanel .ap-pic{flex:0 0 58px;height:58px;border-radius:50%;background:#22263a center/cover no-repeat}
 #artPanel .ap-tit{flex:1;min-width:0}
 #artPanel .ap-name{color:var(--gold,#c9a227);font-weight:900;font-size:1.3rem;letter-spacing:1.5px;text-transform:uppercase;line-height:1.15}
@@ -145,3 +145,9 @@ html.ap-lock,html.ap-lock body{overflow:hidden}
 #artPanel .ap-card .coverwrap img{margin:0;border-radius:0}
 #artPanel .ap-d a{color:var(--muted,#9a93c4);text-decoration:underline}
 #artPanel .ov-bar{margin:4px 0 2px}
+#artPanel .ap-filtres{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;padding:0 0 12px}
+#artPanel .ap-filtres button{cursor:pointer;border:1px solid var(--line,#2a2f3a);background:var(--panel2,#1c2028);color:var(--text,#e8e4da);border-radius:999px;padding:6px 12px;font:600 .8rem/1.1 inherit}
+#artPanel .ap-filtres button span{color:var(--muted,#9a93c4);font-weight:700;margin-left:3px}
+#artPanel .ap-filtres button.on{background:var(--gold,#c9a227);color:#0c0e11;border-color:transparent}
+#artPanel .ap-filtres button.on span{color:#0c0e11}
+@media (max-width:600px){#artPanel .ap-filtres button{padding:5px 9px;font-size:.74rem}}

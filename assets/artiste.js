@@ -8,7 +8,12 @@
   function esc(s){ return (s==null?'':String(s)).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
   function norm(s){ return (s==null?'':String(s)).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim(); }
   // titre sans les mentions d'édition (Deluxe, Remastered…), pour regrouper les versions d'un même disque
-  function tnorm(t){ return norm(String(t||'').replace(/[\(\[][^\)\]]*(deluxe|edition|édition|remaster|bonus|version|expanded|anniversary|digipak|reissue|special|limited)[^\)\]]*[\)\]]/ig,'').replace(/\b(deluxe|remastered|remaster)\b/ig,'')); }
+  // titre sans les mentions d'édition (Deluxe, Bonus…) pour regrouper les versions d'un même disque ; les remasters / ré-enregistrements restent à part
+  function tnorm(t){ return norm(String(t||'').replace(/[\(\[][^\)\]]*[\)\]]/g,function(m){ return /(deluxe|bonus|expanded|digipak|special|limited|edition|édition)/i.test(m) && !/(remaster|anniversary|re-?record|version|live)/i.test(m) ? '' : m; }).replace(/\bdeluxe\b/ig,'')); }
+  var RE_SPLIT=/\bsplit\b|\s\/\s|\svs\.?\s/i, RE_LIVE=/\b(live|unplugged)\b|in concert|en concert/i, RE_REMA=/re-?record|remaster|remix|redux|re-?issue|anniversary|revisited|\bversion\b/i;
+  function categorie(x){ var t=x.titre||''; if(RE_SPLIT.test(t)) return 'split'; if(RE_LIVE.test(t)) return 'live'; if(RE_REMA.test(t)) return 'rema';
+    if(x.type==='ep') return 'ep'; if(x.type==='single') return 'single'; if(x.type==='compile') return 'compile'; return 'album'; }
+  var FILTRES=[['tout','Tout'],['album','Albums'],['rema','Remasters / Re-recordings'],['live','Lives'],['ep','EPs'],['single','Singles'],['split','Splits']];
   function jsonp(url, ok, ko){
     var cb='art_'+Date.now()+'_'+Math.floor(Math.random()*1e6), sc=document.createElement('script');
     var t=setTimeout(function(){ fin(); ko&&ko(); },12000);
@@ -34,12 +39,12 @@
   function panneau(){
     var p=document.getElementById('artPanel'); if(p) return p;
     p=document.createElement('div'); p.id='artPanel';
-    p.innerHTML='<div class="ap-in"><div class="ap-head"><div class="ap-pic"></div><div class="ap-tit"><div class="ap-name"></div><div class="ap-sub"></div></div>'+
-      '<label class="ap-opt"><input type="checkbox" id="apSingles"> Singles</label><button type="button" class="ap-close" title="Fermer (Échap)">✕</button></div><div class="ap-grid"></div></div>';
+    p.innerHTML='<div class="ap-in"><div class="ap-top"><div class="ap-head"><div class="ap-pic"></div><div class="ap-tit"><div class="ap-name"></div><div class="ap-sub"></div></div>'+
+      '<button type="button" class="ap-close" title="Fermer (Échap)">✕</button></div><div class="ap-filtres"></div></div><div class="ap-grid"></div></div>';
     document.body.appendChild(p);
     p.addEventListener('click',function(e){ if(e.target===p) fermer(); });
     p.querySelector('.ap-close').addEventListener('click',function(){ fermer(); });
-    p.querySelector('#apSingles').addEventListener('change',function(){ afficher(); });
+    p.querySelector('.ap-filtres').addEventListener('click',function(e){ var b=e.target.closest('[data-f]'); if(!b||!COURANT) return; COURANT.filtre=b.getAttribute('data-f'); afficher(); p.querySelector('.ap-in').scrollTop=0; });
     return p;
   }
   var COURANT=null;
@@ -48,7 +53,7 @@
     var p=panneau(), mon=++jeton; COURANT={nom:nom, liste:null, nb:{}};
     p.querySelector('.ap-name').textContent=nom; p.querySelector('.ap-sub').textContent='Chargement de la discographie…';
     p.querySelector('.ap-pic').style.backgroundImage=''; p.querySelector('.ap-grid').innerHTML='';
-    p.querySelector('#apSingles').checked=false;
+    p.querySelector('.ap-filtres').innerHTML='';
     p.classList.add('on'); document.documentElement.classList.add('ap-lock'); p.querySelector('.ap-in').scrollTop=0;
     if(!ouvert){ ouvert=true; try{ history.pushState({artPanel:1},'',location.href); }catch(e){} }
     charger().then(function(D){ if(mon!==jeton) return; deezer(nom,D,function(ar,albums){ if(mon!==jeton) return; fusion(nom,D,ar,albums); }); });
@@ -94,13 +99,14 @@
 
   function afficher(){
     var p=panneau(), C=COURANT; if(!C||!C.liste) return;
-    var singles=p.querySelector('#apSingles').checked, n={album:0,ep:0,single:0,compile:0}, nColl=0;
-    C.liste.forEach(function(x){ n[x.type]=(n[x.type]||0)+1; if(x.st.coll) nColl++; });
-    var vis=C.liste.filter(function(x){ return singles || x.type!=='single'; });
+    var n={tout:C.liste.length}, nColl=0, f=C.filtre||'tout';
+    C.liste.forEach(function(x){ x.cat=categorie(x); n[x.cat]=(n[x.cat]||0)+1; if(x.st.coll) nColl++; });
+    if(f!=='tout' && !n[f]) f=C.filtre='tout';
+    var vis=C.liste.filter(function(x){ return f==='tout' || x.cat===f; });
+    p.querySelector('.ap-filtres').innerHTML=FILTRES.filter(function(F){ return F[0]==='tout' || n[F[0]]; }).map(function(F){ return '<button type="button" data-f="'+F[0]+'" class="'+(F[0]===f?'on':'')+'">'+F[1]+' <span>'+n[F[0]]+'</span></button>'; }).join('');
     var pic=C.ar&&(C.ar.picture_medium||C.ar.picture); p.querySelector('.ap-pic').style.backgroundImage=pic?'url("'+pic+'")':'';
-    var sub=[n.album?n.album+' album'+(n.album>1?'s':''):'', n.ep?n.ep+' EP':'', n.compile?n.compile+' compil.':'', n.single?n.single+' single'+(n.single>1?'s':''):''].filter(Boolean).join(' · ');
+    var sub=[n.album?n.album+' album'+(n.album>1?'s':'')+' studio':'', n.ep?n.ep+' EP':'', n.live?n.live+' live'+(n.live>1?'s':''):''].filter(Boolean).join(' · ');
     p.querySelector('.ap-sub').textContent=(sub||'Aucun disque trouvé')+(nColl?' — '+nColl+' dans la collection':'')+(C.ar?'':' (introuvable sur Deezer)');
-    p.querySelector('.ap-opt').style.display=n.single?'':'none';
     var g=p.querySelector('.ap-grid'); C.vis=vis;
     g.innerHTML=vis.map(function(x,i){ return carte(x,i); }).join('') || '<div class="ap-vide">Rien trouvé pour ce groupe.</div>';
     Array.prototype.forEach.call(g.querySelectorAll('.ap-card'),function(el){ lier(el, vis[+el.getAttribute('data-i')]); });
