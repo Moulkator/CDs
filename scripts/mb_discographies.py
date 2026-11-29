@@ -57,6 +57,8 @@ def main():
     def priorite(k):
         if k not in index or not os.path.exists(fichier(k)):
             return "0000"
+        if "ma" not in load_json(fichier(k), {}):   # ancienne fiche sans le lien Metallum
+            return "0001"
         return index[k]
 
     a_faire = [k for k in sorted(cibles, key=priorite) if priorite(k) < limite][:MAX_PAR_PASSAGE]
