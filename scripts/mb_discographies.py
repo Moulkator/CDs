@@ -6,18 +6,20 @@
       "rg": [[titre, date, type principal, "types secondaires séparés par des virgules"], …]}}}
 
 À chaque passage, on (re)télécharge au plus MAX_PAR_PASSAGE groupes : d'abord ceux jamais vus,
-puis ceux dont la fiche a plus de RAFRAICHIR_JOURS jours.
+puis ceux dont la fiche a plus de RAFRAICHIR_JOURS jours (dans la limite de BUDGET_SECONDES).
 """
 import json
 import os
 import sys
+import time
 from datetime import date, timedelta
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from update_sorties import mb_get, norm, load_json, DATA  # noqa: E402
 
 OUT = os.path.join(DATA, "discos-mb.json")
-MAX_PAR_PASSAGE = 80
+MAX_PAR_PASSAGE = 400
+BUDGET_SECONDES = 12 * 60   # au premier passage, tout ne tient pas forcément : la suite au passage suivant
 RAFRAICHIR_JOURS = 30
 TODAY = date.today()
 
@@ -55,7 +57,11 @@ def main():
 
     a_faire = [k for k in sorted(cibles, key=priorite) if priorite(k) < limite][:MAX_PAR_PASSAGE]
     print(f"Discographies MusicBrainz : {len(a_faire)} groupe(s) à mettre à jour sur {len(cibles)}")
+    debut = time.time()
     for k in a_faire:
+        if time.time() - debut > BUDGET_SECONDES:
+            print("  … temps écoulé, la suite au prochain passage")
+            break
         rgs = release_groups(cibles[k])
         if rgs is None:
             continue
