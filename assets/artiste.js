@@ -11,7 +11,9 @@
   // titre sans les mentions d'édition (Deluxe, Bonus…) pour regrouper les versions d'un même disque ; les remasters / ré-enregistrements restent à part
   function tnorm(t){ return norm(String(t||'').replace(/[\(\[][^\)\]]*[\)\]]/g,function(m){ return /(deluxe|bonus|expanded|digipak|special|limited|edition|édition)/i.test(m) && !/(remaster|anniversary|re-?record|version|live)/i.test(m) ? '' : m; }).replace(/\bdeluxe\b/ig,'')); }
   var RE_COMP=/best of|greatest hits|anthology|the very best|compilation|essentials|rarities|b-sides|the collection|\bcollected\b|singles collection/i, RE_SPLIT=/\bsplit\b|\s\/\s|\svs\.?\s/i, RE_LIVE=/\b(live|unplugged)\b|in concert|en concert/i, RE_REMA=/re-?record|remaster|remix|redux|re-?issue|anniversary|revisited|\bversion\b/i;
-  function categorie(x){ var t=x.titre||''; if(RE_SPLIT.test(t)) return 'split'; if(RE_LIVE.test(t)) return 'live'; if(x.type==='compile' || RE_COMP.test(t)) return 'compile'; if(RE_REMA.test(t)) return 'rema';
+  function categorie(x){ var t=x.titre||''; if(RE_SPLIT.test(t)) return 'split';
+    var sec=(x.mb&&x.mb.sec)||[]; if(sec.indexOf('compilation')>=0) return 'compile'; if(sec.indexOf('live')>=0) return 'live'; if(sec.indexOf('remix')>=0) return 'rema';
+    if(sec.length || (x.mb && x.mb.pt==='other')) return 'autre'; if(RE_LIVE.test(t)) return 'live'; if(x.type==='compile' || RE_COMP.test(t)) return 'compile'; if(RE_REMA.test(t)) return 'rema';
     if(x.type==='ep') return 'ep'; if(x.type==='single') return 'single'; if(x.type==='compile') return 'compile'; return 'album'; }
   var FILTRES=[['tout','Tout'],['album','Albums'],['rema','Remasters / Re-recordings'],['live','Lives'],['ep','EPs'],['single','Singles'],['split','Splits'],['compile','Compilations']];
   function jsonp(url, ok, ko){
@@ -24,8 +26,8 @@
   function getJSON(u){ return fetch(u+'?_='+Math.floor(Date.now()/60000)).then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; }); }
   function charger(){
     if(DATA) return Promise.resolve(DATA);
-    return Promise.all(['data/sorties.json','data/collection.json','data/wishlist.json','data/mes-badges.json','data/artists.json'].map(getJSON)).then(function(r){
-      DATA={ sorties:(r[0]&&r[0].items)||[], coll:r[1]||[], wish:r[2]||[], badges:r[3]||{}, artists:r[4]||[] }; return DATA;
+    return Promise.all(['data/sorties.json','data/collection.json','data/wishlist.json','data/mes-badges.json','data/artists.json','data/mbid-cache.json'].map(getJSON)).then(function(r){
+      DATA={ sorties:(r[0]&&r[0].items)||[], coll:r[1]||[], wish:r[2]||[], badges:r[3]||{}, artists:r[4]||[], mbid:r[5]||{} }; return DATA;
     });
   }
   function owner(){ return document.body.classList.contains('owner'); }
@@ -56,7 +58,9 @@
     p.querySelector('.ap-filtres').innerHTML='';
     p.classList.add('on'); document.documentElement.classList.add('ap-lock'); p.querySelector('.ap-in').scrollTop=0;
     if(!ouvert){ ouvert=true; try{ history.pushState({artPanel:1},'',location.href); }catch(e){} }
-    charger().then(function(D){ if(mon!==jeton) return; deezer(nom,D,function(ar,albums){ if(mon!==jeton) return; fusion(nom,D,ar,albums); }); });
+    charger().then(function(D){ if(mon!==jeton) return;
+      var dz=new Promise(function(ok){ deezer(nom,D,function(ar,albums){ ok([ar,albums]); }); });
+      Promise.all([dz, musicbrainz(nom,D)]).then(function(r){ if(mon!==jeton) return; fusion(nom,D,r[0][0],r[0][1],r[1]); }); });
   }
   function fermer(depuisHistorique){
     var p=document.getElementById('artPanel'); if(!p||!p.classList.contains('on')) return;
@@ -76,16 +80,41 @@
     },function(){ fini(null,[]); });
   }
 
-  function fusion(nom,D,ar,albums){
-    var ng=norm(nom), today=new Date().toISOString().slice(0,10), par={};
-    function ajoute(t,o){ var k=tnorm(t)+'|'+(o.type==='single'?'s':''); if(!tnorm(t)) return; var x=par[k];
-      if(!x){ par[k]=o; o.titre=t; o.titres=[t]; o.st={}; return; }
+  // MusicBrainz : types précis (Compilation, Live, Remix…) + disques absents de Deezer
+  function attendre(ms){ return new Promise(function(ok){ setTimeout(ok,ms); }); }
+  function mbGet(u){ var c=new AbortController(), t=setTimeout(function(){ c.abort(); },9000);
+    return fetch('https://musicbrainz.org/ws/2/'+u+(u.indexOf('?')<0?'?':'&')+'fmt=json',{signal:c.signal}).then(function(r){ clearTimeout(t); return r.ok?r.json():null; }).catch(function(){ clearTimeout(t); return null; }); }
+  function musicbrainz(nom,D){
+    var ng=norm(nom), conf=D.artists.filter(function(a){ return norm(a.groupe)===ng; })[0]||{}, cache=(D.mbid||{})[ng]||{};
+    var id=conf.mbid||cache.mbid;
+    var trouve=id?Promise.resolve(id):mbGet('artist?query='+encodeURIComponent('artist:"'+nom+'"')+'&limit=5').then(function(r){
+      var a=((r&&r.artists)||[]).filter(function(x){ return norm(x.name)===ng; })[0]; return a?a.id:null; });
+    return trouve.then(function(mbid){ if(!mbid) return [];
+      var tous=[];
+      function page(off){ return mbGet('release-group?artist='+mbid+'&limit=100&offset='+off).then(function(r){
+        var rg=(r&&r['release-groups'])||[]; tous=tous.concat(rg);
+        if(r && off+100<(r['release-group-count']||0) && off<300) return attendre(1100).then(function(){ return page(off+100); });
+        return tous; }); }
+      return (id?Promise.resolve():attendre(1100)).then(function(){ return page(0); });
+    }).catch(function(){ return []; });
+  }
+  function fusion(nom,D,ar,albums,mbs){
+    var ng=norm(nom), today=new Date().toISOString().slice(0,10), par={}, alias={};
+    // « Titre : sous-titre » et « Titre » désignent le même disque (ex. Deezer coupe souvent le sous-titre)
+    function ajoute(t,o){ if(!tnorm(t)) return; var suf='|'+(o.type==='single'?'s':''), k=tnorm(t)+suf, base=tnorm(String(t).split(/\s*(?::|–|—|\s-\s)\s*/)[0]), kb=base+suf;
+      if(!par[k]){ if(alias[k]) k=alias[k]; else if(base.length>=4 && kb!==k && par[kb]) k=kb; }
+      var x=par[k];
+      if(!x){ par[k]=o; o.titre=t; o.titres=[t]; o.st={}; if(base.length>=4 && kb!==k && !alias[kb]) alias[kb]=k; return; }
       if(x.titres.indexOf(t)<0) x.titres.push(t);
       if(o.date && (!x.date || (o.date.length>x.date.length && o.date.slice(0,4)===x.date.slice(0,4)) || (o.date.length===x.date.length && o.date<x.date))) x.date=o.date;
       if(x.type!=='album' && o.type==='album') x.type='album';
       if(String(t).length<String(x.titre).length) x.titre=t;
-      if(!x.cover && o.cover) x.cover=o.cover; if(!x.lien && o.lien) x.lien=o.lien; }
+      if(o.mb && !x.mb) x.mb=o.mb;
+      if((!x.cover || /coverartarchive/.test(x.cover)) && o.cover && !/coverartarchive/.test(o.cover)) x.cover=o.cover; else if(!x.cover && o.cover) x.cover=o.cover; if(!x.lien && o.lien) x.lien=o.lien; }
     albums.forEach(function(a){ ajoute(a.title,{date:a.release_date||'', type:a.record_type||'album', cover:a.cover_medium||'', big:a.cover_big||'', lien:a.link||''}); });
+    (mbs||[]).forEach(function(g){ var pt=(g['primary-type']||'').toLowerCase(), sec=(g['secondary-types']||[]).map(function(x){ return String(x).toLowerCase(); });
+      if(!pt && !sec.length) return;
+      ajoute(g.title,{date:g['first-release-date']||'', type:pt==='ep'?'ep':pt==='single'?'single':'album', mb:{pt:pt,sec:sec}, cover:'https://coverartarchive.org/release-group/'+g.id+'/front-250'}); });
     D.sorties.forEach(function(i){ if(norm(i.groupe)===ng) ajoute(i.album,{date:i.date||'', type:i.type||'album', cover:i.pochette||''}); });
     function statut(liste,cle){ (liste||[]).forEach(function(r){ if(!r||norm(r.groupe)!==ng||!r.album) return; var k=tnorm(r.album)+'|';
       if(!par[k]) ajoute(r.album,{date:String(r.annee||'').slice(0,4), type:'album', cover:r.pochette||''}); if(par[k]) par[k].st[cle]=1; }); }
