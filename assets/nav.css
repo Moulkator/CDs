@@ -151,3 +151,18 @@ html.ap-lock,html.ap-lock body{overflow:hidden}
 #artPanel .ap-filtres button.on{background:var(--gold,#c9a227);color:#0c0e11;border-color:transparent}
 #artPanel .ap-filtres button.on span{color:#0c0e11}
 @media (max-width:600px){#artPanel .ap-filtres button{padding:5px 9px;font-size:.74rem}}
+/* Boutons sur la pochette : tuiles (icône + mot court), 2 par ligne */
+.ov-box.ov-tuiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:center;justify-content:stretch;gap:6px;padding:10px}
+.ov-tuiles .ov-b{width:100%;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:8px 4px 7px;border-radius:12px;font-size:.7rem;line-height:1.1;white-space:nowrap}
+.ov-tuiles .ov-i{font-size:1.3rem;line-height:1}
+.ov-tuiles .ov-l{max-width:100%;overflow:hidden;text-overflow:ellipsis;font-weight:800;letter-spacing:.2px}
+.ov-tuiles.ov-impair .ov-b:last-child{grid-column:1/-1}
+.ov-tuiles .ov-b:only-child{grid-column:1/-1;justify-self:center;width:min(100%,160px)}
+.ov-tuiles .ov-b:hover{filter:brightness(1.18);transform:translateY(-1px)}
+.ov-ytq{background:#3a1e1e;border-color:rgba(255,120,120,.45)}
+.ov-cmd{background:#1f4f7a}
+@media (min-width:601px){.ov-tuiles .ov-b{font-size:.74rem}}
+.ytq-line{margin:2px 0 12px;text-align:center}.ytq-line a{color:var(--muted,#9a93c4);font-size:.82rem;text-decoration:underline;text-underline-offset:3px}.ytq-line a:hover{color:#ff8a80}
+#artPanel .ap-liens{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;font-size:.72rem}#artPanel .ap-liens a{color:var(--muted,#9a93c4);text-decoration:underline;text-underline-offset:2px}#artPanel .ap-liens a:hover{color:var(--text,#e8e4da)}
+#artPanel .ap-ma{flex:0 0 auto;border:1px solid var(--line,#2a2f3a);border-radius:999px;padding:7px 12px;font-size:.8rem;font-weight:700;color:var(--text,#e8e4da);text-decoration:none;background:var(--panel2,#1c2028)}#artPanel .ap-ma:hover{border-color:var(--gold,#c9a227);color:var(--gold,#c9a227)}
+@media (max-width:600px){#artPanel .ap-ma{padding:5px 9px;font-size:.72rem}}

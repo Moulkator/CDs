@@ -41,7 +41,7 @@
   function panneau(){
     var p=document.getElementById('artPanel'); if(p) return p;
     p=document.createElement('div'); p.id='artPanel';
-    p.innerHTML='<div class="ap-in"><div class="ap-top"><div class="ap-head"><div class="ap-pic"></div><div class="ap-tit"><div class="ap-name"></div><div class="ap-sub"></div></div>'+
+    p.innerHTML='<div class="ap-in"><div class="ap-top"><div class="ap-head"><div class="ap-pic"></div><div class="ap-tit"><div class="ap-name"></div><div class="ap-sub"></div></div><a class="ap-ma" target="_blank" rel="noopener" title="Fiche du groupe sur Metallum">Metallum ↗</a>'+
       '<button type="button" class="ap-close" title="Fermer (Échap)">✕</button></div><div class="ap-filtres"></div></div><div class="ap-grid"></div></div>';
     document.body.appendChild(p);
     p.addEventListener('click',function(e){ if(e.target===p) fermer(); });
@@ -53,7 +53,7 @@
   function ouvrir(nom){
     nom=String(nom||'').trim(); if(!nom) return;
     var p=panneau(), mon=++jeton; COURANT={nom:nom, liste:null, nb:{}};
-    p.querySelector('.ap-name').textContent=nom; p.querySelector('.ap-sub').textContent='Chargement de la discographie…';
+    p.querySelector('.ap-name').textContent=nom; p.querySelector('.ap-ma').href='https://www.metal-archives.com/search?searchString='+encodeURIComponent(nom)+'&type=band_name'; p.querySelector('.ap-sub').textContent='Chargement de la discographie…';
     p.querySelector('.ap-pic').style.backgroundImage=''; p.querySelector('.ap-grid').innerHTML='';
     p.querySelector('.ap-filtres').innerHTML='';
     p.classList.add('on'); document.documentElement.classList.add('ap-lock'); p.querySelector('.ap-in').scrollTop=0;
@@ -169,7 +169,7 @@
   function carte(x,i){
     var E=etat(x), cov=x.cover?'<img src="'+esc(x.cover)+'" alt="" loading="lazy" data-g="'+esc(COURANT.nom)+'" data-a="'+esc(x.titre)+'">':'<div class="ap-ph">♫</div>';
     return '<div class="ap-card card'+(E.st.coll?' possede':'')+'" data-i="'+i+'"><div class="coverwrap">'+cov+'</div>'+
-      '<div class="ap-t">'+esc(x.titre)+'</div><div class="ap-d">'+esc([fmtDate(x.date),TYPES[x.type]||x.type].filter(Boolean).join(' · '))+(x.lien?' · <a href="'+esc(x.lien)+'" target="_blank" rel="noopener">Deezer</a>':'')+'</div>'+
+      '<div class="ap-t">'+esc(x.titre)+'</div><div class="ap-d">'+esc([fmtDate(x.date),TYPES[x.type]||x.type].filter(Boolean).join(' · '))+'</div><div class="ap-liens">'+(x.lien?'<a href="'+esc(x.lien)+'" target="_blank" rel="noopener">Deezer</a>':'')+'<a href="https://www.metal-archives.com/search/advanced/searching/albums?bandName='+encodeURIComponent(COURANT.nom)+'&releaseTitle='+encodeURIComponent(x.titre)+'" target="_blank" rel="noopener">Metallum</a><a href="https://www.youtube.com/results?search_query='+encodeURIComponent(COURANT.nom+' '+x.titre+' full album')+'" target="_blank" rel="noopener">YouTube 🔎</a></div>'+
       '<div class="ap-bs">'+badges(E.st)+'</div><div class="ap-acts">'+boutons(x,E)+'</div></div>';
   }
   function lier(el,x){

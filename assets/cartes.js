@@ -10,7 +10,13 @@
   function enEdition(){ return document.body.classList.contains('editing-mode'); }
 
   // Liste des actions proposées sur la pochette, selon le type de carte et l'état de l'album
-  function actions(card){
+  // Recherche « groupe album full album » sur YouTube (nouvel onglet, ou l'appli YouTube sur téléphone)
+  function ytRecherche(g,a){ window.open('https://www.youtube.com/results?search_query='+encodeURIComponent((g||'')+' '+(a||'')+' full album'),'_blank','noopener'); }
+  window.ytRecherche=ytRecherche;
+  function actions(card){ var L=actions0(card), ga=groupeAlbum(card);
+    if(ga) L.push(['🔎 Chercher sur YouTube','ytq',function(){ ytRecherche(ga[0],ga[1]); }]);
+    return L; }
+  function actions0(card){
     var q=function(s){ return card.querySelector(s); }, L=[];
     // YouTube : en mode invité, seulement si la playlist de l'album est déjà enregistrée (la recherche demande une clé)
     var yt=q('[data-act=yt]'), ga=groupeAlbum(card);
@@ -41,6 +47,7 @@
     return L;
   }
 
+  var COURT={yt:'YouTube', wish:'Souhait', 'wish on':'Souhaité ✓', cmd:'Commandé', recu:'Reçu', coll:'Possédé', 'coll on':'Possédé ✓', annul:'Annuler', gift:'Je l\'offre', ytq:'Recherche YT'};
   function groupeAlbum(card){ var img=card.querySelector('.coverwrap img[data-g]'); if(img) return [img.getAttribute('data-g'), img.getAttribute('data-a')||''];
     var g=card.querySelector('.g, .artistname'), a=card.querySelector('.a, .cap b'); return g&&a ? [g.textContent.trim(), a.textContent.trim()] : null; }
   function cacher(cw){ var b=cw.querySelector('.ov-box'); if(b) b.remove(); cw.classList.remove('ov-on'); }
@@ -49,8 +56,10 @@
     if(enEdition() || cw.querySelector('iframe') || cw.querySelector('.ov-box')) return false;
     var card=cw.closest('.card, .cell'); if(!card) return false;
     var L=actions(card); if(!L.length) return false;
-    var box=document.createElement('div'); box.className='ov-box';
-    L.forEach(function(a){ var b=document.createElement('button'); b.type='button'; b.className='ov-b '+a[1].split(' ').map(function(x){ return 'ov-'+x; }).join(' '); b.textContent=a[0];
+    var box=document.createElement('div'); box.className='ov-box ov-tuiles'+(L.length%2?' ov-impair':'');
+    L.forEach(function(a){ var b=document.createElement('button'); b.type='button'; b.className='ov-b '+a[1].split(' ').map(function(x){ return 'ov-'+x; }).join(' ');
+      var m=String(a[0]).match(/^(\S+)\s+(.*)$/), ic=m?m[1]:'', txt=COURT[a[1]]||(m?m[2]:a[0]);
+      b.innerHTML='<span class="ov-i">'+ic+'</span><span class="ov-l">'+txt+'</span>'; b.title=m?m[2]:a[0];
       b.addEventListener('click',function(e){ e.preventDefault(); e.stopPropagation(); cacher(cw); if(typeof a[2]==='function') a[2](); else a[2].click(); });
       box.appendChild(b); });
     cw.appendChild(box); cw.classList.add('ov-on'); return true;
