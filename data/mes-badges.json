@@ -1,5 +1,5 @@
 {
- "maj": "2026-11-29T10:36:44.547Z",
+ "maj": "2026-11-29T10:38:22.698Z",
  "statuts_sorties": {
   "black messiah|walls of vanaheim": "À écouter",
   "zmey gorynich|i": "À écouter",
@@ -8079,6 +8079,23 @@
    "duree": "55",
    "note": "",
    "pochette": "data/pochettes/tyr-tyr.jpg",
+   "preview": "",
+   "historique": "",
+   "auto_source": "ajouté depuis Sorties à surveiller",
+   "auto_fields": "",
+   "pending_review": "1",
+   "review_reason": "ajouté via le bouton Liste de souhaits ; à compléter"
+  },
+  {
+   "groupe": "Fading Light",
+   "album": "The Spell of a New Dawn",
+   "style": "",
+   "pays": "",
+   "langue": "",
+   "annee": "2026",
+   "duree": "",
+   "note": "",
+   "pochette": "https://f4.bcbits.com/img/a0115146291_10.jpg",
    "preview": "",
    "historique": "",
    "auto_source": "ajouté depuis Sorties à surveiller",
