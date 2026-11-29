@@ -1,5 +1,5 @@
 {
- "maj": "2026-11-29T10:41:44.710Z",
+ "maj": "2026-11-29T10:42:02.899Z",
  "statuts_sorties": {
   "black messiah|walls of vanaheim": "À écouter",
   "zmey gorynich|i": "À écouter",
@@ -7741,6 +7741,29 @@
    "t": 1795948882401,
    "bad": [
     "PLt7TgV437le39FnD6vQahyHQ71h8k4K_s"
+   ],
+   "v": 4,
+   "partout": true,
+   "cands": [],
+   "topic": false
+  },
+  "@artist|cryptic wintermoon": {
+   "channelId": "UCFbrp8ZD1kc1qAoPEGGa3zw",
+   "playlists": [
+    {
+     "id": "PLA-fUbG7SIj2W8Mvq7RATOvOn0rBaTfX7",
+     "title": ""
+    }
+   ],
+   "t": 1795948920889
+  },
+  "cryptic wintermoon|doomdark": {
+   "id": "Dg-rSVtjLZI",
+   "video": true,
+   "title": "Cryptic Wintermoon - Doomdark (Full - Album)",
+   "t": 1795948921397,
+   "bad": [
+    "PLA-fUbG7SIj2W8Mvq7RATOvOn0rBaTfX7"
    ],
    "v": 4,
    "partout": true,
