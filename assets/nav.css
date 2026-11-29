@@ -80,3 +80,25 @@ body:not(.owner) #btnYt{display:none !important}
 .card:has(.ov-bar) .ytextra,.cell:has(.ov-bar) .ytextra{display:none}
 .ov-b.ov-ext{background:#262b35}
 body:not(.owner) [data-act=ytbad],body:not(.owner) [data-act=ytlink]{display:none !important}
+/* Réservations de cadeaux (invités) */
+.resa-box{display:flex;flex-direction:column;align-items:center;gap:6px;margin:4px 0 14px}
+.resa-btn{cursor:pointer;border:none;border-radius:999px;padding:11px 22px;font:800 .95rem/1.1 inherit;color:#fff;background:linear-gradient(135deg,#a8322f,#d3523a);box-shadow:0 4px 16px rgba(200,60,50,.35)}
+.resa-btn:hover{filter:brightness(1.12)}
+.resa-txt{color:var(--muted);font-size:.78rem}
+.resa-badge{display:inline-block;border-radius:999px;padding:7px 14px;font-weight:800;font-size:.88rem;background:#3a2a10;color:#ffe08a;border:1px solid #6a5220}
+.resa-box.mien .resa-badge{background:#1d3a22;color:#a8e6a8;border-color:#2f5d33}
+.resa-annul{cursor:pointer;background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:5px 10px;font-size:.75rem}
+.resa-annul:hover{border-color:#a04040;color:#ff9a9a}
+.resa-pris .coverwrap img,.resa-pris > img,.resa-pris .phsmall{filter:grayscale(1) brightness(.55)}
+.resa-pris{opacity:.8}
+.resa-tag{display:block;margin-top:4px;font-size:.72rem!important;font-weight:800;color:#ffe08a!important}
+.resa-mien .resa-tag{color:#a8e6a8!important}
+.ov-b.ov-gift{background:#a8322f;border-color:rgba(255,255,255,.6)}
+#cadeauxTip{max-width:760px;margin:0 auto 16px;display:flex;flex-direction:column;gap:10px}
+.resa-conseil,.resa-rappel{position:relative;background:#1c1a14;border:1px solid #5a4a1a;border-radius:12px;padding:11px 34px 11px 14px;font-size:.88rem;line-height:1.45;text-align:center}
+.resa-rappel{border-color:#7a3a2a;background:#201714;padding-right:14px}
+.resa-rappel span{display:flex;gap:8px;justify-content:center;margin-top:8px}
+.resa-rappel button{cursor:pointer;border-radius:8px;padding:6px 14px;font-weight:700;border:1px solid var(--line);background:var(--panel2);color:var(--text)}
+.resa-rappel .resa-oui{background:#a8322f;border-color:transparent;color:#fff}
+.resa-x{position:absolute;top:6px;right:8px;background:none;border:none;color:var(--muted);cursor:pointer;font-size:.9rem}
+body.collection-mode #cadeauxTip,body.collection-mode #vResa{display:none!important}

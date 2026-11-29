@@ -15,7 +15,15 @@
     // YouTube : en mode invité, seulement si la playlist de l'album est déjà enregistrée (la recherche demande une clé)
     var yt=q('[data-act=yt]'), ga=groupeAlbum(card);
     if(yt && !yt.classList.contains('on') && (owner() || (window.YTA && ga && YTA.known(ga[0],ga[1])))) L.push(['▶ YouTube','yt',yt]);
-    if(!owner()) return L;
+    if(!owner()){
+      // invités : réservation de cadeau sur la liste de souhaits
+      if(card.classList.contains('cell') && !document.body.classList.contains('collection-mode') && window.Cadeaux && Cadeaux.actif() && ga){
+        var r=Cadeaux.resa(ga[0],ga[1]);
+        if(!r) L.push(['🎁 Je l\'offre','gift',function(){ Cadeaux.reserver(ga[0],ga[1]); }]);
+        else if(r.mien) L.push(['✕ Annuler ma réservation','annul',function(){ Cadeaux.annuler(ga[0],ga[1]); }]);
+      }
+      return L;
+    }
     if(card.classList.contains('cell')){                       // liste de souhaits / collection (vue complète)
       if(document.body.classList.contains('collection-mode')) return L;
       var recuL=q('.cmd-recu'), addL=q('.cmd-add');
