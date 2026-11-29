@@ -140,3 +140,8 @@ html.ap-lock,html.ap-lock body{overflow:hidden}
 #artPanel .ap-b.ap-avenir{background:#5a2a6a;color:#f0d6ff}
 #artPanel .ap-vide{color:var(--muted,#9a93c4);text-align:center;padding:30px;grid-column:1/-1}
 @media (max-width:600px){#artPanel .ap-in{padding:0 10px calc(20px + var(--mp-h,0px))}#artPanel .ap-grid{grid-template-columns:repeat(2,1fr);gap:10px}#artPanel .ap-pic{flex-basis:44px;height:44px}#artPanel .ap-name{font-size:1.05rem}}
+#artPanel .ap-acts{display:none}
+#artPanel .ap-card .coverwrap{border-radius:8px;margin-bottom:5px}
+#artPanel .ap-card .coverwrap img{margin:0;border-radius:0}
+#artPanel .ap-d a{color:var(--muted,#9a93c4);text-decoration:underline}
+#artPanel .ov-bar{margin:4px 0 2px}

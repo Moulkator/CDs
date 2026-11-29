@@ -1,7 +1,7 @@
 /* Boutons d'action sur la pochette (survol à la souris, toucher sur téléphone) + options repliées.
    Les boutons d'origine restent dans la carte (cachés) : on les déclenche, toute la logique existante est conservée. */
 (function(){
-  var COVERS = '#listGrid .cell .coverwrap, #gridSorties .card .coverwrap, #gridDecouvrir .card .coverwrap, #gridEcoute .card .coverwrap, #gridRecherche .card .coverwrap';
+  var COVERS = '#listGrid .cell .coverwrap, #gridSorties .card .coverwrap, #gridDecouvrir .card .coverwrap, #gridEcoute .card .coverwrap, #gridRecherche .card .coverwrap, #artPanel .ap-card .coverwrap';
   var GRIDS = ['gridSorties','gridDecouvrir','gridEcoute','gridRecherche'];
   var FOLD = '.prev,.status,.ecoute,.links,.acts';
   var survol = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -71,7 +71,7 @@
   }
 
   // Pendant qu'une vidéo joue dans la pochette : barre d'actions juste dessous (Fermer + les boutons de la pochette)
-  var LISTES = '#listGrid, #gridSorties, #gridDecouvrir, #gridEcoute, #gridRecherche';
+  var LISTES = '#listGrid, #gridSorties, #gridDecouvrir, #gridEcoute, #gridRecherche, #artPanel .ap-grid';
   function barre(card){
     var cw=card.querySelector('.coverwrap'), joue=cw && cw.querySelector('iframe'), old=card.querySelector('.ov-bar');
     if(!joue){ if(old) old.remove(); return; }

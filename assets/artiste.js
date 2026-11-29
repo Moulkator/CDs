@@ -74,12 +74,13 @@
   function fusion(nom,D,ar,albums){
     var ng=norm(nom), today=new Date().toISOString().slice(0,10), par={};
     function ajoute(t,o){ var k=tnorm(t)+'|'+(o.type==='single'?'s':''); if(!tnorm(t)) return; var x=par[k];
-      if(!x){ par[k]=o; o.titre=t; o.st={}; return; }
+      if(!x){ par[k]=o; o.titre=t; o.titres=[t]; o.st={}; return; }
+      if(x.titres.indexOf(t)<0) x.titres.push(t);
       if(o.date && (!x.date || (o.date.length>x.date.length && o.date.slice(0,4)===x.date.slice(0,4)) || (o.date.length===x.date.length && o.date<x.date))) x.date=o.date;
       if(x.type!=='album' && o.type==='album') x.type='album';
       if(String(t).length<String(x.titre).length) x.titre=t;
       if(!x.cover && o.cover) x.cover=o.cover; if(!x.lien && o.lien) x.lien=o.lien; }
-    albums.forEach(function(a){ ajoute(a.title,{date:a.release_date||'', type:a.record_type||'album', cover:a.cover_medium||'', lien:a.link||''}); });
+    albums.forEach(function(a){ ajoute(a.title,{date:a.release_date||'', type:a.record_type||'album', cover:a.cover_medium||'', big:a.cover_big||'', lien:a.link||''}); });
     D.sorties.forEach(function(i){ if(norm(i.groupe)===ng) ajoute(i.album,{date:i.date||'', type:i.type||'album', cover:i.pochette||''}); });
     function statut(liste,cle){ (liste||[]).forEach(function(r){ if(!r||norm(r.groupe)!==ng||!r.album) return; var k=tnorm(r.album)+'|';
       if(!par[k]) ajoute(r.album,{date:String(r.annee||'').slice(0,4), type:'album', cover:r.pochette||''}); if(par[k]) par[k].st[cle]=1; }); }
@@ -100,13 +101,51 @@
     var sub=[n.album?n.album+' album'+(n.album>1?'s':''):'', n.ep?n.ep+' EP':'', n.compile?n.compile+' compil.':'', n.single?n.single+' single'+(n.single>1?'s':''):''].filter(Boolean).join(' · ');
     p.querySelector('.ap-sub').textContent=(sub||'Aucun disque trouvé')+(nColl?' — '+nColl+' dans la collection':'')+(C.ar?'':' (introuvable sur Deezer)');
     p.querySelector('.ap-opt').style.display=n.single?'':'none';
-    p.querySelector('.ap-grid').innerHTML=vis.map(function(x){
-      var b=[]; if(x.st.coll) b.push('<span class="ap-b ap-coll">📀 Possédé</span>'); if(x.st.cmd) b.push('<span class="ap-b ap-cmd">🛒 Commandé</span>');
-      if(x.st.wish) b.push('<span class="ap-b ap-wish">🎁 Liste de souhaits</span>'); if(x.st.avenir) b.push('<span class="ap-b ap-avenir">🔜 À venir</span>');
-      var cov=x.cover?'<img src="'+esc(x.cover)+'" alt="" loading="lazy" data-g="'+esc(C.nom)+'" data-a="'+esc(x.titre)+'">':'<div class="ap-ph">♫</div>';
-      return '<div class="ap-card'+(x.st.coll?' possede':'')+'">'+(x.lien?'<a href="'+esc(x.lien)+'" target="_blank" rel="noopener" title="Ouvrir sur Deezer">'+cov+'</a>':cov)+
-        '<div class="ap-t">'+esc(x.titre)+'</div><div class="ap-d">'+esc([fmtDate(x.date),TYPES[x.type]||x.type].filter(Boolean).join(' · '))+'</div>'+(b.length?'<div class="ap-bs">'+b.join('')+'</div>':'')+'</div>';
-    }).join('') || '<div class="ap-vide">Rien trouvé pour ce groupe.</div>';
+    var g=p.querySelector('.ap-grid'); C.vis=vis;
+    g.innerHTML=vis.map(function(x,i){ return carte(x,i); }).join('') || '<div class="ap-vide">Rien trouvé pour ce groupe.</div>';
+    Array.prototype.forEach.call(g.querySelectorAll('.ap-card'),function(el){ lier(el, vis[+el.getAttribute('data-i')]); });
+  }
+
+  // état en direct (mode propriétaire) : on teste toutes les variantes du titre
+  function etat(x){
+    var st={coll:x.st.coll,wish:x.st.wish,cmd:x.st.cmd,avenir:x.st.avenir}, ref=x.titre, e0=null;
+    if(owner() && window.SortiesAPI){ x.titres.forEach(function(t){ var e=SortiesAPI.etat(COURANT.nom,t);
+      if(e.connu==='collection'||e.achete) st.coll=1; if(e.connu==='wishlist'||e.souhait) st.wish=1; if(e.cmd) st.cmd=1;
+      if(!e0 && (e.souhait||e.achete||e.cmd)){ e0=e; ref=t; } }); }
+    return {st:st, e:e0||{}, ref:ref};
+  }
+  function item(x,ref){ return {groupe:COURANT.nom, album:ref||x.titre, date:x.date||'', pochette:x.big||x.cover||'', _from:'Discographie'}; }
+  function badges(st){ var b=[]; if(st.coll) b.push('<span class="ap-b ap-coll">📀 Possédé</span>'); if(st.cmd) b.push('<span class="ap-b ap-cmd">🛒 Commandé</span>');
+    if(st.wish && !st.coll && !st.cmd) b.push('<span class="ap-b ap-wish">🎁 Liste de souhaits</span>'); if(st.avenir) b.push('<span class="ap-b ap-avenir">🔜 À venir</span>'); return b.join(''); }
+  function boutons(x,E){
+    var h='', yt=window.YTA && (owner() || YTA.known(COURANT.nom,x.titre)); if(yt) h+=YTA.markup(COURANT.nom,x.titre);
+    if(!owner()) return h;
+    if(E.st.cmd) return h+'<button data-act="cmdrecu">Reçu</button><button data-act="cmdannul">Annuler</button>';
+    if(!E.st.coll){ if(E.e.souhait) h+='<button data-act="unwish">Retirer</button>'; else if(!E.st.wish) h+='<button data-act="wish">Souhait</button>'; h+='<button data-act="cmd">Commandé</button><button data-act="coll">Possédé</button>'; }
+    else if(E.e.achete) h+='<button data-act="uncoll">Retirer</button>';
+    return h;
+  }
+  function carte(x,i){
+    var E=etat(x), cov=x.cover?'<img src="'+esc(x.cover)+'" alt="" loading="lazy" data-g="'+esc(COURANT.nom)+'" data-a="'+esc(x.titre)+'">':'<div class="ap-ph">♫</div>';
+    return '<div class="ap-card card'+(E.st.coll?' possede':'')+'" data-i="'+i+'"><div class="coverwrap">'+cov+'</div>'+
+      '<div class="ap-t">'+esc(x.titre)+'</div><div class="ap-d">'+esc([fmtDate(x.date),TYPES[x.type]||x.type].filter(Boolean).join(' · '))+(x.lien?' · <a href="'+esc(x.lien)+'" target="_blank" rel="noopener">Deezer</a>':'')+'</div>'+
+      '<div class="ap-bs">'+badges(E.st)+'</div><div class="ap-acts">'+boutons(x,E)+'</div></div>';
+  }
+  function lier(el,x){
+    if(!el||!x) return; var E=etat(x), it=item(x,E.ref);
+    if(window.YTA) YTA.bind(el,COURANT.nom,x.titre);
+    function maj(){ var E2=etat(x); el.classList.toggle('possede',!!E2.st.coll); el.querySelector('.ap-bs').innerHTML=badges(E2.st);
+      var acts=el.querySelector('.ap-acts');
+      if(el.querySelector('.coverwrap iframe')){ Array.prototype.forEach.call(acts.querySelectorAll('button:not(.ytbtn)'),function(b){ b.remove(); }); acts.insertAdjacentHTML('beforeend',boutons(x,E2).replace(/^<div class="yt">[\s\S]*?<\/div>/,'')); lierActions(); }
+      else { var n=document.createElement('div'); n.innerHTML=carte(x,el.getAttribute('data-i')); var c=n.firstChild; el.replaceWith(c); el=c; lier(c,x); }
+      DATA=null; }
+    function lierActions(){
+      var A={ wish:function(){ SortiesAPI.souhait(it); }, unwish:function(){ SortiesAPI.retirerSouhait(it); }, cmd:function(){ return SortiesAPI.commande(it); },
+        cmdrecu:function(){ SortiesAPI.recu(it); }, cmdannul:function(){ return SortiesAPI.annulerCommande(it); }, coll:function(){ SortiesAPI.posseder(it); }, uncoll:function(){ SortiesAPI.retirerPossede(it); } };
+      Array.prototype.forEach.call(el.querySelectorAll('.ap-acts [data-act]'),function(b){ var f=A[b.getAttribute('data-act')]; if(!f||b._lie) return; b._lie=1;
+        b.addEventListener('click',function(e){ e.stopPropagation(); if(!window.SortiesAPI) return; if(f()===false) return; maj(); }); });
+    }
+    lierActions();
   }
 
   // Un clic sur un nom de groupe ouvre sa discographie (sans déclencher l'action de la carte)
@@ -118,4 +157,5 @@
   }, true);
 
   window.Artiste={ ouvrir:ouvrir, fermer:fermer };
+  panneau();
 })();

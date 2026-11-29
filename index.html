@@ -909,6 +909,17 @@ function isFreshPreview(url){ if(!url) return false; var m=String(url).match(/[?
   function bindWish(el,item){ var cb=el.querySelector('[data-act=coll]'); if(cb) cb.addEventListener('click',function(){ ajouterAchat(item); var k=key(item.groupe,item.album); if(STATE.known[k]!=='collection'){ STATE.souhaits=STATE.souhaits.filter(function(a){return souhaitKey(a)!==k;}); STATE.known[k]='collection'; } persistBadges(); if(el.closest('#gridSorties') && !enLecture(el)){ renderSorties(); } else { el.querySelector('.wish').innerHTML=wishMarkup(item)+collMarkup(item); bindWish(el,item); } }); var cu=el.querySelector('[data-act=uncoll]'); if(cu) cu.addEventListener('click',function(){ retirerAchat(item); var k=key(item.groupe,item.album); if(STATE.known[k]==='collection') delete STATE.known[k]; persistBadges(); toast('Retiré de la collection'); if(el.closest('#gridSorties') && !enLecture(el)){ renderSorties(); } else { el.querySelector('.wish').innerHTML=wishMarkup(item)+collMarkup(item); bindWish(el,item); } });
     var b=el.querySelector('[data-act=wish]'); if(b) b.addEventListener('click',function(){ ajouterSouhait(item); if(el.closest('#gridSorties') && !enLecture(el)){ renderSorties(); } else { el.querySelector('.wish').innerHTML=wishMarkup(item)+collMarkup(item); bindWish(el,item); } }); var u=el.querySelector('[data-act=unwish]'); if(u) u.addEventListener('click',function(){ retirerSouhait(item); if(el.closest('#gridSorties') && !enLecture(el)){ renderSorties(); } else { el.querySelector('.wish').innerHTML=wishMarkup(item)+collMarkup(item); bindWish(el,item); } }); }
   function retirerAchat(item){var k=key(item.groupe,item.album);STATE.achetes=STATE.achetes.filter(function(a){return key(a.groupe,a.album)!==k;});}
+  // Actions utilisables ailleurs (panneau discographie d'un artiste)
+  window.SortiesAPI={
+    etat:function(g,a){ var k=key(g,a), kn=knownOf(g,a); return { souhait:STATE.souhaits.some(function(x){return souhaitKey(x)===k;}), achete:STATE.achetes.some(function(x){return achatKey(x)===k;}), cmd:!!cmdOf(g,a), connu:kn }; },
+    souhait:function(item){ ajouterSouhait(item); },
+    retirerSouhait:function(item){ retirerSouhait(item); },
+    commande:function(item){ var d=prompt('Date de la commande (AAAA-MM-JJ) :', new Date().toISOString().slice(0,10)); if(d===null) return false; d=d.trim(); if(!/^\d{4}-\d{2}-\d{2}$/.test(d)){ toast('Format attendu : AAAA-MM-JJ'); return false; } cmdAjouter(item,d); return true; },
+    recu:function(item){ cmdRecu(item); },
+    annulerCommande:function(item){ if(!confirm('Annuler cette commande ?')) return false; cmdAnnuler(item); return true; },
+    posseder:function(item){ ajouterAchat(item); var k=key(item.groupe,item.album); if(STATE.known[k]!=='collection'){ STATE.souhaits=STATE.souhaits.filter(function(a){return souhaitKey(a)!==k;}); STATE.known[k]='collection'; } persistBadges(); },
+    retirerPossede:function(item){ retirerAchat(item); var k=key(item.groupe,item.album); if(STATE.known[k]==='collection') delete STATE.known[k]; persistBadges(); toast('Retiré de la collection'); }
+  };
 
   function ytMarkup(g,a){ return YTA.markup(g,a).replace(/^<div class="yt">|<\/div>$/g,''); }
   function bindYt(el,g,a){ YTA.bind(el,g,a); }
