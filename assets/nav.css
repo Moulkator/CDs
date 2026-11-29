@@ -102,3 +102,10 @@ body:not(.owner) [data-act=ytbad],body:not(.owner) [data-act=ytlink]{display:non
 .resa-rappel .resa-oui{background:#a8322f;border-color:transparent;color:#fff}
 .resa-x{position:absolute;top:6px;right:8px;background:none;border:none;color:var(--muted);cursor:pointer;font-size:.9rem}
 body.collection-mode #cadeauxTip,body.collection-mode #vResa{display:none!important}
+#vCouv{position:relative;display:inline-block;line-height:0}
+#vCouv.resa-pris #cardImg,#vCouv.resa-pris .ph{filter:grayscale(1) brightness(.55)}
+.rw-item{position:relative}
+.resa-cov{position:absolute;top:8px;left:8px;z-index:3;line-height:1.1;pointer-events:none;border-radius:999px;padding:4px 9px;font-size:.72rem;font-weight:800;color:#fff;background:#a8322f;box-shadow:0 2px 8px rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.35)}
+.rw-item > .resa-cov{top:14px;left:14px}
+.resa-cov.mien{background:#2f7d3a}
+#vCouv > .resa-cov{top:12px;left:12px;font-size:.9rem;padding:6px 12px}

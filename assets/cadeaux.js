@@ -65,14 +65,23 @@
   function toast(t){ var el=document.getElementById('toast'); if(!el){ return; } el.textContent=t; el.style.display='block'; clearTimeout(toast._t); toast._t=setTimeout(function(){ el.style.display='none'; },2600); }
 
   /* ---------- Affichage ---------- */
+  function badgeCouv(hote, r){
+    var old=hote.querySelector(':scope > .resa-cov'); if(old) old.remove(); if(!r) return;
+    var b=document.createElement('span'); b.className='resa-cov'+(r.mien?' mien':''); b.textContent=r.mien?'🎁 Réservé par toi':'🎁 Réservé';
+    hote.appendChild(b);
+  }
   // Album en grand (Album aléatoire de la liste de souhaits)
   function principal(d){
     if(d) dernier=d; d=dernier; var links=document.getElementById('vLinks'); if(!links) return;
     var box=document.getElementById('vResa');
     if(!box){ box=document.createElement('div'); box.id='vResa'; links.insertAdjacentElement('afterend',box);
       links.addEventListener('click',function(e){ var lien=e.target.closest&&e.target.closest('a'); if(!lien||!actif()||!dernier) return; var k=cle(dernier.groupe,dernier.album); if(resas[k]) return; lsSet(LS_VU,{k:k,g:dernier.groupe,a:dernier.album,t:Date.now(),sid:session()}); }); }
+    var img=document.getElementById('cardImg'), wrap=document.getElementById('vCouv');
+    if(img && !wrap){ wrap=document.createElement('div'); wrap.id='vCouv'; img.parentNode.insertBefore(wrap,img); wrap.appendChild(img); var ph=document.getElementById('cardPh'); if(ph) wrap.appendChild(ph); }
+    var r=(actif()&&d&&d.groupe)?resa(d.groupe,d.album):null;
+    if(wrap){ badgeCouv(wrap,r); wrap.classList.toggle('resa-pris',!!(r&&!r.mien)); }
     if(!actif()||!d||!d.groupe){ box.innerHTML=''; box.style.display='none'; links.style.display=''; return; }
-    var r=resa(d.groupe,d.album); box.style.display='';
+    box.style.display='';
     if(r && !r.mien){ links.style.display='none'; box.className='resa-box pris'; box.innerHTML='<span class="resa-badge">🎁 Déjà réservé'+(r.n?' par '+esc(r.n):'')+'</span><div class="resa-txt">Quelqu\'un compte déjà l\'offrir.</div>'; return; }
     links.style.display='';
     if(r && r.mien){ box.className='resa-box mien'; box.innerHTML='<span class="resa-badge">🎁 Tu as réservé cet album</span><button type="button" class="resa-annul">Annuler ma réservation</button>'; box.querySelector('.resa-annul').onclick=function(){ annuler(d.groupe,d.album); }; return; }
@@ -86,7 +95,8 @@
     root=root||document; if(document.body.classList.contains('collection-mode')) return;
     Array.prototype.forEach.call(root.querySelectorAll('#listGrid .cell[data-idx], #recentWishGrid .rw-item'),function(el){
       var old=el.querySelector('.resa-tag'); if(old) old.remove(); el.classList.remove('resa-pris','resa-mien');
-      var ga=groupeAlbum(el); if(!ga) return; var r=resa(ga[0],ga[1]); if(!r) return;
+      var hote=el.querySelector('.coverwrap')||el;
+      var ga=groupeAlbum(el), r=ga?resa(ga[0],ga[1]):null; badgeCouv(hote,r); if(!r) return;
       el.classList.add(r.mien?'resa-mien':'resa-pris');
       var t=document.createElement('span'); t.className='resa-tag'; t.textContent=r.mien?'🎁 Réservé par toi':'🎁 Déjà réservé'+(r.n?' ('+r.n+')':'');
       var cap=el.querySelector('.cap')||el; cap.appendChild(t);
