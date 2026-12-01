@@ -1,5 +1,5 @@
 {
-"jour": "2026-11-30",
+"jour": "2026-12-01",
 "items": [
 {
 "groupe": "Wolfchant",
@@ -1771,9 +1771,9 @@
 "date": "2017-09-22",
 "precision": "exact",
 "type": "album",
-"pochette": "https://cdn-images.dzcdn.net/images/cover/47ac36566956e960dbeab7d6fc00279b/500x500-000000-80-0-0.jpg",
+"pochette": "https://cdn-images.dzcdn.net/images/cover/91b831a4a17d336ae1f788c5b9392f46/500x500-000000-80-0-0.jpg",
 "source": "deezer",
-"deezer_id": 96844712,
+"deezer_id": 1154038971,
 "refs": [
 "dz:371"
 ],
@@ -7751,11 +7751,13 @@
 "precision": "exact",
 "type": "album",
 "pochette": "https://cdn-images.dzcdn.net/images/cover/b99d9576a15782530f543958566e8993/500x500-000000-80-0-0.jpg",
-"source": "deezer",
-"deezer_id": 150458862,
+"source": "deezer+musicbrainz",
+"mb_rg": "7f7add3e-03b9-40d5-9e63-0185b0b2633a",
 "refs": [
-"dz:120"
+"dz:120",
+"mb:31745282-b1ea-4d62-939f-226b14d68e7c"
 ],
+"deezer_id": 150458862,
 "duree": "65"
 },
 {
@@ -15494,20 +15496,6 @@
 },
 {
 "groupe": "Blind Guardian",
-"album": "Somewhere Far Beyond (Live)",
-"date": "2024-08-01",
-"precision": "exact",
-"type": "album",
-"pochette": "https://cdn-images.dzcdn.net/images/cover/d104e7dd26d88a82af9d790c1be1dc79/500x500-000000-80-0-0.jpg",
-"source": "deezer",
-"deezer_id": 603388942,
-"refs": [
-"dz:371"
-],
-"duree": "48"
-},
-{
-"groupe": "Blind Guardian",
 "album": "Somewhere Far Beyond Revisited",
 "date": "2024-08-02",
 "precision": "exact",
@@ -15521,6 +15509,20 @@
 ],
 "deezer_id": 596438582,
 "duree": "44"
+},
+{
+"groupe": "Blind Guardian",
+"album": "Somewhere Far Beyond (Live)",
+"date": "2024-08-02",
+"precision": "exact",
+"type": "album",
+"pochette": "https://cdn-images.dzcdn.net/images/cover/33f98fb0a264c9b6fb83992b8e5db241/500x500-000000-80-0-0.jpg",
+"source": "deezer",
+"deezer_id": 1153757201,
+"refs": [
+"dz:371"
+],
+"duree": "48"
 },
 {
 "groupe": "Wolfchant",
