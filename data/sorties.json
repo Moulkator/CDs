@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-01T15:56:52Z",
+ "generated": "2026-12-01T22:58:13Z",
  "sources": [
   "manuel",
   "musicbrainz",
@@ -17111,6 +17111,20 @@
    "deezer_id": 730417561,
    "refs": [
     "dz:1685436"
+   ],
+   "duree": "43"
+  },
+  {
+   "groupe": "Dissection",
+   "album": "Reinkaos",
+   "date": "2025-08-13",
+   "precision": "exact",
+   "type": "album",
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/6bcb074f0d4224146b7de8594dc3e575/500x500-000000-80-0-0.jpg",
+   "source": "deezer",
+   "deezer_id": 11660878,
+   "refs": [
+    "dz:7372"
    ],
    "duree": "43"
   },
