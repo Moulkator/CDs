@@ -1,21 +1,5 @@
 [
 {
-"groupe": "NOFX",
-"album": "4 Years of Fucking Up!",
-"date": "2026",
-"precision": "year",
-"type": "album",
-"pochette": "",
-"source": "musicbrainz",
-"mb_rg": "33c92872-a41c-4e2a-88fd-6796f0c8fff7",
-"refs": [
-"mb:dcaa4f81-bfb7-44eb-8594-4e74f004b6e4"
-],
-"kind": "annonce",
-"jour": "2026-09-28",
-"changes": []
-},
-{
 "groupe": "Amon Amarth",
 "album": "The Allfather Awakens",
 "date": "2026-10-02",
@@ -614,6 +598,23 @@
 "duree": "33",
 "kind": "sorti",
 "jour": "2026-11-26",
+"changes": []
+},
+{
+"groupe": "Nanowar of Steel",
+"album": "Where Barbagiannis Dare - Live At Summer Breeze 2026",
+"date": "2026-12-02",
+"precision": "exact",
+"type": "album",
+"pochette": "https://cdn-images.dzcdn.net/images/cover/fe157cfcd08eff730770bff700bc04d8/500x500-000000-80-0-0.jpg",
+"source": "deezer",
+"deezer_id": 1146216211,
+"refs": [
+"dz:2829401"
+],
+"duree": "36",
+"kind": "sorti",
+"jour": "2026-12-02",
 "changes": []
 }
 ]
