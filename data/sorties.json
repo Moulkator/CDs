@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T04:06:36Z",
+ "generated": "2026-12-03T18:34:00Z",
  "sources": [
   "manuel",
   "musicbrainz",
@@ -19677,6 +19677,22 @@
    "refs": [
     "mb:ba147ea0-60c4-4a40-9da6-0d5c2b2e7b03"
    ]
+  },
+  {
+   "groupe": "The Halo Effect",
+   "album": "The Sum of Us",
+   "date": "2027-02-19",
+   "precision": "exact",
+   "type": "album",
+   "pochette": "https://coverartarchive.org/release-group/8b29a96d-39f5-4dfa-8774-aaa6196cf88d/front-500",
+   "source": "deezer+musicbrainz",
+   "mb_rg": "8b29a96d-39f5-4dfa-8774-aaa6196cf88d",
+   "refs": [
+    "dz:149492812",
+    "mb:4e6e78c6-160f-4e2b-8b25-3227a4ec677f"
+   ],
+   "deezer_id": 1142368401,
+   "duree": "43"
   },
   {
    "groupe": "Bullet For My Valentine",
