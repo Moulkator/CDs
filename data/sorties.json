@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-02T14:14:39Z",
+ "generated": "2026-12-03T04:06:36Z",
  "sources": [
   "manuel",
   "musicbrainz",
@@ -18175,20 +18175,6 @@
   },
   {
    "groupe": "Kreator",
-   "album": "Terrible Certainty",
-   "date": "2026-01-28",
-   "precision": "exact",
-   "type": "album",
-   "pochette": "https://cdn-images.dzcdn.net/images/cover/fed92540636b570ec163263b6643d06a/500x500-000000-80-0-0.jpg",
-   "source": "deezer",
-   "deezer_id": 901416112,
-   "refs": [
-    "dz:6067"
-   ],
-   "duree": "36"
-  },
-  {
-   "groupe": "Kreator",
    "album": "Endless Pain",
    "date": "2026-01-28",
    "precision": "exact",
@@ -19637,6 +19623,20 @@
    ],
    "deezer_id": 1127111801,
    "duree": "55"
+  },
+  {
+   "groupe": "Folkheim",
+   "album": "Wayra",
+   "date": "2026-11-27",
+   "precision": "exact",
+   "type": "ep",
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/ed2d475f87893a7d04e9dd8406fa22a9/500x500-000000-80-0-0.jpg",
+   "source": "deezer",
+   "deezer_id": 1151584711,
+   "refs": [
+    "dz:13292251"
+   ],
+   "duree": "11"
   },
   {
    "groupe": "Nanowar of Steel",

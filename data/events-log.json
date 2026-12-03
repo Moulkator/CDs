@@ -616,5 +616,22 @@
 "kind": "sorti",
 "jour": "2026-12-02",
 "changes": []
+},
+{
+"groupe": "Folkheim",
+"album": "Wayra",
+"date": "2026-11-27",
+"precision": "exact",
+"type": "ep",
+"pochette": "https://cdn-images.dzcdn.net/images/cover/ed2d475f87893a7d04e9dd8406fa22a9/500x500-000000-80-0-0.jpg",
+"source": "deezer",
+"deezer_id": 1151584711,
+"refs": [
+"dz:13292251"
+],
+"duree": "11",
+"kind": "sorti",
+"jour": "2026-12-03",
+"changes": []
 }
 ]
