@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T18:34:00Z",
+ "generated": "2026-12-04T05:32:06Z",
  "sources": [
   "manuel",
   "musicbrainz",
@@ -19,20 +19,6 @@
    "refs": [
     "mb:e4c8b5a5-514d-4f5d-bf3f-7b20bdf6821b"
    ]
-  },
-  {
-   "groupe": "Carcass",
-   "album": "The Best of Carcass",
-   "date": "2016-11-25",
-   "precision": "exact",
-   "type": "album",
-   "pochette": "https://cdn-images.dzcdn.net/images/cover/4e26196c2c6ac76d8fc9bfe059727889/500x500-000000-80-0-0.jpg",
-   "source": "deezer",
-   "deezer_id": 14447540,
-   "refs": [
-    "dz:4502"
-   ],
-   "duree": "47"
   },
   {
    "groupe": "The Offspring",
@@ -7757,13 +7743,11 @@
    "precision": "exact",
    "type": "album",
    "pochette": "https://cdn-images.dzcdn.net/images/cover/b99d9576a15782530f543958566e8993/500x500-000000-80-0-0.jpg",
-   "source": "deezer+musicbrainz",
-   "mb_rg": "7f7add3e-03b9-40d5-9e63-0185b0b2633a",
-   "refs": [
-    "dz:120",
-    "mb:31745282-b1ea-4d62-939f-226b14d68e7c"
-   ],
+   "source": "deezer",
    "deezer_id": 150458862,
+   "refs": [
+    "dz:120"
+   ],
    "duree": "65"
   },
   {
@@ -15681,14 +15665,14 @@
    "date": "2024-09-09",
    "precision": "exact",
    "type": "album",
-   "pochette": "https://cdn-images.dzcdn.net/images/cover/5b721860a730232a313f388c31ae12d3/500x500-000000-80-0-0.jpg",
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/35be334e8810f6b690d37172ef5cdde1/500x500-000000-80-0-0.jpg",
    "source": "deezer+musicbrainz",
    "mb_rg": "e082301f-412b-4376-940d-91427a8eb9e8",
    "refs": [
     "dz:7222348",
     "mb:abe8bc67-73b6-4837-95a8-bfedb37dcb28"
    ],
-   "deezer_id": 630052391,
+   "deezer_id": 1145032721,
    "duree": "79"
   },
   {
@@ -19651,6 +19635,20 @@
     "dz:2829401"
    ],
    "duree": "36"
+  },
+  {
+   "groupe": "Nordheim",
+   "album": "Nordklang",
+   "date": "2026-12-04",
+   "precision": "exact",
+   "type": "album",
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/3c60e86d3a29b10cb541dd7680c4c2c6/500x500-000000-80-0-0.jpg",
+   "source": "deezer",
+   "deezer_id": 1159418641,
+   "refs": [
+    "dz:5172492"
+   ],
+   "duree": "71"
   },
   {
    "groupe": "Aether Realm",
