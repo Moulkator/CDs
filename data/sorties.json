@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T05:32:06Z",
+ "generated": "2026-12-04T23:36:40Z",
  "sources": [
   "manuel",
   "musicbrainz",
@@ -1728,34 +1728,6 @@
    ],
    "deezer_id": 48565292,
    "duree": "78"
-  },
-  {
-   "groupe": "Blind Guardian",
-   "album": "Follow the Blind (Remastered 2017)",
-   "date": "2017-09-19",
-   "precision": "exact",
-   "type": "album",
-   "pochette": "https://cdn-images.dzcdn.net/images/cover/7eaf8eb30950529e1e631465aa26ae3f/500x500-000000-80-0-0.jpg",
-   "source": "deezer",
-   "deezer_id": 96843372,
-   "refs": [
-    "dz:371"
-   ],
-   "duree": "65"
-  },
-  {
-   "groupe": "Blind Guardian",
-   "album": "Battalions of Fear (Remastered 2017)",
-   "date": "2017-09-19",
-   "precision": "exact",
-   "type": "album",
-   "pochette": "https://cdn-images.dzcdn.net/images/cover/9555b82cf56ea54d303e9eb9967132a3/500x500-000000-80-0-0.jpg",
-   "source": "deezer",
-   "deezer_id": 96844402,
-   "refs": [
-    "dz:371"
-   ],
-   "duree": "54"
   },
   {
    "groupe": "Blind Guardian",
@@ -5250,20 +5222,6 @@
    ]
   },
   {
-   "groupe": "Blind Guardian",
-   "album": "Memories of a Time to Come",
-   "date": "2019-05-17",
-   "precision": "exact",
-   "type": "album",
-   "pochette": "https://cdn-images.dzcdn.net/images/cover/b734421a13129dab6db4dc062e9e13a9/500x500-000000-80-0-0.jpg",
-   "source": "deezer",
-   "deezer_id": 94562682,
-   "refs": [
-    "dz:371"
-   ],
-   "duree": "143"
-  },
-  {
    "groupe": "Paladin",
    "album": "Ascension",
    "date": "2019-05-17",
@@ -8278,9 +8236,9 @@
    "date": "2020-12-11",
    "precision": "exact",
    "type": "album",
-   "pochette": "https://cdn-images.dzcdn.net/images/cover/3d1064e107e2e0936e5ae174ccab5f9f/500x500-000000-80-0-0.jpg",
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/9be99bb8345e350d27c2368fcab2c483/500x500-000000-80-0-0.jpg",
    "source": "deezer",
-   "deezer_id": 176990582,
+   "deezer_id": 1151712321,
    "refs": [
     "dz:371"
    ],
@@ -15490,14 +15448,14 @@
    "date": "2024-08-02",
    "precision": "exact",
    "type": "album",
-   "pochette": "https://cdn-images.dzcdn.net/images/cover/ff23aeeae411f2d83ffb35d5af1afa11/500x500-000000-80-0-0.jpg",
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/dd74f6b41be193c25ca5aec96c60aee8/500x500-000000-80-0-0.jpg",
    "source": "deezer+musicbrainz",
    "mb_rg": "e530b284-0159-4812-ae2c-fcb696ccd03f",
    "refs": [
     "dz:371",
     "mb:7fa7fc04-1011-4876-8095-ecd232edea87"
    ],
-   "deezer_id": 596438582,
+   "deezer_id": 1153760211,
    "duree": "44"
   },
   {
@@ -18156,6 +18114,20 @@
     "dz:6067"
    ],
    "duree": "74"
+  },
+  {
+   "groupe": "Kreator",
+   "album": "Terrible Certainty",
+   "date": "2026-01-28",
+   "precision": "exact",
+   "type": "album",
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/fed92540636b570ec163263b6643d06a/500x500-000000-80-0-0.jpg",
+   "source": "deezer",
+   "deezer_id": 901416112,
+   "refs": [
+    "dz:6067"
+   ],
+   "duree": "36"
   },
   {
    "groupe": "Kreator",
