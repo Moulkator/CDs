@@ -615,5 +615,27 @@
 "kind": "sorti",
 "jour": "2026-12-04",
 "changes": []
+},
+{
+"groupe": "Sum 41",
+"album": "Diamonds of the Night: Vol. 1",
+"date": "2027-03-19",
+"precision": "exact",
+"type": "album",
+"pochette": "https://coverartarchive.org/release-group/3f60a89c-d911-4f2b-b28c-afca80f06ed5/front-500",
+"source": "deezer+musicbrainz",
+"mb_rg": "3f60a89c-d911-4f2b-b28c-afca80f06ed5",
+"refs": [
+"dz:459",
+"mb:f2eef649-a6d5-4114-afba-e50ab26254d2"
+],
+"deezer_id": 1142654801,
+"duree": "47",
+"kind": "maj",
+"jour": "2026-12-05",
+"changes": [
+"🖼️ Pochette dévoilée",
+"✏️ Titre : Diamonds Of The Night: Vol. 1 → **Diamonds of the Night: Vol. 1**"
+]
 }
 ]
