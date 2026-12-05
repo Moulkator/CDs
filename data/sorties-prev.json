@@ -1,5 +1,5 @@
 {
-"jour": "2026-12-04",
+"jour": "2026-12-05",
 "items": [
 {
 "groupe": "Wolfchant",
@@ -5484,6 +5484,20 @@
 ],
 "deezer_id": 102842572,
 "duree": "36"
+},
+{
+"groupe": "Noumena",
+"album": "birds' flights",
+"date": "2019-07-31",
+"precision": "exact",
+"type": "album",
+"pochette": "https://cdn-images.dzcdn.net/images/cover/170828a91ea70e1278784499c297b356/500x500-000000-80-0-0.jpg",
+"source": "deezer",
+"deezer_id": 55845422,
+"refs": [
+"dz:315002"
+],
+"duree": "55"
 },
 {
 "groupe": "Finsterforst",
