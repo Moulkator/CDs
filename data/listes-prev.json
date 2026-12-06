@@ -1,5 +1,5 @@
 {
-"date": "2026-11-29",
+"date": "2026-12-06",
 "collection": [
 {
 "groupe": "3 Fromages",
@@ -11559,6 +11559,27 @@
 "review_reason": "ajouté via le badge Acheté ; à compléter",
 "duree_verifiee": "",
 "auto_confidence": "",
+"manual_verified": ""
+},
+{
+"groupe": "Saor",
+"album": "Caledonia",
+"date": "2026-11-21",
+"style": "Folk Black Metal",
+"pays": "Écosse (Glasgow)",
+"annee": "2026",
+"duree": "51",
+"pochette": "https://www.metal-archives.com/images/1/4/7/1/1471022.jpg?0410",
+"historique": "Commandé le 21 nov. 2026, reçu le 1 déc. 2026",
+"pending_review": "1",
+"review_reason": "reçu après commande ; à compléter",
+"langue": "",
+"duree_verifiee": "",
+"note": "",
+"preview": "",
+"auto_confidence": "",
+"auto_source": "",
+"auto_fields": "",
 "manual_verified": ""
 }
 ],
