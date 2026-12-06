@@ -1,5 +1,5 @@
 {
-"jour": "2026-12-05",
+"jour": "2026-12-06",
 "items": [
 {
 "groupe": "Wolfchant",
@@ -2137,6 +2137,20 @@
 ],
 "deezer_id": 50528812,
 "duree": "20"
+},
+{
+"groupe": "Extirpation",
+"album": "Wings Of Decadence",
+"date": "2017-11-20",
+"precision": "exact",
+"type": "album",
+"pochette": "https://cdn-images.dzcdn.net/images/cover/93a91fa2810fb2539fd929e41b17437a/500x500-000000-80-0-0.jpg",
+"source": "deezer",
+"deezer_id": 1075721482,
+"refs": [
+"dz:4393422"
+],
+"duree": "34"
 },
 {
 "groupe": "Dark Fortress",
