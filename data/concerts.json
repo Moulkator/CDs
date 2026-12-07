@@ -1,5 +1,5 @@
 {
-"generated": "2026-12-06T23:14:08Z",
+"generated": "2026-12-07T11:30:57Z",
 "sources": [
 "bandsintown"
 ],
@@ -7,7 +7,7 @@
 "stats": {
 "bandsintown": {
 "ok": 0,
-"vide": 447,
+"vide": 143,
 "refus": 0,
 "erreur": 0
 },
@@ -19,6 +19,6 @@
 }
 },
 "app_id_refuse": false,
-"artistes": 447,
+"artistes": 143,
 "items": []
 }
