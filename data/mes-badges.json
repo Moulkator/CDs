@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-07T11:21:40.207Z",
+ "maj": "2026-12-07T11:21:43.526Z",
  "statuts_sorties": {
   "black messiah|walls of vanaheim": "À écouter",
   "zmey gorynich|i": "À écouter",
@@ -7904,28 +7904,7 @@
  "youtube_skip": [
   "J0vUqvfHQeQ"
  ],
- "commandes": [
-  {
-   "groupe": "Valhalore",
-   "album": "Beyond The Stars",
-   "date": "2026-11-21",
-   "style": "Epic Folk Metal",
-   "pays": "Australie",
-   "annee": "2025",
-   "duree": "48",
-   "pochette": "https://cdn-images.dzcdn.net/images/cover/217e4bdd7489955eb066a6d4181343bf/500x500-000000-80-0-0.jpg"
-  },
-  {
-   "groupe": "Valhalore",
-   "album": "Voyage Into Eternity",
-   "date": "2026-11-21",
-   "style": "Epic Folk Metal",
-   "pays": "Australie",
-   "annee": "2017",
-   "duree": "50",
-   "pochette": "https://cdn-images.dzcdn.net/images/cover/792bc1065226f0f9c39a40e30f3dff85/500x500-000000-80-0-0.jpg"
-  }
- ],
+ "commandes": [],
  "achetes": [
   {
    "groupe": "Gloryhammer",
@@ -8011,6 +7990,48 @@
    "auto_fields": "",
    "pending_review": "1",
    "review_reason": "ajouté via le badge Acheté ; à compléter"
+  },
+  {
+   "groupe": "Saor",
+   "album": "Caledonia",
+   "date": "2026-11-21",
+   "style": "Folk Black Metal",
+   "pays": "Écosse (Glasgow)",
+   "annee": "2026",
+   "duree": "51",
+   "pochette": "https://www.metal-archives.com/images/1/4/7/1/1471022.jpg?0410",
+   "historique": "Commandé le 21 nov. 2026, reçu le 7 déc. 2026",
+   "pending_review": "1",
+   "review_reason": "reçu après commande ; à compléter",
+   "langue": "",
+   "duree_verifiee": "",
+   "note": "",
+   "preview": "",
+   "auto_confidence": "",
+   "auto_source": "",
+   "auto_fields": "",
+   "manual_verified": ""
+  },
+  {
+   "groupe": "Valhalore",
+   "album": "Voyage Into Eternity",
+   "date": "2026-11-21",
+   "style": "Epic Folk Metal",
+   "pays": "Australie",
+   "annee": "2017",
+   "duree": "50",
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/792bc1065226f0f9c39a40e30f3dff85/500x500-000000-80-0-0.jpg",
+   "historique": "Commandé le 21 nov. 2026, reçu le 7 déc. 2026",
+   "pending_review": "1",
+   "review_reason": "reçu après commande ; à compléter",
+   "langue": "",
+   "duree_verifiee": "",
+   "note": "",
+   "preview": "",
+   "auto_confidence": "",
+   "auto_source": "",
+   "auto_fields": "",
+   "manual_verified": ""
   }
  ],
  "souhaits": [
