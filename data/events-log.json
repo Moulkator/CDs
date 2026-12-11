@@ -1,55 +1,5 @@
 [
 {
-"groupe": "Alcest",
-"album": "Live at Hellfest 2022",
-"date": "2026-12-04",
-"precision": "exact",
-"type": "album",
-"pochette": "https://is1-ssl.mzstatic.com/image/thumb/Music221/v4/3e/17/de/3e17de3f-81b0-4eb5-8149-386336d906c4/cover.jpg/600x600bb.jpg",
-"source": "deezer",
-"deezer_id": 1069901891,
-"refs": [
-"dz:16329"
-],
-"duree": "64",
-"kind": "annonce",
-"jour": "2026-10-06",
-"changes": []
-},
-{
-"groupe": "Parkway Drive",
-"album": "HOME (Live at the Sydney Opera House)",
-"date": "2026-12-04",
-"precision": "exact",
-"type": "album",
-"pochette": "",
-"source": "deezer",
-"deezer_id": 1070429432,
-"refs": [
-"dz:16410"
-],
-"duree": "104",
-"kind": "annonce",
-"jour": "2026-10-07",
-"changes": []
-},
-{
-"groupe": "Trivium",
-"album": "Crown in the Grave",
-"date": "2026-11-20",
-"precision": "exact",
-"type": "album",
-"pochette": "https://cdn-images.dzcdn.net/images/cover/b4e62d29338a2020593356b5856fb539/500x500-000000-80-0-0.jpg",
-"source": "musicbrainz",
-"mb_rg": "b1183c53-78c8-44dd-8344-6de01ad473c2",
-"refs": [
-"mb:1f5ff245-2837-4d4a-a609-e93e544478c3"
-],
-"kind": "annonce",
-"jour": "2026-10-08",
-"changes": []
-},
-{
 "groupe": "Saor",
 "album": "The Awakening MMXXVI",
 "date": "2026-10-07",
@@ -637,5 +587,21 @@
 "🖼️ Pochette dévoilée",
 "✏️ Titre : Diamonds Of The Night: Vol. 1 → **Diamonds of the Night: Vol. 1**"
 ]
+},
+{
+"groupe": "Aether Realm",
+"album": "Season of Bloodshed",
+"date": "2026-12-11",
+"precision": "exact",
+"type": "album",
+"pochette": "https://coverartarchive.org/release-group/a63a4321-ca12-4b02-ae89-151ffa6bfbad/front-500",
+"source": "musicbrainz",
+"mb_rg": "a63a4321-ca12-4b02-ae89-151ffa6bfbad",
+"refs": [
+"mb:744d43a5-3cbf-4b43-acfc-045cc0062af2"
+],
+"kind": "sorti",
+"jour": "2026-12-11",
+"changes": []
 }
 ]
