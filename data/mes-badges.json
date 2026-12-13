@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-13T23:46:51.824Z",
+ "maj": "2026-12-13T23:46:57.840Z",
  "statuts_sorties": {
   "black messiah|walls of vanaheim": "À écouter",
   "zmey gorynich|i": "À écouter",
@@ -8130,6 +8130,23 @@
    "auto_source": "",
    "auto_fields": "",
    "manual_verified": ""
+  },
+  {
+   "groupe": "Valhalore",
+   "album": "Beyond The Stars (Instrumental)",
+   "style": "Epic Folk Metal",
+   "pays": "Australie",
+   "langue": "",
+   "annee": "2026",
+   "duree": "",
+   "note": "",
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/6c04ac200d7737584a2e732ff2ab65b9/250x250-000000-80-0-0.jpg",
+   "preview": "",
+   "historique": "",
+   "auto_source": "ajouté depuis Discographie",
+   "auto_fields": "",
+   "pending_review": "1",
+   "review_reason": "ajouté via le badge Acheté ; à compléter"
   }
  ],
  "souhaits": [
