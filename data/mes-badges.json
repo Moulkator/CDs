@@ -1,6 +1,7 @@
 {
- "maj": "2026-12-13T23:39:34.064Z",
+ "maj": "2026-12-13T23:39:53.148Z",
  "statuts_sorties": {
+  "dimmu borgir|grand serpent rising": "Téléchargé",
   "black messiah|walls of vanaheim": "À écouter",
   "zmey gorynich|i": "À écouter",
   "galactic empire|cinemetal": "Téléchargé",
@@ -21,9 +22,9 @@
   "carpenter brut|leather temple": "À écouter",
   "forlorn citadel|an oath undone": "À écouter",
   "threat signal|revelations": "À écouter",
-  "inferi|heaven wept": "Téléchargé",
+  "inferi|heaven wept": "À écouter",
   "cnoc an tursa|a cry for the slain": "Téléchargé",
-  "nekrogoblikon|the boiling sea": "Téléchargé",
+  "nekrogoblikon|the boiling sea": "À écouter",
   "boisson divine|eretatge": "Acheté",
   "august burns red|season of surrender": "À écouter",
   "kalmankantaja|godless existence": "À écouter",
@@ -32,16 +33,15 @@
   "devildriver|strike and kill": "À écouter",
   "finsterforst|still": "Téléchargé",
   "cryptic wintermoon|doomdark": "À écouter",
-  "noumena|maanaari": "Téléchargé",
+  "noumena|maanaari": "À écouter",
   "vanaheim|roede voor de borst": "Acheté",
   "gorod|the ember gone": "À écouter",
   "grimner|stormvingar": "À écouter",
   "saor|carved in stone mmxxvi": "À écouter",
   "whispered|honorbound": "Téléchargé",
-  "dimmu borgir|grand serpent rising": "Téléchargé",
   "manegarm|edsvuren  album": "À écouter",
   "gloryhammer|space 1993 wrath of kor virliath": "À écouter",
-  "insomnium|netherworlds": "Téléchargé",
+  "insomnium|netherworlds": "À écouter",
   "ash of ashes|all must wither": "À écouter",
   "valhalore|beyond the stars instrumental": "À écouter",
   "svartsot|peregrinus": "À écouter",
@@ -469,6 +469,11 @@
    "t": 1789929389665,
    "bad": []
   },
+  "firienholt|a forgotten legacy": {
+   "none": 1,
+   "t": 1789929591909,
+   "bad": []
+  },
   "artemis the endless journey|north": {
    "none": 1,
    "t": 1789935727647,
@@ -511,11 +516,6 @@
    "id": "PLHtnZXLCPyREKkOIw3bE8-urn4_ATA8lC",
    "title": "Igorrr - SAVAGE SINUSOID (Full Album) (2017)",
    "t": 1789970102708,
-   "bad": []
-  },
-  "firienholt|a forgotten legacy": {
-   "none": 1,
-   "t": 1789929591909,
    "bad": []
   },
   "panopticon|the scars of man on the once nameless wilderness pt 2": {
@@ -3339,7 +3339,7 @@
      "title": ""
     }
    ],
-   "t": 1797205166422
+   "t": 1790460068113
   },
   "parkway drive|darker still": {
    "id": "PLvSnu5zDHeJalI4k-F2aGleyldfJwiDGv",
@@ -4942,7 +4942,7 @@
      "title": ""
     }
    ],
-   "t": 1797205170420
+   "t": 1791021113613
   },
   "cruachan|folk lore": {
    "id": "PLeZzWgznj578X-WKFq6lt0Dcso_AguEJL",
@@ -5378,9 +5378,7 @@
    "video": true,
    "title": "Forlorn Citadel - An Oath Undone (Full Album Premiere)",
    "t": 1791898039089,
-   "bad": [],
-   "v": 4,
-   "partout": true
+   "bad": []
   },
   "@artist|inferi": {
    "channelId": "UCzEWBVA5BRN1w7ftZigyUag",
@@ -7899,79 +7897,32 @@
     }
    ],
    "topic": false
-  },
-  "parkway drive|horizons": {
-   "id": "TulVILhfxFM",
-   "video": true,
-   "title": "Parkway Drive - Horizons - Full Album -(HD)-",
-   "t": 1797205166976,
-   "bad": [
-    "PLLdfrRYha2sOxLhpg42_YbMQcM3PiC53Z"
-   ],
-   "v": 4,
-   "partout": true,
-   "cands": [
-    {
-     "id": "DqzwCu5qe4o",
-     "video": true,
-     "title": "Parkway Drive [2007] Horizons [FULL ALBUM]",
-     "partout": true,
-     "sc": 8
-    },
-    {
-     "id": "Ugx_P2gFEns",
-     "video": true,
-     "title": "Parkway Drive Horizons Full Album",
-     "partout": true,
-     "sc": 8
-    },
-    {
-     "id": "YWSu9yJGrcA",
-     "video": true,
-     "title": "PARKWAY DRIVE - \"Horizons\" [FULL ALBUM INSTRUMENTAL]",
-     "partout": true,
-     "sc": 5
-    }
-   ],
-   "topic": false
-  },
-  "cruachan|the living and the dead": {
-   "id": "PLBONI_EOUarDahVmNqlIoEKPDGg5SPlDa",
-   "video": false,
-   "title": "Cruachan - The Living and The Dead (All Videos)",
-   "t": 1797205172564,
-   "bad": [
-    "PLDddCD3sUavgbhemfc-JyUrzfvOAge2F_"
-   ],
-   "v": 4,
-   "partout": true,
-   "cands": [
-    {
-     "id": "PLqpDlawEOspOdpWMZI1Vk42I6lI7ynNJe",
-     "title": "CRUACHAN - The Living And The Dead (Full Album 2023)",
-     "sc": 7,
-     "partout": false
-    },
-    {
-     "id": "PLUT7J6dMqJUtNgwYyHmP8YTyiF1zMqbCQ",
-     "title": "Cruachan - The Living and The Dead (Full Album)",
-     "sc": 7,
-     "partout": false
-    },
-    {
-     "id": "PLBzBwYhHpqLLjReckaYtQiXuQklVYYGgG",
-     "title": "Cruachan - The Living and the Dead (full album)",
-     "sc": 7,
-     "partout": false
-    }
-   ],
-   "topic": false
   }
  },
  "youtube_skip": [
   "J0vUqvfHQeQ"
  ],
  "commandes": [
+  {
+   "groupe": "Valhalore",
+   "album": "Beyond The Stars",
+   "date": "2026-11-21",
+   "style": "Epic Folk Metal",
+   "pays": "Australie",
+   "annee": "2025",
+   "duree": "48",
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/217e4bdd7489955eb066a6d4181343bf/500x500-000000-80-0-0.jpg"
+  },
+  {
+   "groupe": "Valhalore",
+   "album": "Voyage Into Eternity",
+   "date": "2026-11-21",
+   "style": "Epic Folk Metal",
+   "pays": "Australie",
+   "annee": "2017",
+   "duree": "50",
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/792bc1065226f0f9c39a40e30f3dff85/500x500-000000-80-0-0.jpg"
+  },
   {
    "groupe": "Ereb Altor",
    "album": "Blot - Ilt - Taut",
@@ -8856,54 +8807,54 @@
  ],
  "decouvertes": [
   "Dark Tranquillity",
-  "Wolfheart",
-  "Suidakra",
-  "Heidevolk",
-  "Norther",
-  "Northland",
-  "Satyricon",
-  "Before the Dawn",
-  "Mors Principium Est",
-  "Old Man's Child",
+  "Finntroll",
+  "Skálmöld",
+  "Omnium Gatherum",
+  "Ensiferum",
   "Rotting Christ",
-  "Vanir",
+  "Suidakra",
+  "Wolfheart",
   "Be'lakor",
+  "Catamenia",
+  "Cruachan",
+  "Mors Principium Est",
   "Primordial",
+  "Norther",
+  "Hypocrisy",
+  "Satyricon",
   "Enslaved",
+  "Heidevolk",
+  "Moonsorrow",
+  "Cradle of Filth",
+  "Before the Dawn",
   "Bloodred Hourglass",
-  "Elvenking",
-  "Parasite Inc.",
-  "Dark Oath",
-  "Hulkoff",
-  "Dark Funeral",
+  "Waylander",
+  "Northland",
+  "Arch Enemy",
+  "Vanir",
   "Graveworm",
-  "PAIN",
+  "Necrophobic",
+  "Wintersun",
+  "Aephanemer",
+  "Saor",
+  "Vintersorg",
+  "Anorexia Nervosa",
+  "Parasite Inc.",
+  "Duskmourn",
+  "Turisas",
+  "Old Man's Child",
   "Samael",
-  "Brothers of Metal",
-  "Soilwork",
-  "Scar Symmetry",
-  "In Mourning",
+  "The Kovenant",
   "Vreid",
+  "Machine Head",
+  "Ereb Altor",
+  "Dark Oath",
+  "Fleshgod Apocalypse",
+  "Powerwolf",
   "Arcturus",
-  "Yoth Iria",
-  "van Canto",
-  "Moonspell",
-  "Agathodaimon",
-  "Eternal Tears of Sorrow",
-  "Words Of Farewell",
-  "Orden Ogan",
-  "Sentenced",
-  "Shining",
-  "Tengger Cavalry",
-  "Enisum",
-  "Elderwind",
-  "Ellende",
-  "Einherjer",
-  "Metsatöll",
-  "Bloodbound",
-  "WarKings",
-  "...and Oceans",
-  "PATRIARKH",
-  "Paradise Lost"
+  "Behemoth",
+  "Caladan Brood",
+  "chthonic",
+  "Tengger Cavalry"
  ]
 }
