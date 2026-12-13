@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-13T23:39:31.921Z",
+ "maj": "2026-12-13T23:39:34.064Z",
  "statuts_sorties": {
   "black messiah|walls of vanaheim": "À écouter",
   "zmey gorynich|i": "À écouter",
@@ -7931,6 +7931,38 @@
      "title": "PARKWAY DRIVE - \"Horizons\" [FULL ALBUM INSTRUMENTAL]",
      "partout": true,
      "sc": 5
+    }
+   ],
+   "topic": false
+  },
+  "cruachan|the living and the dead": {
+   "id": "PLBONI_EOUarDahVmNqlIoEKPDGg5SPlDa",
+   "video": false,
+   "title": "Cruachan - The Living and The Dead (All Videos)",
+   "t": 1797205172564,
+   "bad": [
+    "PLDddCD3sUavgbhemfc-JyUrzfvOAge2F_"
+   ],
+   "v": 4,
+   "partout": true,
+   "cands": [
+    {
+     "id": "PLqpDlawEOspOdpWMZI1Vk42I6lI7ynNJe",
+     "title": "CRUACHAN - The Living And The Dead (Full Album 2023)",
+     "sc": 7,
+     "partout": false
+    },
+    {
+     "id": "PLUT7J6dMqJUtNgwYyHmP8YTyiF1zMqbCQ",
+     "title": "Cruachan - The Living and The Dead (Full Album)",
+     "sc": 7,
+     "partout": false
+    },
+    {
+     "id": "PLBzBwYhHpqLLjReckaYtQiXuQklVYYGgG",
+     "title": "Cruachan - The Living and the Dead (full album)",
+     "sc": 7,
+     "partout": false
     }
    ],
    "topic": false
