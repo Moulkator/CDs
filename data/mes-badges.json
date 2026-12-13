@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-10T20:53:06.157Z",
+ "maj": "2026-12-13T23:39:28.478Z",
  "statuts_sorties": {
   "black messiah|walls of vanaheim": "À écouter",
   "zmey gorynich|i": "À écouter",
@@ -3339,7 +3339,7 @@
      "title": ""
     }
    ],
-   "t": 1790460068113
+   "t": 1797205166422
   },
   "parkway drive|darker still": {
    "id": "PLvSnu5zDHeJalI4k-F2aGleyldfJwiDGv",
@@ -7896,6 +7896,41 @@
      "title": "Blind Guardian | BATTALIONS OF FEAR | Full Album (1988)",
      "partout": true,
      "sc": 8
+    }
+   ],
+   "topic": false
+  },
+  "parkway drive|horizons": {
+   "id": "TulVILhfxFM",
+   "video": true,
+   "title": "Parkway Drive - Horizons - Full Album -(HD)-",
+   "t": 1797205166976,
+   "bad": [
+    "PLLdfrRYha2sOxLhpg42_YbMQcM3PiC53Z"
+   ],
+   "v": 4,
+   "partout": true,
+   "cands": [
+    {
+     "id": "DqzwCu5qe4o",
+     "video": true,
+     "title": "Parkway Drive [2007] Horizons [FULL ALBUM]",
+     "partout": true,
+     "sc": 8
+    },
+    {
+     "id": "Ugx_P2gFEns",
+     "video": true,
+     "title": "Parkway Drive Horizons Full Album",
+     "partout": true,
+     "sc": 8
+    },
+    {
+     "id": "YWSu9yJGrcA",
+     "video": true,
+     "title": "PARKWAY DRIVE - \"Horizons\" [FULL ALBUM INSTRUMENTAL]",
+     "partout": true,
+     "sc": 5
     }
    ],
    "topic": false
