@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-14T09:48:19.431Z",
+ "maj": "2026-12-14T09:48:23.879Z",
  "statuts_sorties": {
   "black messiah|walls of vanaheim": "À écouter",
   "zmey gorynich|i": "À écouter",
@@ -7985,6 +7985,27 @@
    "v": 4,
    "partout": true,
    "cands": [],
+   "topic": false
+  },
+  "behemoth|xxx years ov blasphemy": {
+   "id": "PLTjSHzU8lF_jwxzQK9-U4ZNP3jK6_2RWq",
+   "video": false,
+   "title": "Behemoth - XXX Years ov Blasphemy (Full Album)",
+   "t": 1797241702378,
+   "bad": [
+    "PLQPI6NnfEIKP1EdpAyi_wisXHOFFFT5zn"
+   ],
+   "v": 4,
+   "partout": true,
+   "cands": [
+    {
+     "id": "qKlBLPsxXF4",
+     "video": true,
+     "title": "Behemoth - XXX Years ov Blasphemy 2024 [LIVE SHOW]",
+     "partout": true,
+     "sc": 4
+    }
+   ],
    "topic": false
   }
  },
