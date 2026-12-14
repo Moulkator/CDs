@@ -1,53 +1,5 @@
 [
 {
-"groupe": "Saor",
-"album": "The Awakening MMXXVI",
-"date": "2026-10-07",
-"precision": "exact",
-"type": "ep",
-"pochette": "https://cdn-images.dzcdn.net/images/cover/b45300b4dd2cbe2e8b45ac8ee13f6645/500x500-000000-80-0-0.jpg",
-"source": "deezer",
-"deezer_id": 1045181092,
-"refs": [
-"dz:6768301"
-],
-"duree": "19",
-"kind": "sorti",
-"jour": "2026-10-13",
-"changes": []
-},
-{
-"groupe": "Gloryhammer",
-"album": "Starfighters of Leuchars",
-"date": "2026-10-13",
-"precision": "exact",
-"type": "album",
-"pochette": "https://cdn-images.dzcdn.net/images/cover/120ce6b11da5cae3c577812de1a444b8/500x500-000000-80-0-0.jpg",
-"source": "deezer",
-"deezer_id": 1019864311,
-"refs": [
-"dz:4506681"
-],
-"duree": "17",
-"kind": "sorti",
-"jour": "2026-10-13",
-"changes": []
-},
-{
-"groupe": "Saor",
-"album": "Caledonia",
-"date": "2026-11-06",
-"precision": "exact",
-"type": "album",
-"pochette": "https://www.metal-archives.com/images/1/4/7/1/1471022.jpg?0410",
-"pochette_page": "",
-"note": "",
-"source": "manuel",
-"kind": "annonce",
-"jour": "2026-10-13",
-"changes": []
-},
-{
 "groupe": "Gloryhammer",
 "album": "Space 1993: Wrath of Kor-Virliath",
 "date": "2026-10-16",
@@ -602,6 +554,59 @@
 ],
 "kind": "sorti",
 "jour": "2026-12-11",
+"changes": []
+},
+{
+"groupe": "Valhalore",
+"album": "Beyond The Stars (Instrumental)",
+"date": "2026-10-30",
+"precision": "exact",
+"type": "album",
+"pochette": "https://cdn-images.dzcdn.net/images/cover/6c04ac200d7737584a2e732ff2ab65b9/500x500-000000-80-0-0.jpg",
+"source": "deezer",
+"deezer_id": 1028218192,
+"refs": [
+"dz:9021844"
+],
+"duree": "48",
+"kind": "sorti",
+"jour": "2026-12-14",
+"changes": []
+},
+{
+"groupe": "Nordheim",
+"album": "Valhalla",
+"date": "2026-12-11",
+"precision": "exact",
+"type": "album",
+"pochette": "https://cdn-images.dzcdn.net/images/cover/f7c84571e7345c92e53353c42e4060be/500x500-000000-80-0-0.jpg",
+"source": "deezer",
+"deezer_id": 1163191782,
+"refs": [
+"dz:5172492"
+],
+"duree": "78",
+"kind": "sorti",
+"jour": "2026-12-14",
+"changes": []
+},
+{
+"groupe": "Nordjevel",
+"album": "Damnous",
+"date": "2026-12-11",
+"precision": "exact",
+"type": "album",
+"pochette": "https://cdn-images.dzcdn.net/images/cover/e06426c698ff2a27f346f16f44e7af75/500x500-000000-80-0-0.jpg",
+"source": "deezer+musicbrainz",
+"mb_rg": "6a05f44a-2c3f-4c59-b9bc-5c1f99e3ebbb",
+"refs": [
+"dz:9600420",
+"mb:25dcf77c-82f1-4a13-b363-d0e5086768a7"
+],
+"deezer_id": 1074056942,
+"duree": "52",
+"kind": "sorti",
+"jour": "2026-12-14",
 "changes": []
 }
 ]
