@@ -608,5 +608,22 @@
 "kind": "sorti",
 "jour": "2026-12-14",
 "changes": []
+},
+{
+"groupe": "As I Lay Dying",
+"album": "Relentless",
+"date": "2026-12-15",
+"precision": "exact",
+"type": "album",
+"pochette": "https://cdn-images.dzcdn.net/images/cover/ed51ffbbd2ab8f5799b9d3e4fdf1fc57/500x500-000000-80-0-0.jpg",
+"source": "deezer",
+"deezer_id": 1146223251,
+"refs": [
+"dz:3823"
+],
+"duree": "15",
+"kind": "sorti",
+"jour": "2026-12-15",
+"changes": []
 }
 ]
