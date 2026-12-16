@@ -344,14 +344,12 @@
 "date": "2017-02-03",
 "precision": "exact",
 "type": "album",
-"pochette": "https://cdn-images.dzcdn.net/images/cover/d07fba20afd83ed12348d452ff228883/500x500-000000-80-0-0.jpg",
-"source": "deezer+musicbrainz",
+"pochette": "https://coverartarchive.org/release-group/837d1991-c025-4d20-9bc5-3c1f059f94fd/front-500",
+"source": "musicbrainz",
 "mb_rg": "837d1991-c025-4d20-9bc5-3c1f059f94fd",
 "refs": [
-"dz:9529080",
 "mb:13b7e66c-854f-4928-a578-103d76bbe0a6"
 ],
-"deezer_id": 880706492,
 "duree": "44"
 },
 {
