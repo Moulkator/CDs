@@ -1,62 +1,5 @@
 [
 {
-"groupe": "Gloryhammer",
-"album": "Space 1993: Wrath of Kor-Virliath",
-"date": "2026-10-16",
-"precision": "exact",
-"type": "album",
-"pochette": "https://coverartarchive.org/release-group/a5900014-6f60-4c2b-8f71-100b96b0fcc9/front-500",
-"source": "deezer+musicbrainz",
-"mb_rg": "a5900014-6f60-4c2b-8f71-100b96b0fcc9",
-"refs": [
-"dz:4506681",
-"mb:85997032-ff48-4383-b86a-a920d4230a0b"
-],
-"deezer_id": 1009701241,
-"duree": "50",
-"kind": "sorti",
-"jour": "2026-10-16",
-"changes": []
-},
-{
-"groupe": "Insomnium",
-"album": "Netherworlds",
-"date": "2026-10-16",
-"precision": "exact",
-"type": "album",
-"pochette": "https://coverartarchive.org/release-group/446e691c-d0be-4225-9654-0f24e4e174d9/front-500",
-"source": "deezer+musicbrainz",
-"mb_rg": "446e691c-d0be-4225-9654-0f24e4e174d9",
-"refs": [
-"dz:3022",
-"mb:c1f8e226-75ea-4fe6-83ce-59c122bcbca4"
-],
-"deezer_id": 1024932351,
-"duree": "54",
-"kind": "sorti",
-"jour": "2026-10-16",
-"changes": []
-},
-{
-"groupe": "Shores of Null",
-"album": "Homesick",
-"date": "2026-10-16",
-"precision": "exact",
-"type": "album",
-"pochette": "https://f4.bcbits.com/img/a0428604495_10.jpg",
-"source": "deezer+manuel+musicbrainz",
-"mb_rg": "6ad0f9ba-15e5-4423-9ac4-7354310489a4",
-"refs": [
-"dz:5498899",
-"mb:a2e60b17-960e-4e9c-8194-681b39d5613e"
-],
-"deezer_id": 998009441,
-"duree": "19",
-"kind": "sorti",
-"jour": "2026-10-16",
-"changes": []
-},
-{
 "groupe": "Ultra Vomit",
 "album": "Hellfest 2026 : La quatrième bataille de clisson (Live)",
 "date": "2026-10-23",
@@ -624,6 +567,125 @@
 "duree": "15",
 "kind": "sorti",
 "jour": "2026-12-15",
+"changes": []
+},
+{
+"groupe": "Forlorn Citadel",
+"album": "Wonder",
+"date": "2026-11-16",
+"precision": "exact",
+"type": "ep",
+"pochette": "https://cdn-images.dzcdn.net/images/cover/24fa9d9df25726443faad71f67eb6da9/500x500-000000-80-0-0.jpg",
+"source": "deezer",
+"deezer_id": 1150034641,
+"refs": [
+"dz:15065381"
+],
+"duree": "16",
+"kind": "sorti",
+"jour": "2026-12-16",
+"changes": []
+},
+{
+"groupe": "Folkheim",
+"album": "Wayra",
+"date": "2026-11-27",
+"precision": "exact",
+"type": "ep",
+"pochette": "https://cdn-images.dzcdn.net/images/cover/ed2d475f87893a7d04e9dd8406fa22a9/500x500-000000-80-0-0.jpg",
+"source": "deezer",
+"deezer_id": 1151584711,
+"refs": [
+"dz:13292251"
+],
+"duree": "11",
+"kind": "sorti",
+"jour": "2026-12-16",
+"changes": []
+},
+{
+"groupe": "Nanowar of Steel",
+"album": "Where Barbagiannis Dare - Live At Summer Breeze 2026",
+"date": "2026-12-02",
+"precision": "exact",
+"type": "album",
+"pochette": "https://cdn-images.dzcdn.net/images/cover/fe157cfcd08eff730770bff700bc04d8/500x500-000000-80-0-0.jpg",
+"source": "deezer",
+"deezer_id": 1146216211,
+"refs": [
+"dz:2829401"
+],
+"duree": "36",
+"kind": "sorti",
+"jour": "2026-12-16",
+"changes": []
+},
+{
+"groupe": "Nordheim",
+"album": "Nordklang",
+"date": "2026-12-04",
+"precision": "exact",
+"type": "album",
+"pochette": "https://cdn-images.dzcdn.net/images/cover/3c60e86d3a29b10cb541dd7680c4c2c6/500x500-000000-80-0-0.jpg",
+"source": "deezer",
+"deezer_id": 1159418641,
+"refs": [
+"dz:5172492"
+],
+"duree": "71",
+"kind": "sorti",
+"jour": "2026-12-16",
+"changes": []
+},
+{
+"groupe": "Druadan Forest",
+"album": "North",
+"date": "2026-12-11",
+"precision": "exact",
+"type": "album",
+"pochette": "https://cdn-images.dzcdn.net/images/cover/d5e3157ad38be355a8fd160b5278739f/500x500-000000-80-0-0.jpg",
+"source": "deezer",
+"deezer_id": 1171310252,
+"refs": [
+"dz:13358927"
+],
+"duree": "48",
+"kind": "sorti",
+"jour": "2026-12-16",
+"changes": []
+},
+{
+"groupe": "Nordheim",
+"album": "Valhalla",
+"date": "2026-12-11",
+"precision": "exact",
+"type": "album",
+"pochette": "https://cdn-images.dzcdn.net/images/cover/f7c84571e7345c92e53353c42e4060be/500x500-000000-80-0-0.jpg",
+"source": "deezer",
+"deezer_id": 1163191782,
+"refs": [
+"dz:5172492"
+],
+"duree": "78",
+"kind": "sorti",
+"jour": "2026-12-16",
+"changes": []
+},
+{
+"groupe": "As I Lay Dying",
+"album": "Relentless",
+"date": "2026-12-15",
+"precision": "exact",
+"type": "album",
+"pochette": "https://cdn-images.dzcdn.net/images/cover/ed51ffbbd2ab8f5799b9d3e4fdf1fc57/500x500-000000-80-0-0.jpg",
+"source": "deezer",
+"deezer_id": 1146223251,
+"refs": [
+"dz:3823"
+],
+"duree": "15",
+"kind": "sorti",
+"jour": "2026-12-16",
 "changes": []
 }
 ]
