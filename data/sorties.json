@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-16T23:26:11Z",
+ "generated": "2026-12-17T11:20:33Z",
  "sources": [
   "manuel",
   "musicbrainz",
@@ -19678,7 +19678,7 @@
    "album": "Relentless",
    "date": "2026-12-15",
    "precision": "exact",
-   "type": "album",
+   "type": "ep",
    "pochette": "https://cdn-images.dzcdn.net/images/cover/ed51ffbbd2ab8f5799b9d3e4fdf1fc57/500x500-000000-80-0-0.jpg",
    "source": "deezer",
    "deezer_id": 1146223251,
