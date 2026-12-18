@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17T20:59:24Z",
+ "generated": "2026-12-18T10:56:11Z",
  "sources": [
   "manuel",
   "musicbrainz",
@@ -19,47 +19,6 @@
    "refs": [
     "mb:e4c8b5a5-514d-4f5d-bf3f-7b20bdf6821b"
    ]
-  },
-  {
-   "groupe": "Luca Turili’s Rhapsody",
-   "album": "Prometheus: The Dolby Atmos Experience + Cinematic and Live",
-   "date": "2016-12-09",
-   "precision": "exact",
-   "type": "album",
-   "pochette": "https://coverartarchive.org/release-group/f876cf4f-2367-4a6c-92a6-e1c80edbd231/front-500",
-   "source": "musicbrainz",
-   "mb_rg": "f876cf4f-2367-4a6c-92a6-e1c80edbd231",
-   "refs": [
-    "mb:87f8cdb8-bea9-4460-978f-f76e0f1b9a5b"
-   ]
-  },
-  {
-   "groupe": "Luca Turili’s Rhapsody",
-   "album": "Prometheus: The Dolby Atmos Experience (Live)",
-   "date": "2016-12-09",
-   "precision": "exact",
-   "type": "album",
-   "pochette": "https://cdn-images.dzcdn.net/images/cover/d6b32d5b84ca66b358dc3960ab6c78cf/500x500-000000-80-0-0.jpg",
-   "source": "deezer",
-   "deezer_id": 92559332,
-   "refs": [
-    "dz:2648951"
-   ],
-   "duree": "116"
-  },
-  {
-   "groupe": "Tsjuder",
-   "album": "Norwegian Apocalypse (Live)",
-   "date": "2016-12-09",
-   "precision": "exact",
-   "type": "album",
-   "pochette": "https://cdn-images.dzcdn.net/images/cover/c8ecec3ffdd26e1650296e2d12593bdc/500x500-000000-80-0-0.jpg",
-   "source": "deezer",
-   "deezer_id": 14763207,
-   "refs": [
-    "dz:56189"
-   ],
-   "duree": "80"
   },
   {
    "groupe": "Mesarthim",
@@ -14818,6 +14777,20 @@
    ],
    "deezer_id": 520590632,
    "duree": "38"
+  },
+  {
+   "groupe": "Lorelei",
+   "album": "Lore of Lies",
+   "date": "2024-04-03",
+   "precision": "exact",
+   "type": "album",
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/bd19327d01220aa9e34580d9d1fa2fcd/500x500-000000-80-0-0.jpg",
+   "source": "deezer",
+   "deezer_id": 8855337,
+   "refs": [
+    "dz:96268462"
+   ],
+   "duree": "41"
   },
   {
    "groupe": "Korpiklaani",
