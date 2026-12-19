@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-19T17:14:02.973Z",
+ "maj": "2026-12-19T17:27:45.129Z",
  "statuts_sorties": {
   "black messiah|walls of vanaheim": "À écouter",
   "zmey gorynich|i": "À écouter",
@@ -45,7 +45,8 @@
   "ash of ashes|all must wither": "À écouter",
   "valhalore|beyond the stars instrumental": "À écouter",
   "svartsot|peregrinus": "À écouter",
-  "iotunn|kinship": "À écouter"
+  "iotunn|kinship": "À écouter",
+  "druadan forest|north": "À écouter"
  },
  "statuts_decouvrir": {
   "metalocalypse dethklok": "Téléchargé",
@@ -8893,7 +8894,8 @@
   "angelus apatrida|the reckoning",
   "trivium|crown in the grave",
   "tyr|tyr",
-  "sinergy|heaven hell"
+  "sinergy|heaven hell",
+  "nordheim|valhalla"
  ],
  "decouvertes": [
   "Dark Tranquillity",
