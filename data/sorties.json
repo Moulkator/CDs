@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-19T10:24:29Z",
+ "generated": "2026-12-19T17:47:54Z",
  "sources": [
   "manuel",
   "musicbrainz",
@@ -384,22 +384,6 @@
    "duree": "43"
   },
   {
-   "groupe": "Manetheren",
-   "album": "The End",
-   "date": "2017-02-22",
-   "precision": "exact",
-   "type": "album",
-   "pochette": "https://cdn-images.dzcdn.net/images/cover/77bbbc16738af657d65ddf106ca89a6a/500x500-000000-80-0-0.jpg",
-   "source": "deezer+musicbrainz",
-   "mb_rg": "f4f1e127-6da8-40b3-8f3e-d06d2ee77de2",
-   "refs": [
-    "dz:4022777",
-    "mb:025d0f4b-2914-4f55-a33e-d7b033aaca4f"
-   ],
-   "deezer_id": 42143421,
-   "duree": "62"
-  },
-  {
    "groupe": "Amorphis",
    "album": "An Evening with Friends at Huvila (Live)",
    "date": "2017-02-24",
@@ -517,22 +501,6 @@
    "duree": "13"
   },
   {
-   "groupe": "Kalmankantaja",
-   "album": "Demonwoods",
-   "date": "2017-03-11",
-   "precision": "exact",
-   "type": "album",
-   "pochette": "https://cdn-images.dzcdn.net/images/cover/35cd289f73dc7f2a1ceddb4d525f37f4/500x500-000000-80-0-0.jpg",
-   "source": "deezer+musicbrainz",
-   "mb_rg": "6a17a37b-7779-4de6-95fe-26afc2e40f82",
-   "refs": [
-    "dz:11631403",
-    "mb:28240f99-fcce-4577-8e2a-966000957603"
-   ],
-   "deezer_id": 15609474,
-   "duree": "35"
-  },
-  {
    "groupe": "Valhalore",
    "album": "Voyage into Eternity",
    "date": "2017-03-14",
@@ -547,6 +515,20 @@
    ],
    "deezer_id": 701637501,
    "duree": "50"
+  },
+  {
+   "groupe": "Kalmankantaja",
+   "album": "Demonwoods",
+   "date": "2017-03-20",
+   "precision": "exact",
+   "type": "album",
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/35cd289f73dc7f2a1ceddb4d525f37f4/500x500-000000-80-0-0.jpg",
+   "source": "deezer",
+   "deezer_id": 15609474,
+   "refs": [
+    "dz:11631403"
+   ],
+   "duree": "35"
   },
   {
    "groupe": "Kalmankantaja",
@@ -1118,6 +1100,20 @@
    "duree": "39"
   },
   {
+   "groupe": "Manetheren",
+   "album": "The End",
+   "date": "2017-06-16",
+   "precision": "exact",
+   "type": "album",
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/77bbbc16738af657d65ddf106ca89a6a/500x500-000000-80-0-0.jpg",
+   "source": "deezer",
+   "deezer_id": 42143421,
+   "refs": [
+    "dz:4022777"
+   ],
+   "duree": "62"
+  },
+  {
    "groupe": "Helslave",
    "album": "Divination",
    "date": "2017-06-23",
@@ -1671,13 +1667,11 @@
    "precision": "exact",
    "type": "album",
    "pochette": "https://cdn-images.dzcdn.net/images/cover/3b994b8659fa826a93b2b131222dd0c8/500x500-000000-80-0-0.jpg",
-   "source": "deezer+musicbrainz",
-   "mb_rg": "7717e0af-8f18-4e47-aacd-3a8bad4828a3",
-   "refs": [
-    "dz:11631403",
-    "mb:28240f99-fcce-4577-8e2a-966000957603"
-   ],
+   "source": "deezer",
    "deezer_id": 48364932,
+   "refs": [
+    "dz:11631403"
+   ],
    "duree": "40"
   },
   {
@@ -2875,17 +2869,15 @@
   {
    "groupe": "Inferi",
    "album": "Revenant",
-   "date": "2018-04-20",
+   "date": "2018-04-21",
    "precision": "exact",
    "type": "album",
    "pochette": "https://cdn-images.dzcdn.net/images/cover/f18ddfefeb341e5c7167ccb42a6ddfd6/500x500-000000-80-0-0.jpg",
-   "source": "deezer+musicbrainz",
-   "mb_rg": "f95e19e8-4030-489c-8666-6a5aebc3bd39",
-   "refs": [
-    "dz:491773",
-    "mb:7408e3bd-87a9-41f5-be26-05c3777fa97b"
-   ],
+   "source": "deezer",
    "deezer_id": 56973982,
+   "refs": [
+    "dz:491773"
+   ],
    "duree": "57"
   },
   {
@@ -5074,13 +5066,11 @@
    "precision": "exact",
    "type": "album",
    "pochette": "https://cdn-images.dzcdn.net/images/cover/223f7171043ccc17dc514209c41a4509/500x500-000000-80-0-0.jpg",
-   "source": "deezer+musicbrainz",
-   "mb_rg": "5e0daefa-8c5b-4e6f-b703-29f7869d3452",
-   "refs": [
-    "dz:11631403",
-    "mb:28240f99-fcce-4577-8e2a-966000957603"
-   ],
+   "source": "deezer",
    "deezer_id": 95339902,
+   "refs": [
+    "dz:11631403"
+   ],
    "duree": "38"
   },
   {
@@ -5115,18 +5105,16 @@
   },
   {
    "groupe": "Kampfar",
-   "album": "Ofidians manifest",
+   "album": "Ofidians Manifest",
    "date": "2019-05-03",
    "precision": "exact",
    "type": "album",
    "pochette": "https://cdn-images.dzcdn.net/images/cover/9005e56c459767cf50965a927d70b4dc/500x500-000000-80-0-0.jpg",
-   "source": "deezer+musicbrainz",
-   "mb_rg": "4428555d-682c-470c-b4e4-e8587608b6f1",
-   "refs": [
-    "dz:56160",
-    "mb:41b9a72e-c0dc-412d-a041-609cb43642df"
-   ],
+   "source": "deezer",
    "deezer_id": 595336542,
+   "refs": [
+    "dz:56160"
+   ],
    "duree": "41"
   },
   {
@@ -6095,22 +6083,6 @@
    "duree": "73"
   },
   {
-   "groupe": "Kalmankantaja",
-   "album": "Korpi",
-   "date": "2019-11-14",
-   "precision": "exact",
-   "type": "album",
-   "pochette": "https://cdn-images.dzcdn.net/images/cover/e8d65613d00343346e33e48d4ddda0b5/500x500-000000-80-0-0.jpg",
-   "source": "deezer+musicbrainz",
-   "mb_rg": "dd1a2caf-054e-4a49-b09a-e27a9a9ca169",
-   "refs": [
-    "dz:11631403",
-    "mb:28240f99-fcce-4577-8e2a-966000957603"
-   ],
-   "deezer_id": 126745782,
-   "duree": "46"
-  },
-  {
    "groupe": "Seth",
    "album": "Les Blessures De L'âme: XX Ans De Blasphème",
    "date": "2019-11-15",
@@ -6254,6 +6226,20 @@
     "dz:405259"
    ],
    "duree": "52"
+  },
+  {
+   "groupe": "Kalmankantaja",
+   "album": "Korpi",
+   "date": "2019-12-22",
+   "precision": "exact",
+   "type": "album",
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/e8d65613d00343346e33e48d4ddda0b5/500x500-000000-80-0-0.jpg",
+   "source": "deezer",
+   "deezer_id": 126745782,
+   "refs": [
+    "dz:11631403"
+   ],
+   "duree": "46"
   },
   {
    "groupe": "Kreator",
@@ -6722,13 +6708,11 @@
    "precision": "exact",
    "type": "album",
    "pochette": "https://cdn-images.dzcdn.net/images/cover/0037371236cb078cfc03794f4ff70af2/500x500-000000-80-0-0.jpg",
-   "source": "deezer+musicbrainz",
-   "mb_rg": "fc97b0ed-0ef6-4252-948c-6337e2d26fb8",
-   "refs": [
-    "dz:14212043",
-    "mb:dc642cfb-0d52-40c8-9776-7d85e7951b5d"
-   ],
+   "source": "deezer",
    "deezer_id": 129209072,
+   "refs": [
+    "dz:14212043"
+   ],
    "duree": "45"
   },
   {
@@ -6776,22 +6760,6 @@
    ],
    "deezer_id": 125532832,
    "duree": "27"
-  },
-  {
-   "groupe": "Mare Cognitum",
-   "album": "Wanderers: Astrology of the Nine",
-   "date": "2020-03-13",
-   "precision": "exact",
-   "type": "album",
-   "pochette": "https://cdn-images.dzcdn.net/images/cover/78b5badd56b00b6901b35a16f5085032/500x500-000000-80-0-0.jpg",
-   "source": "deezer+musicbrainz",
-   "mb_rg": "2199155b-5c71-44a9-bcab-10c9645e0e3b",
-   "refs": [
-    "dz:7443772",
-    "mb:ed9bb78c-4ce9-4e53-8dcc-0fef0a6ef668"
-   ],
-   "deezer_id": 136085282,
-   "duree": "115"
   },
   {
    "groupe": "Murderdolls",
@@ -6941,6 +6909,20 @@
     "dz:491773"
    ],
    "duree": "41"
+  },
+  {
+   "groupe": "Mare Cognitum",
+   "album": "Wanderers: Astrology of The Nine",
+   "date": "2020-04-01",
+   "precision": "exact",
+   "type": "album",
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/78b5badd56b00b6901b35a16f5085032/500x500-000000-80-0-0.jpg",
+   "source": "deezer",
+   "deezer_id": 136085282,
+   "refs": [
+    "dz:7443772"
+   ],
+   "duree": "115"
   },
   {
    "groupe": "August Burns Red",
@@ -7869,13 +7851,11 @@
    "precision": "exact",
    "type": "ep",
    "pochette": "https://cdn-images.dzcdn.net/images/cover/4e04434594df797f2d234ce5cf0c662c/500x500-000000-80-0-0.jpg",
-   "source": "deezer+musicbrainz",
-   "mb_rg": "e38641d8-61c7-4c3e-9798-32e8b311ffee",
-   "refs": [
-    "dz:491773",
-    "mb:7408e3bd-87a9-41f5-be26-05c3777fa97b"
-   ],
+   "source": "deezer",
    "deezer_id": 167267812,
+   "refs": [
+    "dz:491773"
+   ],
    "duree": "22"
   },
   {
@@ -8073,18 +8053,16 @@
   },
   {
    "groupe": "Inquisition",
-   "album": "Black Mass for a Mass Grave",
+   "album": "Black Mass For A Mass Grave",
    "date": "2020-11-20",
    "precision": "exact",
    "type": "album",
    "pochette": "https://cdn-images.dzcdn.net/images/cover/18d1c8ff00bddf202b6138d05d4c844d/500x500-000000-80-0-0.jpg",
-   "source": "deezer+musicbrainz",
-   "mb_rg": "5a50be83-b3da-4868-aeca-88278cbca9e5",
-   "refs": [
-    "dz:405592",
-    "mb:8e996c1a-c3bc-4ab1-83a8-a7fa07511685"
-   ],
+   "source": "deezer",
    "deezer_id": 629937721,
+   "refs": [
+    "dz:405592"
+   ],
    "duree": "65"
   },
   {
@@ -8723,22 +8701,6 @@
    "duree": "67"
   },
   {
-   "groupe": "Mare Cognitum",
-   "album": "Solar Paroxysm",
-   "date": "2021-03-19",
-   "precision": "exact",
-   "type": "album",
-   "pochette": "https://cdn-images.dzcdn.net/images/cover/854724cd67a2006e793dbf90ccceb3df/500x500-000000-80-0-0.jpg",
-   "source": "deezer+musicbrainz",
-   "mb_rg": "319cab09-347f-46ff-8bf8-58e1563cd176",
-   "refs": [
-    "dz:7443772",
-    "mb:ed9bb78c-4ce9-4e53-8dcc-0fef0a6ef668"
-   ],
-   "deezer_id": 211915452,
-   "duree": "56"
-  },
-  {
    "groupe": "Papa Roach",
    "album": "Greatest Hits Vol.2 The Better Noise Years",
    "date": "2021-03-19",
@@ -8781,6 +8743,20 @@
     "dz:148086"
    ],
    "duree": "91"
+  },
+  {
+   "groupe": "Mare Cognitum",
+   "album": "Solar Paroxysm",
+   "date": "2021-03-27",
+   "precision": "exact",
+   "type": "album",
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/854724cd67a2006e793dbf90ccceb3df/500x500-000000-80-0-0.jpg",
+   "source": "deezer",
+   "deezer_id": 211915452,
+   "refs": [
+    "dz:7443772"
+   ],
+   "duree": "56"
   },
   {
    "groupe": "Dalriada",
@@ -9600,22 +9576,6 @@
    "duree": "48"
   },
   {
-   "groupe": "Kalmankantaja",
-   "album": "Waeltaja",
-   "date": "2021-08-27",
-   "precision": "exact",
-   "type": "album",
-   "pochette": "https://cdn-images.dzcdn.net/images/cover/d9a3bfdd31a74e77e7ff307907ea0c61/500x500-000000-80-0-0.jpg",
-   "source": "deezer+musicbrainz",
-   "mb_rg": "0cf422f2-a31a-4193-a5a1-9bba0699d47f",
-   "refs": [
-    "dz:11631403",
-    "mb:28240f99-fcce-4577-8e2a-966000957603"
-   ],
-   "deezer_id": 265692922,
-   "duree": "40"
-  },
-  {
    "groupe": "Nahtram",
    "album": "Forest of Eternal Dawn",
    "date": "2021-08-27",
@@ -9697,13 +9657,11 @@
    "precision": "exact",
    "type": "album",
    "pochette": "https://cdn-images.dzcdn.net/images/cover/76792cfa990627ac4f5aeee73a2a05a8/500x500-000000-80-0-0.jpg",
-   "source": "deezer+musicbrainz",
-   "mb_rg": "645a69ed-0618-466f-9d5e-0d9762abefee",
-   "refs": [
-    "dz:491773",
-    "mb:7408e3bd-87a9-41f5-be26-05c3777fa97b"
-   ],
+   "source": "deezer",
    "deezer_id": 231378542,
+   "refs": [
+    "dz:491773"
+   ],
    "duree": "44"
   },
   {
@@ -9865,6 +9823,20 @@
    ],
    "deezer_id": 259652022,
    "duree": "52"
+  },
+  {
+   "groupe": "Kalmankantaja",
+   "album": "Waeltaja",
+   "date": "2021-10-14",
+   "precision": "exact",
+   "type": "album",
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/d9a3bfdd31a74e77e7ff307907ea0c61/500x500-000000-80-0-0.jpg",
+   "source": "deezer",
+   "deezer_id": 265692922,
+   "refs": [
+    "dz:11631403"
+   ],
+   "duree": "40"
   },
   {
    "groupe": "The Agonist",
@@ -10477,22 +10449,6 @@
    "duree": "46"
   },
   {
-   "groupe": "Kalmankantaja",
-   "album": "Metsäuhri",
-   "date": "2022-01-07",
-   "precision": "exact",
-   "type": "album",
-   "pochette": "https://cdn-images.dzcdn.net/images/cover/75bf19a1566a68477885276496566f11/500x500-000000-80-0-0.jpg",
-   "source": "deezer+musicbrainz",
-   "mb_rg": "c50c6873-65d3-4b7a-b53d-e503bc3a09cb",
-   "refs": [
-    "dz:11631403",
-    "mb:28240f99-fcce-4577-8e2a-966000957603"
-   ],
-   "deezer_id": 289789602,
-   "duree": "60"
-  },
-  {
    "groupe": "Lordi",
    "album": "Lordiversity - Humanimals",
    "date": "2022-01-07",
@@ -10608,6 +10564,20 @@
     "dz:6067"
    ],
    "duree": "113"
+  },
+  {
+   "groupe": "Kalmankantaja",
+   "album": "Metsäuhri",
+   "date": "2022-01-22",
+   "precision": "exact",
+   "type": "album",
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/75bf19a1566a68477885276496566f11/500x500-000000-80-0-0.jpg",
+   "source": "deezer",
+   "deezer_id": 289789602,
+   "refs": [
+    "dz:11631403"
+   ],
+   "duree": "60"
   },
   {
    "groupe": "Druadan Forest",
@@ -10812,22 +10782,6 @@
    "duree": "44"
   },
   {
-   "groupe": "Kalmankantaja",
-   "album": "Ahdistus MMXXI",
-   "date": "2022-02-23",
-   "precision": "exact",
-   "type": "album",
-   "pochette": "https://cdn-images.dzcdn.net/images/cover/f84f8889b74c389d79d3a89aefa03095/500x500-000000-80-0-0.jpg",
-   "source": "deezer+musicbrainz",
-   "mb_rg": "0463b557-34a6-439f-b96f-cd158440a157",
-   "refs": [
-    "dz:11631403",
-    "mb:28240f99-fcce-4577-8e2a-966000957603"
-   ],
-   "deezer_id": 607697762,
-   "duree": "39"
-  },
-  {
    "groupe": "Allegaeon",
    "album": "DAMNUM",
    "date": "2022-02-25",
@@ -10948,13 +10902,11 @@
    "precision": "exact",
    "type": "album",
    "pochette": "https://cdn-images.dzcdn.net/images/cover/fc70d716571380d69a2b2b702e1ebf4c/500x500-000000-80-0-0.jpg",
-   "source": "deezer+musicbrainz",
-   "mb_rg": "42c7573e-1938-41ca-b4ff-9188097fe311",
-   "refs": [
-    "dz:14212043",
-    "mb:dc642cfb-0d52-40c8-9776-7d85e7951b5d"
-   ],
+   "source": "deezer",
    "deezer_id": 270523502,
+   "refs": [
+    "dz:14212043"
+   ],
    "duree": "39"
   },
   {
@@ -10978,13 +10930,11 @@
    "precision": "exact",
    "type": "ep",
    "pochette": "https://cdn-images.dzcdn.net/images/cover/f5a5a03ee9ed8f1db15f9c5bdedaa11e/500x500-000000-80-0-0.jpg",
-   "source": "deezer+musicbrainz",
-   "mb_rg": "2bcd45e1-a46a-4368-9584-5bbd0608cd4a",
-   "refs": [
-    "dz:56160",
-    "mb:41b9a72e-c0dc-412d-a041-609cb43642df"
-   ],
+   "source": "deezer",
    "deezer_id": 596967582,
+   "refs": [
+    "dz:56160"
+   ],
    "duree": "16"
   },
   {
@@ -12240,17 +12190,15 @@
   {
    "groupe": "Kalmankantaja",
    "album": "Waiennut",
-   "date": "2022-10-31",
+   "date": "2022-11-04",
    "precision": "exact",
    "type": "album",
    "pochette": "https://cdn-images.dzcdn.net/images/cover/08ad95c7d9633ef72f70e5aa8ba37338/500x500-000000-80-0-0.jpg",
-   "source": "deezer+musicbrainz",
-   "mb_rg": "d398c705-9363-4438-a98f-483618faebcd",
-   "refs": [
-    "dz:11631403",
-    "mb:28240f99-fcce-4577-8e2a-966000957603"
-   ],
+   "source": "deezer",
    "deezer_id": 372645667,
+   "refs": [
+    "dz:11631403"
+   ],
    "duree": "40"
   },
   {
@@ -12310,22 +12258,6 @@
    ],
    "deezer_id": 374117637,
    "duree": "20"
-  },
-  {
-   "groupe": "Kampfar",
-   "album": "Til klovers takt",
-   "date": "2022-11-11",
-   "precision": "exact",
-   "type": "album",
-   "pochette": "https://cdn-images.dzcdn.net/images/cover/aba02beb549e8dbf6191c9ace8faf751/500x500-000000-80-0-0.jpg",
-   "source": "deezer+musicbrainz",
-   "mb_rg": "7c965aa3-03bc-4ffe-b797-a449976a0a06",
-   "refs": [
-    "dz:56160",
-    "mb:41b9a72e-c0dc-412d-a041-609cb43642df"
-   ],
-   "deezer_id": 595336592,
-   "duree": "44"
   },
   {
    "groupe": "Necrophobic",
@@ -13476,22 +13408,6 @@
    "duree": "31"
   },
   {
-   "groupe": "Kalmankantaja",
-   "album": "Unohdettu",
-   "date": "2023-07-14",
-   "precision": "exact",
-   "type": "ep",
-   "pochette": "https://cdn-images.dzcdn.net/images/cover/5af67b08646c6bc8f34b9be6b6c2b5d7/500x500-000000-80-0-0.jpg",
-   "source": "deezer+musicbrainz",
-   "mb_rg": "7ff912ff-340c-4991-b423-14e2684f3147",
-   "refs": [
-    "dz:11631403",
-    "mb:28240f99-fcce-4577-8e2a-966000957603"
-   ],
-   "deezer_id": 472680085,
-   "duree": "30"
-  },
-  {
    "groupe": "Druadan Forest",
    "album": "Ravenwinds on My Path Towards the Entrance into the Cold and Lonely Mountain",
    "date": "2023-07-29",
@@ -13546,6 +13462,20 @@
    "refs": [
     "mb:16166071-7ec8-4a13-9b6a-3207aa9a2adc"
    ]
+  },
+  {
+   "groupe": "Kalmankantaja",
+   "album": "Unohdettu",
+   "date": "2023-08-04",
+   "precision": "exact",
+   "type": "ep",
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/5af67b08646c6bc8f34b9be6b6c2b5d7/500x500-000000-80-0-0.jpg",
+   "source": "deezer",
+   "deezer_id": 472680085,
+   "refs": [
+    "dz:11631403"
+   ],
+   "duree": "30"
   },
   {
    "groupe": "Blut Aus Nord",
@@ -13956,22 +13886,6 @@
    "duree": "66"
   },
   {
-   "groupe": "Kalmankantaja",
-   "album": "Kohti valon kuolemaa",
-   "date": "2023-11-17",
-   "precision": "exact",
-   "type": "album",
-   "pochette": "https://cdn-images.dzcdn.net/images/cover/d156373fec119d4ab40e47d68b80eaf3/500x500-000000-80-0-0.jpg",
-   "source": "deezer+musicbrainz",
-   "mb_rg": "4d6a128c-188f-4cf2-b51c-dd7e99b9f73d",
-   "refs": [
-    "dz:11631403",
-    "mb:28240f99-fcce-4577-8e2a-966000957603"
-   ],
-   "deezer_id": 522105212,
-   "duree": "47"
-  },
-  {
    "groupe": "Deathcode Society",
    "album": "Unlightenment",
    "date": "2023-11-24",
@@ -14045,6 +13959,20 @@
    "refs": [
     "mb:12f033cd-5e1e-4508-88fb-f89b65872089"
    ]
+  },
+  {
+   "groupe": "Kalmankantaja",
+   "album": "Kohti Valon Kuolemaa",
+   "date": "2023-12-10",
+   "precision": "exact",
+   "type": "album",
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/d156373fec119d4ab40e47d68b80eaf3/500x500-000000-80-0-0.jpg",
+   "source": "deezer",
+   "deezer_id": 522105212,
+   "refs": [
+    "dz:11631403"
+   ],
+   "duree": "47"
   },
   {
    "groupe": "Litvintroll",
@@ -14183,13 +14111,11 @@
    "precision": "exact",
    "type": "album",
    "pochette": "https://cdn-images.dzcdn.net/images/cover/2b377f2b2ffe1f200fd3f206bc3155c1/500x500-000000-80-0-0.jpg",
-   "source": "deezer+musicbrainz",
-   "mb_rg": "faed141c-52be-449c-b44b-140907731974",
-   "refs": [
-    "dz:405592",
-    "mb:8e996c1a-c3bc-4ab1-83a8-a7fa07511685"
-   ],
+   "source": "deezer",
    "deezer_id": 533671762,
+   "refs": [
+    "dz:405592"
+   ],
    "duree": "45"
   },
   {
@@ -14699,22 +14625,6 @@
    "duree": "16"
   },
   {
-   "groupe": "Kalmankantaja",
-   "album": "Varjosielu",
-   "date": "2024-03-22",
-   "precision": "exact",
-   "type": "album",
-   "pochette": "https://cdn-images.dzcdn.net/images/cover/73c527766632c25dce0c2d6f7a591ba2/500x500-000000-80-0-0.jpg",
-   "source": "deezer+musicbrainz",
-   "mb_rg": "407da4b3-9cec-4a6c-a152-f7591022b8b2",
-   "refs": [
-    "dz:11631403",
-    "mb:28240f99-fcce-4577-8e2a-966000957603"
-   ],
-   "deezer_id": 563964172,
-   "duree": "67"
-  },
-  {
    "groupe": "TrollfesT",
    "album": "20 Years in the Wrong Lane",
    "date": "2024-03-22",
@@ -14729,6 +14639,20 @@
    ],
    "deezer_id": 858690192,
    "duree": "38"
+  },
+  {
+   "groupe": "Kalmankantaja",
+   "album": "Varjosielu",
+   "date": "2024-03-23",
+   "precision": "exact",
+   "type": "album",
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/73c527766632c25dce0c2d6f7a591ba2/500x500-000000-80-0-0.jpg",
+   "source": "deezer",
+   "deezer_id": 563964172,
+   "refs": [
+    "dz:11631403"
+   ],
+   "duree": "67"
   },
   {
    "groupe": "Carrion Vael",
@@ -15077,6 +15001,20 @@
   },
   {
    "groupe": "Kampfar",
+   "album": "Til Klovers Takt",
+   "date": "2024-06-17",
+   "precision": "exact",
+   "type": "album",
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/aba02beb549e8dbf6191c9ace8faf751/500x500-000000-80-0-0.jpg",
+   "source": "deezer",
+   "deezer_id": 595336592,
+   "refs": [
+    "dz:56160"
+   ],
+   "duree": "44"
+  },
+  {
+   "groupe": "Kampfar",
    "album": "Profan",
    "date": "2024-06-17",
    "precision": "exact",
@@ -15180,30 +15118,12 @@
    "precision": "exact",
    "type": "album",
    "pochette": "https://cdn-images.dzcdn.net/images/cover/044a943958ae3ca25b36786af1114d5e/500x500-000000-80-0-0.jpg",
-   "source": "deezer+musicbrainz",
-   "mb_rg": "b731d9e7-4c2b-44ab-b2a4-a1f5bd1c6010",
-   "refs": [
-    "dz:14212043",
-    "mb:dc642cfb-0d52-40c8-9776-7d85e7951b5d"
-   ],
+   "source": "deezer",
    "deezer_id": 562834972,
-   "duree": "39"
-  },
-  {
-   "groupe": "Kalmankantaja",
-   "album": "Second Death",
-   "date": "2024-06-26",
-   "precision": "exact",
-   "type": "album",
-   "pochette": "https://cdn-images.dzcdn.net/images/cover/25fd95de6eaace2a56d37ab20aef3a8f/500x500-000000-80-0-0.jpg",
-   "source": "deezer+musicbrainz",
-   "mb_rg": "18037d1d-9808-41e8-b338-908f0b08ae0b",
    "refs": [
-    "dz:11631403",
-    "mb:28240f99-fcce-4577-8e2a-966000957603"
+    "dz:14212043"
    ],
-   "deezer_id": 607697782,
-   "duree": "37"
+   "duree": "39"
   },
   {
    "groupe": "Kalmankantaja",
@@ -15218,6 +15138,34 @@
     "dz:11631403"
    ],
    "duree": "46"
+  },
+  {
+   "groupe": "Kalmankantaja",
+   "album": "Second Death",
+   "date": "2024-06-26",
+   "precision": "exact",
+   "type": "album",
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/25fd95de6eaace2a56d37ab20aef3a8f/500x500-000000-80-0-0.jpg",
+   "source": "deezer",
+   "deezer_id": 607697782,
+   "refs": [
+    "dz:11631403"
+   ],
+   "duree": "37"
+  },
+  {
+   "groupe": "Kalmankantaja",
+   "album": "Ahdistus MMXXI",
+   "date": "2024-06-26",
+   "precision": "exact",
+   "type": "album",
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/f84f8889b74c389d79d3a89aefa03095/500x500-000000-80-0-0.jpg",
+   "source": "deezer",
+   "deezer_id": 607697762,
+   "refs": [
+    "dz:11631403"
+   ],
+   "duree": "39"
   },
   {
    "groupe": "3 Fromages",
@@ -16905,22 +16853,6 @@
    ]
   },
   {
-   "groupe": "Kalmankantaja",
-   "album": "Musta aurinko",
-   "date": "2025-07-11",
-   "precision": "exact",
-   "type": "album",
-   "pochette": "https://cdn-images.dzcdn.net/images/cover/dd8801cee2196bc04f43658ca6b8b58f/500x500-000000-80-0-0.jpg",
-   "source": "deezer+musicbrainz",
-   "mb_rg": "03f6f60a-1953-4406-b460-e13d8a9256c6",
-   "refs": [
-    "dz:11631403",
-    "mb:28240f99-fcce-4577-8e2a-966000957603"
-   ],
-   "deezer_id": 799769941,
-   "duree": "44"
-  },
-  {
    "groupe": "Primalfrost",
    "album": "Path of Resilience",
    "date": "2025-07-11",
@@ -16965,6 +16897,20 @@
    ],
    "deezer_id": 778009331,
    "duree": "17"
+  },
+  {
+   "groupe": "Kalmankantaja",
+   "album": "Musta Aurinko",
+   "date": "2025-08-05",
+   "precision": "exact",
+   "type": "album",
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/dd8801cee2196bc04f43658ca6b8b58f/500x500-000000-80-0-0.jpg",
+   "source": "deezer",
+   "deezer_id": 799769941,
+   "refs": [
+    "dz:11631403"
+   ],
+   "duree": "44"
   },
   {
    "groupe": "Edge of Sanity",
@@ -17504,22 +17450,6 @@
    "duree": "18"
   },
   {
-   "groupe": "Kalmankantaja",
-   "album": "Autumnheart",
-   "date": "2025-11-01",
-   "precision": "exact",
-   "type": "album",
-   "pochette": "https://cdn-images.dzcdn.net/images/cover/de4c8f853f8e7d08f4bdf70155cb3fb4/500x500-000000-80-0-0.jpg",
-   "source": "deezer+musicbrainz",
-   "mb_rg": "9943b173-2197-4b7c-8221-59da77f81204",
-   "refs": [
-    "dz:11631403",
-    "mb:28240f99-fcce-4577-8e2a-966000957603"
-   ],
-   "deezer_id": 860661932,
-   "duree": "48"
-  },
-  {
    "groupe": "Omnium Gatherum",
    "album": "May the Bridges We Burn Light the Way",
    "date": "2025-11-07",
@@ -17564,6 +17494,20 @@
     "dz:114559292"
    ],
    "duree": "12"
+  },
+  {
+   "groupe": "Kalmankantaja",
+   "album": "Autumnheart",
+   "date": "2025-11-20",
+   "precision": "exact",
+   "type": "album",
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/de4c8f853f8e7d08f4bdf70155cb3fb4/500x500-000000-80-0-0.jpg",
+   "source": "deezer",
+   "deezer_id": 860661932,
+   "refs": [
+    "dz:11631403"
+   ],
+   "duree": "48"
   },
   {
    "groupe": "Shores of Null",
@@ -18422,13 +18366,11 @@
    "precision": "exact",
    "type": "album",
    "pochette": "https://cdn-images.dzcdn.net/images/cover/77cfc6a756a71c87df38d76f4a4eb92f/500x500-000000-80-0-0.jpg",
-   "source": "deezer+musicbrainz",
-   "mb_rg": "eacd8a95-7d10-4807-9121-0beba575ceb9",
-   "refs": [
-    "dz:491773",
-    "mb:7408e3bd-87a9-41f5-be26-05c3777fa97b"
-   ],
+   "source": "deezer",
    "deezer_id": 892008232,
+   "refs": [
+    "dz:491773"
+   ],
    "duree": "38"
   },
   {
@@ -18739,13 +18681,11 @@
    "precision": "exact",
    "type": "album",
    "pochette": "https://cdn-images.dzcdn.net/images/cover/739fac91aa868a01e6634b80c39f643f/500x500-000000-80-0-0.jpg",
-   "source": "deezer+musicbrainz",
-   "mb_rg": "ff5835d0-9e7d-46e5-a266-2496bceb16c4",
-   "refs": [
-    "dz:11631403",
-    "mb:28240f99-fcce-4577-8e2a-966000957603"
-   ],
+   "source": "deezer",
    "deezer_id": 1007299221,
+   "refs": [
+    "dz:11631403"
+   ],
    "duree": "53"
   },
   {
@@ -19573,6 +19513,20 @@
     "dz:5172492"
    ],
    "duree": "71"
+  },
+  {
+   "groupe": "Aether Realm",
+   "album": "Get Fukt",
+   "date": "2026-12-08",
+   "precision": "exact",
+   "type": "ep",
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/66c24688f6af97cf5a34835a8f24e3d9/500x500-000000-80-0-0.jpg",
+   "source": "deezer",
+   "deezer_id": 1057103722,
+   "refs": [
+    "dz:4330202"
+   ],
+   "duree": "17"
   },
   {
    "groupe": "Aether Realm",
