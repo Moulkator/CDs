@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-21T12:11:04Z",
+ "generated": "2026-12-21T23:28:36Z",
  "sources": [
   "manuel",
   "musicbrainz",
@@ -143,22 +143,6 @@
    ]
   },
   {
-   "groupe": "Mechina",
-   "album": "As Embers Turn to Dust",
-   "date": "2017-01-01",
-   "precision": "exact",
-   "type": "album",
-   "pochette": "https://cdn-images.dzcdn.net/images/cover/6019d3751e964c0fe847e2c7a2b5bbfb/500x500-000000-80-0-0.jpg",
-   "source": "deezer+musicbrainz",
-   "mb_rg": "6c9419eb-e746-4c97-b8f7-6cbf7c5c038e",
-   "refs": [
-    "dz:1270682",
-    "mb:32161bd1-b1f0-4066-b468-85fbcfe4c0b2"
-   ],
-   "deezer_id": 15063991,
-   "duree": "65"
-  },
-  {
    "groupe": "Moongates Guardian",
    "album": "Let Horse Be Bridled, Horn Be Sounded!",
    "date": "2017-01-01",
@@ -173,6 +157,20 @@
    ],
    "deezer_id": 391264217,
    "duree": "41"
+  },
+  {
+   "groupe": "Mechina",
+   "album": "As Embers Turn to Dust",
+   "date": "2017-01-03",
+   "precision": "exact",
+   "type": "album",
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/6019d3751e964c0fe847e2c7a2b5bbfb/500x500-000000-80-0-0.jpg",
+   "source": "deezer",
+   "deezer_id": 15063991,
+   "refs": [
+    "dz:1270682"
+   ],
+   "duree": "65"
   },
   {
    "groupe": "Ethmebb",
@@ -369,22 +367,6 @@
    ],
    "deezer_id": 216504172,
    "duree": "43"
-  },
-  {
-   "groupe": "Manetheren",
-   "album": "The End",
-   "date": "2017-02-22",
-   "precision": "exact",
-   "type": "album",
-   "pochette": "https://cdn-images.dzcdn.net/images/cover/77bbbc16738af657d65ddf106ca89a6a/500x500-000000-80-0-0.jpg",
-   "source": "deezer+musicbrainz",
-   "mb_rg": "f4f1e127-6da8-40b3-8f3e-d06d2ee77de2",
-   "refs": [
-    "dz:4022777",
-    "mb:025d0f4b-2914-4f55-a33e-d7b033aaca4f"
-   ],
-   "deezer_id": 42143421,
-   "duree": "62"
   },
   {
    "groupe": "Amorphis",
@@ -719,13 +701,11 @@
    "precision": "exact",
    "type": "album",
    "pochette": "https://cdn-images.dzcdn.net/images/cover/4dcb1ecad66b37b19d99dedfff76a3f8/500x500-000000-80-0-0.jpg",
-   "source": "deezer+musicbrainz",
-   "mb_rg": "d2bdd00c-74b9-4744-94ff-c7de15699c80",
-   "refs": [
-    "dz:9741138",
-    "mb:b9b1d6e0-2920-4d21-bdeb-546a032d7dd7"
-   ],
+   "source": "deezer",
    "deezer_id": 92557812,
+   "refs": [
+    "dz:9741138"
+   ],
    "duree": "71"
   },
   {
@@ -1103,6 +1083,20 @@
    ],
    "deezer_id": 15800006,
    "duree": "39"
+  },
+  {
+   "groupe": "Manetheren",
+   "album": "The End",
+   "date": "2017-06-16",
+   "precision": "exact",
+   "type": "album",
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/77bbbc16738af657d65ddf106ca89a6a/500x500-000000-80-0-0.jpg",
+   "source": "deezer",
+   "deezer_id": 42143421,
+   "refs": [
+    "dz:4022777"
+   ],
+   "duree": "62"
   },
   {
    "groupe": "Helslave",
@@ -4621,20 +4615,6 @@
    "duree": "51"
   },
   {
-   "groupe": "Meadows End",
-   "album": "The Grand Antiquation",
-   "date": "2019-03-04",
-   "precision": "exact",
-   "type": "album",
-   "pochette": "https://cdn-images.dzcdn.net/images/cover/e1be44b36160550cd16cf768a891304b/500x500-000000-80-0-0.jpg",
-   "source": "deezer",
-   "deezer_id": 79829382,
-   "refs": [
-    "dz:385389"
-   ],
-   "duree": "39"
-  },
-  {
    "groupe": "Brymir",
    "album": "Wings of Fire",
    "date": "2019-03-06",
@@ -4665,6 +4645,22 @@
    ],
    "deezer_id": 80523592,
    "duree": "47"
+  },
+  {
+   "groupe": "Meadows End",
+   "album": "The Grand Antiquation",
+   "date": "2019-03-08",
+   "precision": "exact",
+   "type": "album",
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/e1be44b36160550cd16cf768a891304b/500x500-000000-80-0-0.jpg",
+   "source": "deezer+musicbrainz",
+   "mb_rg": "1c8285b7-caeb-4910-9156-dd81e446bf65",
+   "refs": [
+    "dz:385389",
+    "mb:692cba86-d4bb-4189-87fc-55e47feef05c"
+   ],
+   "deezer_id": 79829382,
+   "duree": "39"
   },
   {
    "groupe": "Tyr",
@@ -5954,6 +5950,20 @@
   },
   {
    "groupe": "Mechina",
+   "album": "Telesterion",
+   "date": "2019-11-01",
+   "precision": "exact",
+   "type": "album",
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/bf7fb243b5c8acaea002e9593f88ad62/500x500-000000-80-0-0.jpg",
+   "source": "deezer",
+   "deezer_id": 117656192,
+   "refs": [
+    "dz:1270682"
+   ],
+   "duree": "60"
+  },
+  {
+   "groupe": "Mechina",
    "album": "Telesterion (instrumental)",
    "date": "2019-11-01",
    "precision": "exact",
@@ -5964,22 +5974,6 @@
    "refs": [
     "mb:32161bd1-b1f0-4066-b468-85fbcfe4c0b2"
    ]
-  },
-  {
-   "groupe": "Mechina",
-   "album": "Telesterion",
-   "date": "2019-11-01",
-   "precision": "exact",
-   "type": "album",
-   "pochette": "https://cdn-images.dzcdn.net/images/cover/bf7fb243b5c8acaea002e9593f88ad62/500x500-000000-80-0-0.jpg",
-   "source": "deezer+musicbrainz",
-   "mb_rg": "f96300cc-ce1e-4f70-8a04-201b727d9e25",
-   "refs": [
-    "dz:1270682",
-    "mb:32161bd1-b1f0-4066-b468-85fbcfe4c0b2"
-   ],
-   "deezer_id": 117656192,
-   "duree": "60"
   },
   {
    "groupe": "Murderdolls",
@@ -8270,6 +8264,20 @@
   },
   {
    "groupe": "Mechina",
+   "album": "Siege",
+   "date": "2021-01-01",
+   "precision": "exact",
+   "type": "album",
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/4c041e80c103dc5b9834c4e6e29d3cf3/500x500-000000-80-0-0.jpg",
+   "source": "deezer",
+   "deezer_id": 198334022,
+   "refs": [
+    "dz:1270682"
+   ],
+   "duree": "62"
+  },
+  {
+   "groupe": "Mechina",
    "album": "Siege (instrumental)",
    "date": "2021-01-01",
    "precision": "exact",
@@ -8280,22 +8288,6 @@
    "refs": [
     "mb:32161bd1-b1f0-4066-b468-85fbcfe4c0b2"
    ]
-  },
-  {
-   "groupe": "Mechina",
-   "album": "Siege",
-   "date": "2021-01-01",
-   "precision": "exact",
-   "type": "album",
-   "pochette": "https://cdn-images.dzcdn.net/images/cover/4c041e80c103dc5b9834c4e6e29d3cf3/500x500-000000-80-0-0.jpg",
-   "source": "deezer+musicbrainz",
-   "mb_rg": "491f5b55-dc83-4616-889f-1b88a9c2a3b8",
-   "refs": [
-    "dz:1270682",
-    "mb:32161bd1-b1f0-4066-b468-85fbcfe4c0b2"
-   ],
-   "deezer_id": 198334022,
-   "duree": "62"
   },
   {
    "groupe": "Moongates Guardian",
@@ -9920,13 +9912,11 @@
    "precision": "exact",
    "type": "album",
    "pochette": "https://cdn-images.dzcdn.net/images/cover/246a99eb121e1f5d88cc65e67848c852/500x500-000000-80-0-0.jpg",
-   "source": "deezer+musicbrainz",
-   "mb_rg": "5300071e-d2bc-47dd-b80f-febb2e1e12d9",
-   "refs": [
-    "dz:9741138",
-    "mb:b9b1d6e0-2920-4d21-bdeb-546a032d7dd7"
-   ],
+   "source": "deezer",
    "deezer_id": 244282062,
+   "refs": [
+    "dz:9741138"
+   ],
    "duree": "46"
   },
   {
@@ -10402,6 +10392,20 @@
   },
   {
    "groupe": "Mechina",
+   "album": "Venator",
+   "date": "2022-01-01",
+   "precision": "exact",
+   "type": "album",
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/3422c8f2b65db100f07dbf2cbfec8197/500x500-000000-80-0-0.jpg",
+   "source": "deezer",
+   "deezer_id": 284844592,
+   "refs": [
+    "dz:1270682"
+   ],
+   "duree": "52"
+  },
+  {
+   "groupe": "Mechina",
    "album": "Venator (instrumental)",
    "date": "2022-01-01",
    "precision": "exact",
@@ -10412,22 +10416,6 @@
    "refs": [
     "mb:32161bd1-b1f0-4066-b468-85fbcfe4c0b2"
    ]
-  },
-  {
-   "groupe": "Mechina",
-   "album": "Venator",
-   "date": "2022-01-01",
-   "precision": "exact",
-   "type": "album",
-   "pochette": "https://cdn-images.dzcdn.net/images/cover/3422c8f2b65db100f07dbf2cbfec8197/500x500-000000-80-0-0.jpg",
-   "source": "deezer+musicbrainz",
-   "mb_rg": "e2c98d21-eae1-4ce8-a16e-153bbc6ae49b",
-   "refs": [
-    "dz:1270682",
-    "mb:32161bd1-b1f0-4066-b468-85fbcfe4c0b2"
-   ],
-   "deezer_id": 284844592,
-   "duree": "52"
   },
   {
    "groupe": "Moongates Guardian",
@@ -12592,17 +12580,15 @@
   {
    "groupe": "Mechina",
    "album": "Cenotaph",
-   "date": "2023-01-01",
+   "date": "2023-01-03",
    "precision": "exact",
    "type": "album",
    "pochette": "https://cdn-images.dzcdn.net/images/cover/e5f4f9fbee040e1aeab46e80bd63150f/500x500-000000-80-0-0.jpg",
-   "source": "deezer+musicbrainz",
-   "mb_rg": "fd0a4a24-050d-478d-bca2-dae5f2e851c0",
-   "refs": [
-    "dz:1270682",
-    "mb:32161bd1-b1f0-4066-b468-85fbcfe4c0b2"
-   ],
+   "source": "deezer",
    "deezer_id": 394377077,
+   "refs": [
+    "dz:1270682"
+   ],
    "duree": "60"
   },
   {
@@ -16472,18 +16458,16 @@
   },
   {
    "groupe": "Mechina",
-   "album": "Bellum interruptum",
-   "date": "2025-03-22",
+   "album": "Bellum Interruptum",
+   "date": "2025-03-24",
    "precision": "exact",
    "type": "album",
    "pochette": "https://cdn-images.dzcdn.net/images/cover/f7a0bfedf0657868c45ac0cf3f1b4cd1/500x500-000000-80-0-0.jpg",
-   "source": "deezer+musicbrainz",
-   "mb_rg": "b1de8335-d099-4473-946b-3543a91143e5",
-   "refs": [
-    "dz:1270682",
-    "mb:32161bd1-b1f0-4066-b468-85fbcfe4c0b2"
-   ],
+   "source": "deezer",
    "deezer_id": 733082791,
+   "refs": [
+    "dz:1270682"
+   ],
    "duree": "56"
   },
   {
@@ -16675,13 +16659,11 @@
    "precision": "exact",
    "type": "album",
    "pochette": "https://cdn-images.dzcdn.net/images/cover/65ceafa5e7d2b2d165b44ecac443dc53/500x500-000000-80-0-0.jpg",
-   "source": "deezer+musicbrainz",
-   "mb_rg": "b0f77147-ad69-4b49-8e12-fbdfaa19affb",
-   "refs": [
-    "dz:9741138",
-    "mb:b9b1d6e0-2920-4d21-bdeb-546a032d7dd7"
-   ],
+   "source": "deezer",
    "deezer_id": 699370231,
+   "refs": [
+    "dz:9741138"
+   ],
    "duree": "35"
   },
   {
