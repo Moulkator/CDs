@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-20T20:34:04Z",
+ "generated": "2026-12-21T12:11:04Z",
  "sources": [
   "manuel",
   "musicbrainz",
@@ -4621,6 +4621,20 @@
    "duree": "51"
   },
   {
+   "groupe": "Meadows End",
+   "album": "The Grand Antiquation",
+   "date": "2019-03-04",
+   "precision": "exact",
+   "type": "album",
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/e1be44b36160550cd16cf768a891304b/500x500-000000-80-0-0.jpg",
+   "source": "deezer",
+   "deezer_id": 79829382,
+   "refs": [
+    "dz:385389"
+   ],
+   "duree": "39"
+  },
+  {
    "groupe": "Brymir",
    "album": "Wings of Fire",
    "date": "2019-03-06",
@@ -4651,22 +4665,6 @@
    ],
    "deezer_id": 80523592,
    "duree": "47"
-  },
-  {
-   "groupe": "Meadows End",
-   "album": "The Grand Antiquation",
-   "date": "2019-03-08",
-   "precision": "exact",
-   "type": "album",
-   "pochette": "https://cdn-images.dzcdn.net/images/cover/e1be44b36160550cd16cf768a891304b/500x500-000000-80-0-0.jpg",
-   "source": "deezer+musicbrainz",
-   "mb_rg": "1c8285b7-caeb-4910-9156-dd81e446bf65",
-   "refs": [
-    "dz:385389",
-    "mb:692cba86-d4bb-4189-87fc-55e47feef05c"
-   ],
-   "deezer_id": 79829382,
-   "duree": "39"
   },
   {
    "groupe": "Tyr",
