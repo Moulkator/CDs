@@ -3622,18 +3622,16 @@
 },
 {
 "groupe": "Ash of Ashes",
-"album": "Down The White Waters",
+"album": "Down the White Waters",
 "date": "2018-09-21",
 "precision": "exact",
 "type": "album",
 "pochette": "https://cdn-images.dzcdn.net/images/cover/18d98aaf213a27ad472e664a347dff9e/500x500-000000-80-0-0.jpg",
-"source": "deezer+musicbrainz",
-"mb_rg": "f06ad222-2f92-4fe5-845c-550169916b4a",
-"refs": [
-"dz:50858242",
-"mb:b1bf6e39-a16d-442b-9ec8-bfc2b00498fa"
-],
+"source": "deezer",
 "deezer_id": 1115045592,
+"refs": [
+"dz:50858242"
+],
 "duree": "42"
 },
 {
@@ -4793,6 +4791,22 @@
 "duree": "14"
 },
 {
+"groupe": "Aephanemer",
+"album": "Prokopton",
+"date": "2019-03-22",
+"precision": "exact",
+"type": "album",
+"pochette": "https://cdn-images.dzcdn.net/images/cover/c1b7b8cf6598c7ba9886dcf7ee9f58e9/500x500-000000-80-0-0.jpg",
+"source": "deezer+musicbrainz",
+"mb_rg": "c69f67ba-c519-4d7c-a2ac-b3ff6ec358fa",
+"refs": [
+"dz:12249836",
+"mb:114a7dd2-00bb-4666-a650-367a2fb08b35"
+],
+"deezer_id": 106788642,
+"duree": "95"
+},
+{
 "groupe": "Battle Beast",
 "album": "No More Hollywood Endings",
 "date": "2019-03-22",
@@ -4975,18 +4989,16 @@
 },
 {
 "groupe": "Belzebubs",
-"album": "Pantheon of the Nightside Gods",
+"album": "Pantheon Of The Nightside Gods",
 "date": "2019-04-26",
 "precision": "exact",
 "type": "album",
 "pochette": "https://cdn-images.dzcdn.net/images/cover/768f9105fb5ffac624b73c33e6012912/500x500-000000-80-0-0.jpg",
-"source": "deezer+musicbrainz",
-"mb_rg": "870135e1-4f8c-4594-961d-c0ba2c1390f6",
-"refs": [
-"dz:15132599",
-"mb:35c29016-2629-45f1-8500-05e914951713"
-],
+"source": "deezer",
 "deezer_id": 87796612,
+"refs": [
+"dz:15132599"
+],
 "duree": "62"
 },
 {
@@ -5803,20 +5815,6 @@
 "dz:10062472"
 ],
 "duree": "37"
-},
-{
-"groupe": "Aephanemer",
-"album": "Prokopton",
-"date": "2019-10-25",
-"precision": "exact",
-"type": "album",
-"pochette": "https://cdn-images.dzcdn.net/images/cover/c1b7b8cf6598c7ba9886dcf7ee9f58e9/500x500-000000-80-0-0.jpg",
-"source": "deezer",
-"deezer_id": 106788642,
-"refs": [
-"dz:12249836"
-],
-"duree": "95"
 },
 {
 "groupe": "Airbourne",
@@ -10127,11 +10125,13 @@
 "precision": "exact",
 "type": "album",
 "pochette": "https://cdn-images.dzcdn.net/images/cover/9ec88015d7ffd216fc40319b99e3d114/500x500-000000-80-0-0.jpg",
-"source": "deezer",
-"deezer_id": 252979042,
+"source": "deezer+musicbrainz",
+"mb_rg": "a79576df-49c8-44cb-9f64-866c3f31e9aa",
 "refs": [
-"dz:12249836"
+"dz:12249836",
+"mb:114a7dd2-00bb-4666-a650-367a2fb08b35"
 ],
+"deezer_id": 252979042,
 "duree": "89"
 },
 {
@@ -10255,13 +10255,11 @@
 "precision": "exact",
 "type": "album",
 "pochette": "https://cdn-images.dzcdn.net/images/cover/412589d41df3b4ca87609009a2e02bf0/500x500-000000-80-0-0.jpg",
-"source": "deezer+musicbrainz",
-"mb_rg": "f1d4d731-70ef-4b67-b51e-ed71fbf63e9f",
-"refs": [
-"dz:5829659",
-"mb:71bfbba5-0de1-41eb-8b21-5849e0f054a7"
-],
+"source": "deezer",
 "deezer_id": 963709231,
+"refs": [
+"dz:5829659"
+],
 "duree": "61"
 },
 {
@@ -11223,13 +11221,11 @@
 "precision": "exact",
 "type": "album",
 "pochette": "https://cdn-images.dzcdn.net/images/cover/aba19c019391c3e1a19fe7ad77731c23/500x500-000000-80-0-0.jpg",
-"source": "deezer+musicbrainz",
-"mb_rg": "83e55b46-1f3c-4b0d-bb2a-1a6cafd8a1e3",
-"refs": [
-"dz:50858242",
-"mb:b1bf6e39-a16d-442b-9ec8-bfc2b00498fa"
-],
+"source": "deezer",
 "deezer_id": 1128059301,
+"refs": [
+"dz:50858242"
+],
 "duree": "40"
 },
 {
@@ -14743,20 +14739,6 @@
 "duree": "38"
 },
 {
-"groupe": "Lorelei",
-"album": "Lore of Lies",
-"date": "2024-04-03",
-"precision": "exact",
-"type": "album",
-"pochette": "https://cdn-images.dzcdn.net/images/cover/bd19327d01220aa9e34580d9d1fa2fcd/500x500-000000-80-0-0.jpg",
-"source": "deezer",
-"deezer_id": 8855337,
-"refs": [
-"dz:96268462"
-],
-"duree": "41"
-},
-{
 "groupe": "Korpiklaani",
 "album": "Rankarumpu",
 "date": "2024-04-05",
@@ -14916,13 +14898,11 @@
 "precision": "exact",
 "type": "album",
 "pochette": "https://cdn-images.dzcdn.net/images/cover/542a9aa18e266c4cffc30fefa47865d7/500x500-000000-80-0-0.jpg",
-"source": "deezer+musicbrainz",
-"mb_rg": "77d3d0d3-9003-4ccf-865d-46498eefe32c",
-"refs": [
-"dz:5829659",
-"mb:71bfbba5-0de1-41eb-8b21-5849e0f054a7"
-],
+"source": "deezer",
 "deezer_id": 585099042,
+"refs": [
+"dz:5829659"
+],
 "duree": "59"
 },
 {
@@ -15682,6 +15662,22 @@
 "duree": "17"
 },
 {
+"groupe": "Arcania",
+"album": "Lost Generation",
+"date": "2024-10-11",
+"precision": "exact",
+"type": "album",
+"pochette": "https://cdn-images.dzcdn.net/images/cover/1edd25a86cfcaba27e7ecb8dd9b88f31/500x500-000000-80-0-0.jpg",
+"source": "deezer+musicbrainz",
+"mb_rg": "3efae9ae-2654-493f-a499-d28fd0d1bf8e",
+"refs": [
+"dz:388569",
+"mb:0979f8aa-6756-4edd-a90f-e1d397bbe7f8"
+],
+"deezer_id": 655308311,
+"duree": "52"
+},
+{
 "groupe": "Solventis",
 "album": "Alcyon",
 "date": "2024-10-11",
@@ -15742,20 +15738,6 @@
 ],
 "deezer_id": 629425421,
 "duree": "24"
-},
-{
-"groupe": "Arcania",
-"album": "Lost Generation",
-"date": "2024-10-25",
-"precision": "exact",
-"type": "album",
-"pochette": "https://cdn-images.dzcdn.net/images/cover/1edd25a86cfcaba27e7ecb8dd9b88f31/500x500-000000-80-0-0.jpg",
-"source": "deezer",
-"deezer_id": 655308311,
-"refs": [
-"dz:388569"
-],
-"duree": "52"
 },
 {
 "groupe": "Behemoth",
@@ -17407,6 +17389,22 @@
 "duree": "44"
 },
 {
+"groupe": "Aephanemer",
+"album": "Utopie",
+"date": "2025-10-29",
+"precision": "exact",
+"type": "album",
+"pochette": "https://cdn-images.dzcdn.net/images/cover/44d1f1f6c7eff4ed5c32db14037869fe/500x500-000000-80-0-0.jpg",
+"source": "deezer+musicbrainz",
+"mb_rg": "a9a69e01-d8e8-467a-b0ce-bd7b38f06200",
+"refs": [
+"dz:12249836",
+"mb:114a7dd2-00bb-4666-a650-367a2fb08b35"
+],
+"deezer_id": 795916951,
+"duree": "101"
+},
+{
 "groupe": "3 Fromages",
 "album": "Bon retour",
 "date": "2025-10-31",
@@ -17418,20 +17416,6 @@
 "refs": [
 "mb:4d0f52e6-bda3-4da5-8329-a78e2db6f832"
 ]
-},
-{
-"groupe": "Aephanemer",
-"album": "Utopie",
-"date": "2025-10-31",
-"precision": "exact",
-"type": "album",
-"pochette": "https://cdn-images.dzcdn.net/images/cover/44d1f1f6c7eff4ed5c32db14037869fe/500x500-000000-80-0-0.jpg",
-"source": "deezer",
-"deezer_id": 795916951,
-"refs": [
-"dz:12249836"
-],
-"duree": "101"
 },
 {
 "groupe": "Chimaira",
@@ -19315,13 +19299,11 @@
 "precision": "exact",
 "type": "album",
 "pochette": "https://cdn-images.dzcdn.net/images/cover/95ac1379d874b2aa0350ff7769000617/500x500-000000-80-0-0.jpg",
-"source": "deezer+musicbrainz",
-"mb_rg": "8448d7ae-2980-4563-a688-2da308c8b00b",
-"refs": [
-"dz:50858242",
-"mb:b1bf6e39-a16d-442b-9ec8-bfc2b00498fa"
-],
+"source": "deezer",
 "deezer_id": 1081520592,
+"refs": [
+"dz:50858242"
+],
 "duree": "43"
 },
 {
