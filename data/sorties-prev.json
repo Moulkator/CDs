@@ -1481,6 +1481,22 @@
 "duree": "47"
 },
 {
+"groupe": "Arch Enemy",
+"album": "Will to Power",
+"date": "2017-09-01",
+"precision": "exact",
+"type": "album",
+"pochette": "https://cdn-images.dzcdn.net/images/cover/d324d3acbaa994b115fad1943de19d81/500x500-000000-80-0-0.jpg",
+"source": "deezer+musicbrainz",
+"mb_rg": "60513b93-3aaf-4748-a0ef-9a308979308f",
+"refs": [
+"dz:1392",
+"mb:e631bb92-3e2b-43e3-a2cb-b605e2fb53bd"
+],
+"deezer_id": 43950231,
+"duree": "53"
+},
+{
 "groupe": "Troldhaugen",
 "album": "IDIO+SYNCRASIES",
 "date": "2017-09-01",
@@ -1495,20 +1511,6 @@
 ],
 "deezer_id": 48757142,
 "duree": "37"
-},
-{
-"groupe": "Arch Enemy",
-"album": "Will To Power",
-"date": "2017-09-08",
-"precision": "exact",
-"type": "album",
-"pochette": "https://cdn-images.dzcdn.net/images/cover/d324d3acbaa994b115fad1943de19d81/500x500-000000-80-0-0.jpg",
-"source": "deezer",
-"deezer_id": 43950231,
-"refs": [
-"dz:1392"
-],
-"duree": "53"
 },
 {
 "groupe": "Dunkelnacht",
@@ -2588,6 +2590,22 @@
 "duree": "51"
 },
 {
+"groupe": "Unreqvited",
+"album": "Stars Wept to the Sea",
+"date": "2018-03-14",
+"precision": "exact",
+"type": "album",
+"pochette": "https://cdn-images.dzcdn.net/images/cover/815dc22d6b6efc1b1730a2530db3deda/500x500-000000-80-0-0.jpg",
+"source": "deezer+musicbrainz",
+"mb_rg": "6444059e-0d65-44cb-9b27-9e19113a442f",
+"refs": [
+"dz:12596495",
+"mb:1efff932-5b23-4c92-9d0b-0105886bb0fb"
+],
+"deezer_id": 58713722,
+"duree": "53"
+},
+{
 "groupe": "Nahtram",
 "album": "An Ominous Journey",
 "date": "2018-03-17",
@@ -2821,20 +2839,6 @@
 ],
 "deezer_id": 614156142,
 "duree": "41"
-},
-{
-"groupe": "Unreqvited",
-"album": "Stars Wept to the Sea",
-"date": "2018-04-16",
-"precision": "exact",
-"type": "album",
-"pochette": "https://cdn-images.dzcdn.net/images/cover/815dc22d6b6efc1b1730a2530db3deda/500x500-000000-80-0-0.jpg",
-"source": "deezer",
-"deezer_id": 58713722,
-"refs": [
-"dz:12596495"
-],
-"duree": "53"
 },
 {
 "groupe": "Inferi",
@@ -3662,6 +3666,22 @@
 "duree": "33"
 },
 {
+"groupe": "Behemoth",
+"album": "I Loved You at Your Darkest",
+"date": "2018-09-28",
+"precision": "exact",
+"type": "album",
+"pochette": "https://cdn-images.dzcdn.net/images/cover/9dd4602a59e87ff4dfc53bca32c64801/500x500-000000-80-0-0.jpg",
+"source": "deezer+musicbrainz",
+"mb_rg": "8a747ec6-34f0-42b3-8091-de0de5a35d02",
+"refs": [
+"dz:6456",
+"mb:69632f9c-31eb-43d5-a864-e73ac72efc66"
+],
+"deezer_id": 68927681,
+"duree": "47"
+},
+{
 "groupe": "Revocation",
 "album": "The Outer Ones",
 "date": "2018-09-28",
@@ -3737,20 +3757,6 @@
 ],
 "deezer_id": 74833232,
 "duree": "17"
-},
-{
-"groupe": "Behemoth",
-"album": "I Loved You at Your Darkest",
-"date": "2018-10-05",
-"precision": "exact",
-"type": "album",
-"pochette": "https://cdn-images.dzcdn.net/images/cover/9dd4602a59e87ff4dfc53bca32c64801/500x500-000000-80-0-0.jpg",
-"source": "deezer",
-"deezer_id": 68927681,
-"refs": [
-"dz:6456"
-],
-"duree": "47"
 },
 {
 "groupe": "Chthonic",
@@ -3977,11 +3983,13 @@
 "precision": "exact",
 "type": "album",
 "pochette": "https://cdn-images.dzcdn.net/images/cover/38ccf94a66ee2685acb4efa05178bd38/500x500-000000-80-0-0.jpg",
-"source": "deezer",
-"deezer_id": 92672952,
+"source": "deezer+musicbrainz",
+"mb_rg": "492ff60e-24bc-4a59-8a0f-d749b9d76ed5",
 "refs": [
-"dz:102096"
+"dz:102096",
+"mb:ae933d70-b1c7-4628-8631-9aa71a2c1b0e"
 ],
+"deezer_id": 92672952,
 "duree": "48"
 },
 {
@@ -4163,11 +4171,13 @@
 "precision": "exact",
 "type": "album",
 "pochette": "https://cdn-images.dzcdn.net/images/cover/c8b0eb4f0005a63f1544afa53dd080a1/500x500-000000-80-0-0.jpg",
-"source": "deezer",
-"deezer_id": 719023731,
+"source": "deezer+musicbrainz",
+"mb_rg": "3985128c-5efa-48b9-b26d-23355d8e6a0f",
 "refs": [
-"dz:5121365"
+"dz:5121365",
+"mb:41902bda-e643-4a10-9375-f49689fc95db"
 ],
+"deezer_id": 719023731,
 "duree": "42"
 },
 {
@@ -4518,11 +4528,13 @@
 "precision": "exact",
 "type": "ep",
 "pochette": "https://cdn-images.dzcdn.net/images/cover/7b8008983dad636f7b00b2a02fb4a044/500x500-000000-80-0-0.jpg",
-"source": "deezer",
-"deezer_id": 87837012,
+"source": "deezer+musicbrainz",
+"mb_rg": "07d79d07-dbf1-43b6-a153-9c3bcc7f1b4d",
 "refs": [
-"dz:12596495"
+"dz:12596495",
+"mb:1efff932-5b23-4c92-9d0b-0105886bb0fb"
 ],
+"deezer_id": 87837012,
 "duree": "23"
 },
 {
@@ -5282,15 +5294,17 @@
 {
 "groupe": "Unreqvited",
 "album": "River",
-"date": "2019-07-06",
+"date": "2019-07-07",
 "precision": "exact",
 "type": "ep",
 "pochette": "https://cdn-images.dzcdn.net/images/cover/a3a9b8c16b0645c3425bf289107168a9/500x500-000000-80-0-0.jpg",
-"source": "deezer",
-"deezer_id": 102848432,
+"source": "deezer+musicbrainz",
+"mb_rg": "2078c2b1-4318-4a6e-a5f3-e4cd1a3aba85",
 "refs": [
-"dz:12596495"
+"dz:12596495",
+"mb:1efff932-5b23-4c92-9d0b-0105886bb0fb"
 ],
+"deezer_id": 102848432,
 "duree": "23"
 },
 {
@@ -5589,11 +5603,13 @@
 "precision": "exact",
 "type": "album",
 "pochette": "https://cdn-images.dzcdn.net/images/cover/93d4bdab9bdf9c15a64dfa34fc4445e3/500x500-000000-80-0-0.jpg",
-"source": "deezer",
-"deezer_id": 111365222,
+"source": "deezer+musicbrainz",
+"mb_rg": "5eae653a-fb0d-4b3f-8ced-875ad83b6371",
 "refs": [
-"dz:409"
+"dz:409",
+"mb:0743b15a-3c32-48c8-ad58-cb325350befa"
 ],
+"deezer_id": 111365222,
 "duree": "42"
 },
 {
@@ -5811,11 +5827,13 @@
 "precision": "exact",
 "type": "album",
 "pochette": "https://cdn-images.dzcdn.net/images/cover/3fda9d4d71dc6d4c8d85b88710997b6f/500x500-000000-80-0-0.jpg",
-"source": "deezer",
-"deezer_id": 387500357,
+"source": "deezer+musicbrainz",
+"mb_rg": "8768d1f0-bc25-4309-b318-379d81942c11",
 "refs": [
-"dz:64106"
+"dz:64106",
+"mb:5365f55c-b1e1-48f9-b09f-078f7a14cb1f"
 ],
+"deezer_id": 387500357,
 "duree": "31"
 },
 {
@@ -6293,34 +6311,6 @@
 },
 {
 "groupe": "Unreqvited",
-"album": "Mosaic II: La Déteste et La Détresse",
-"date": "2020-01-10",
-"precision": "exact",
-"type": "album",
-"pochette": "https://cdn-images.dzcdn.net/images/cover/3e54ea82b5cf711947b9d5aafed45238/500x500-000000-80-0-0.jpg",
-"source": "deezer",
-"deezer_id": 368759957,
-"refs": [
-"dz:12596495"
-],
-"duree": "48"
-},
-{
-"groupe": "Unreqvited",
-"album": "Time Without End",
-"date": "2020-01-10",
-"precision": "exact",
-"type": "ep",
-"pochette": "https://cdn-images.dzcdn.net/images/cover/d24585dce1627bb88e1bae026ab5d081/500x500-000000-80-0-0.jpg",
-"source": "deezer",
-"deezer_id": 368768997,
-"refs": [
-"dz:12596495"
-],
-"duree": "26"
-},
-{
-"groupe": "Unreqvited",
 "album": "Mosaic I: L’Amour et l’ardeur / Mosaic II: La Déteste et la détresse",
 "date": "2020-01-10",
 "precision": "exact",
@@ -6331,6 +6321,38 @@
 "refs": [
 "mb:1efff932-5b23-4c92-9d0b-0105886bb0fb"
 ]
+},
+{
+"groupe": "Unreqvited",
+"album": "Time Without End",
+"date": "2020-01-10",
+"precision": "exact",
+"type": "ep",
+"pochette": "https://cdn-images.dzcdn.net/images/cover/d24585dce1627bb88e1bae026ab5d081/500x500-000000-80-0-0.jpg",
+"source": "deezer+musicbrainz",
+"mb_rg": "7eba03d2-fe7f-42cf-8ac5-e7f00e5c071c",
+"refs": [
+"dz:12596495",
+"mb:1efff932-5b23-4c92-9d0b-0105886bb0fb"
+],
+"deezer_id": 368768997,
+"duree": "26"
+},
+{
+"groupe": "Unreqvited",
+"album": "Mosaic II: La Déteste et la détresse",
+"date": "2020-01-10",
+"precision": "exact",
+"type": "album",
+"pochette": "https://cdn-images.dzcdn.net/images/cover/3e54ea82b5cf711947b9d5aafed45238/500x500-000000-80-0-0.jpg",
+"source": "deezer+musicbrainz",
+"mb_rg": "d2830e3e-2c08-4418-b831-4b1465b5c75f",
+"refs": [
+"dz:12596495",
+"mb:1efff932-5b23-4c92-9d0b-0105886bb0fb"
+],
+"deezer_id": 368759957,
+"duree": "48"
 },
 {
 "groupe": "Welicoruss",
@@ -7171,11 +7193,13 @@
 "precision": "exact",
 "type": "album",
 "pochette": "https://cdn-images.dzcdn.net/images/cover/0e0c9d62a4fd3fdcce841a2e44c8485c/500x500-000000-80-0-0.jpg",
-"source": "deezer",
-"deezer_id": 368539307,
+"source": "deezer+musicbrainz",
+"mb_rg": "321237b5-b5a8-42b5-b2ef-1785a93b5d21",
 "refs": [
-"dz:12596495"
+"dz:12596495",
+"mb:1efff932-5b23-4c92-9d0b-0105886bb0fb"
 ],
+"deezer_id": 368539307,
 "duree": "48"
 },
 {
@@ -7263,11 +7287,13 @@
 "precision": "exact",
 "type": "ep",
 "pochette": "https://cdn-images.dzcdn.net/images/cover/a6ea117d405bf3494e0df0fdb6eefb8f/500x500-000000-80-0-0.jpg",
-"source": "deezer",
-"deezer_id": 144055052,
+"source": "deezer+musicbrainz",
+"mb_rg": "d513298c-233c-46f7-baa9-d2d9f12e25de",
 "refs": [
-"dz:6456"
+"dz:6456",
+"mb:69632f9c-31eb-43d5-a864-e73ac72efc66"
 ],
+"deezer_id": 144055052,
 "duree": "19"
 },
 {
@@ -8286,6 +8312,19 @@
 },
 {
 "groupe": "Airbourne",
+"album": "Back in the game",
+"date": "2021-01-08",
+"precision": "exact",
+"type": "ep",
+"pochette": "https://coverartarchive.org/release-group/4127e96e-5842-44ab-8926-d9d635b2a28f/front-500",
+"source": "musicbrainz",
+"mb_rg": "4127e96e-5842-44ab-8926-d9d635b2a28f",
+"refs": [
+"mb:5365f55c-b1e1-48f9-b09f-078f7a14cb1f"
+]
+},
+{
+"groupe": "Airbourne",
 "album": "Back In The Game (The Un-Limited Release)",
 "date": "2021-01-08",
 "precision": "exact",
@@ -8297,19 +8336,6 @@
 "dz:64106"
 ],
 "duree": "26"
-},
-{
-"groupe": "Airbourne",
-"album": "Back in the game",
-"date": "2021-01-08",
-"precision": "exact",
-"type": "ep",
-"pochette": "https://coverartarchive.org/release-group/4127e96e-5842-44ab-8926-d9d635b2a28f/front-500",
-"source": "musicbrainz",
-"mb_rg": "4127e96e-5842-44ab-8926-d9d635b2a28f",
-"refs": [
-"mb:5365f55c-b1e1-48f9-b09f-078f7a14cb1f"
-]
 },
 {
 "groupe": "Bullet For My Valentine",
@@ -9489,11 +9515,13 @@
 "precision": "exact",
 "type": "album",
 "pochette": "https://cdn-images.dzcdn.net/images/cover/a64c3560d2c650d66d12a1b834d1e09c/500x500-000000-80-0-0.jpg",
-"source": "deezer",
-"deezer_id": 368902257,
+"source": "deezer+musicbrainz",
+"mb_rg": "bc957969-493f-405b-8720-4d90c53e7fa7",
 "refs": [
-"dz:12596495"
+"dz:12596495",
+"mb:1efff932-5b23-4c92-9d0b-0105886bb0fb"
 ],
+"deezer_id": 368902257,
 "duree": "42"
 },
 {
@@ -11536,20 +11564,6 @@
 ]
 },
 {
-"groupe": "Arch Enemy",
-"album": "Deceivers",
-"date": "2022-07-29",
-"precision": "exact",
-"type": "album",
-"pochette": "https://cdn-images.dzcdn.net/images/cover/58325f84013446029de352fa54252f48/500x500-000000-80-0-0.jpg",
-"source": "deezer",
-"deezer_id": 287482662,
-"refs": [
-"dz:1392"
-],
-"duree": "45"
-},
-{
 "groupe": "Bullet For My Valentine",
 "album": "No More Tears to Cry",
 "date": "2022-07-29",
@@ -11639,6 +11653,22 @@
 ],
 "deezer_id": 315383797,
 "duree": "43"
+},
+{
+"groupe": "Arch Enemy",
+"album": "Deceivers",
+"date": "2022-08-12",
+"precision": "exact",
+"type": "album",
+"pochette": "https://cdn-images.dzcdn.net/images/cover/58325f84013446029de352fa54252f48/500x500-000000-80-0-0.jpg",
+"source": "deezer+musicbrainz",
+"mb_rg": "ed2263c4-7222-42e5-8229-b582ceb6f80f",
+"refs": [
+"dz:1392",
+"mb:e631bb92-3e2b-43e3-a2cb-b605e2fb53bd"
+],
+"deezer_id": 287482662,
+"duree": "45"
 },
 {
 "groupe": "Carrion Vael",
@@ -11976,15 +12006,17 @@
 {
 "groupe": "Behemoth",
 "album": "Opvs Contra Natvram",
-"date": "2022-09-16",
+"date": "2022-09-15",
 "precision": "exact",
 "type": "album",
 "pochette": "https://cdn-images.dzcdn.net/images/cover/3eedf58ae036c0baac201b9fd0582dd8/500x500-000000-80-0-0.jpg",
-"source": "deezer",
-"deezer_id": 309295657,
+"source": "deezer+musicbrainz",
+"mb_rg": "9e9ded6d-8578-45e5-bbea-ab96b9f09bf9",
 "refs": [
-"dz:6456"
+"dz:6456",
+"mb:69632f9c-31eb-43d5-a864-e73ac72efc66"
 ],
+"deezer_id": 309295657,
 "duree": "43"
 },
 {
@@ -12461,11 +12493,13 @@
 "precision": "exact",
 "type": "album",
 "pochette": "https://cdn-images.dzcdn.net/images/cover/c4dc68d99aedbc9fd416b5e0f64bebad/500x500-000000-80-0-0.jpg",
-"source": "deezer",
-"deezer_id": 381377437,
+"source": "deezer+musicbrainz",
+"mb_rg": "df7738b5-106d-435b-85e5-5897de0f7272",
 "refs": [
-"dz:5121365"
+"dz:5121365",
+"mb:41902bda-e643-4a10-9375-f49689fc95db"
 ],
+"deezer_id": 381377437,
 "duree": "38"
 },
 {
@@ -13754,16 +13788,18 @@
 },
 {
 "groupe": "Blink-182",
-"album": "ONE MORE TIME...",
+"album": "ONE MORE TIME…",
 "date": "2023-10-20",
 "precision": "exact",
 "type": "album",
 "pochette": "https://cdn-images.dzcdn.net/images/cover/3051555d66a5dbfe3e3b64411efcc0aa/500x500-000000-80-0-0.jpg",
-"source": "deezer",
-"deezer_id": 501076401,
+"source": "deezer+musicbrainz",
+"mb_rg": "520d6d45-19c8-4ee1-a954-180e7902f3da",
 "refs": [
-"dz:409"
+"dz:409",
+"mb:0743b15a-3c32-48c8-ad58-cb325350befa"
 ],
+"deezer_id": 501076401,
 "duree": "44"
 },
 {
@@ -16090,20 +16126,6 @@
 "duree": "88"
 },
 {
-"groupe": "Unreqvited",
-"album": "A Pathway to the Moon",
-"date": "2025-01-24",
-"precision": "exact",
-"type": "album",
-"pochette": "https://cdn-images.dzcdn.net/images/cover/bafd0fb1f6affcd973844b9a3265cb60/500x500-000000-80-0-0.jpg",
-"source": "deezer",
-"deezer_id": 655245811,
-"refs": [
-"dz:12596495"
-],
-"duree": "43"
-},
-{
 "groupe": "Ethmebb",
 "album": "Allo Babar et les caramboleurs",
 "date": "2025-01-31",
@@ -16192,6 +16214,22 @@
 ],
 "deezer_id": 657877931,
 "duree": "59"
+},
+{
+"groupe": "Unreqvited",
+"album": "A Pathway to the Moon",
+"date": "2025-02-07",
+"precision": "exact",
+"type": "album",
+"pochette": "https://cdn-images.dzcdn.net/images/cover/bafd0fb1f6affcd973844b9a3265cb60/500x500-000000-80-0-0.jpg",
+"source": "deezer+musicbrainz",
+"mb_rg": "8c2dcc33-9827-40cf-8abd-9610923f28cb",
+"refs": [
+"dz:12596495",
+"mb:1efff932-5b23-4c92-9d0b-0105886bb0fb"
+],
+"deezer_id": 655245811,
+"duree": "43"
 },
 {
 "groupe": "Blackguard",
@@ -16434,15 +16472,17 @@
 {
 "groupe": "Arch Enemy",
 "album": "Blood Dynasty",
-"date": "2025-03-28",
+"date": "2025-03-27",
 "precision": "exact",
 "type": "album",
 "pochette": "https://cdn-images.dzcdn.net/images/cover/e20e8c80c67a77c8ba8a416c20238590/500x500-000000-80-0-0.jpg",
-"source": "deezer",
-"deezer_id": 642463381,
+"source": "deezer+musicbrainz",
+"mb_rg": "61bd26db-da33-4efe-807d-56a42ce4b6ca",
 "refs": [
-"dz:1392"
+"dz:1392",
+"mb:e631bb92-3e2b-43e3-a2cb-b605e2fb53bd"
 ],
+"deezer_id": 642463381,
 "duree": "43"
 },
 {
@@ -16597,16 +16637,18 @@
 },
 {
 "groupe": "Behemoth",
-"album": "The Shit Ov God",
+"album": "The Shit ov God",
 "date": "2025-05-09",
 "precision": "exact",
 "type": "album",
 "pochette": "https://cdn-images.dzcdn.net/images/cover/e940d7fdcf80994683de64639903f156/500x500-000000-80-0-0.jpg",
-"source": "deezer",
-"deezer_id": 687798251,
+"source": "deezer+musicbrainz",
+"mb_rg": "0c9c59ee-8a81-4fb3-931f-ed5d0ae3eb28",
 "refs": [
-"dz:6456"
+"dz:6456",
+"mb:69632f9c-31eb-43d5-a864-e73ac72efc66"
 ],
+"deezer_id": 687798251,
 "duree": "38"
 },
 {
@@ -18929,20 +18971,6 @@
 "duree": "49"
 },
 {
-"groupe": "Airbourne",
-"album": "Airbourne",
-"date": "2026-08-28",
-"precision": "exact",
-"type": "album",
-"pochette": "https://cdn-images.dzcdn.net/images/cover/ca21498fd9258fad9b0f2b5bfc115126/500x500-000000-80-0-0.jpg",
-"source": "deezer",
-"deezer_id": 952408591,
-"refs": [
-"dz:64106"
-],
-"duree": "47"
-},
-{
 "groupe": "Gorod",
 "album": "The Ember Gone",
 "date": "2026-08-28",
@@ -18971,17 +18999,35 @@
 "duree": "72"
 },
 {
+"groupe": "Airbourne",
+"album": "Airbourne",
+"date": "2026-09-04",
+"precision": "exact",
+"type": "album",
+"pochette": "https://cdn-images.dzcdn.net/images/cover/ca21498fd9258fad9b0f2b5bfc115126/500x500-000000-80-0-0.jpg",
+"source": "deezer+musicbrainz",
+"mb_rg": "27a952a1-8a85-41f2-b69c-719e3494329c",
+"refs": [
+"dz:64106",
+"mb:5365f55c-b1e1-48f9-b09f-078f7a14cb1f"
+],
+"deezer_id": 952408591,
+"duree": "47"
+},
+{
 "groupe": "Behemoth",
 "album": "I, Scvlptor",
 "date": "2026-09-04",
 "precision": "exact",
 "type": "ep",
 "pochette": "https://cdn-images.dzcdn.net/images/cover/101843f501adf73e6259dd79b0cabf59/500x500-000000-80-0-0.jpg",
-"source": "deezer",
-"deezer_id": 993902311,
+"source": "deezer+musicbrainz",
+"mb_rg": "f164e1c2-a01d-4ce1-9750-dc9bb525f33d",
 "refs": [
-"dz:6456"
+"dz:6456",
+"mb:69632f9c-31eb-43d5-a864-e73ac72efc66"
 ],
+"deezer_id": 993902311,
 "duree": "38"
 },
 {
@@ -19383,13 +19429,11 @@
 "precision": "exact",
 "type": "album",
 "pochette": "https://f4.bcbits.com/img/a0115146291_10.jpg",
-"source": "deezer+manuel+musicbrainz",
+"source": "manuel+musicbrainz",
 "mb_rg": "d432444a-a6a8-48d2-9af4-5a14e090ea77",
 "refs": [
-"dz:63102512",
 "mb:abd04e0d-a059-4d1c-ad3f-1b754ca67641"
 ],
-"deezer_id": 1078546292,
 "duree": "39"
 },
 {
