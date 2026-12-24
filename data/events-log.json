@@ -1,22 +1,5 @@
 [
 {
-"groupe": "Ultra Vomit",
-"album": "Hellfest 2026 : La quatrième bataille de clisson (Live)",
-"date": "2026-10-23",
-"precision": "exact",
-"type": "album",
-"pochette": "https://cdn-images.dzcdn.net/images/cover/dd7a74806b1b46e28db4067dbd9cc217/500x500-000000-80-0-0.jpg",
-"source": "deezer",
-"deezer_id": 1070778722,
-"refs": [
-"dz:14563"
-],
-"duree": "63",
-"kind": "sorti",
-"jour": "2026-10-23",
-"changes": []
-},
-{
 "groupe": "Arafel",
 "album": "From the Past to the Future",
 "date": "2026-10-27",
@@ -703,6 +686,124 @@
 "duree": "17",
 "kind": "sorti",
 "jour": "2026-12-19",
+"changes": []
+},
+{
+"groupe": "Forlorn Citadel",
+"album": "Wonder",
+"date": "2026-11-16",
+"precision": "exact",
+"type": "ep",
+"pochette": "https://cdn-images.dzcdn.net/images/cover/24fa9d9df25726443faad71f67eb6da9/500x500-000000-80-0-0.jpg",
+"source": "deezer",
+"deezer_id": 1150034641,
+"refs": [
+"dz:15065381"
+],
+"duree": "16",
+"kind": "sorti",
+"jour": "2026-12-24",
+"changes": []
+},
+{
+"groupe": "Folkheim",
+"album": "Wayra",
+"date": "2026-11-27",
+"precision": "exact",
+"type": "ep",
+"pochette": "https://cdn-images.dzcdn.net/images/cover/ed2d475f87893a7d04e9dd8406fa22a9/500x500-000000-80-0-0.jpg",
+"source": "deezer",
+"deezer_id": 1151584711,
+"refs": [
+"dz:13292251"
+],
+"duree": "11",
+"kind": "sorti",
+"jour": "2026-12-24",
+"changes": []
+},
+{
+"groupe": "Nanowar of Steel",
+"album": "Where Barbagiannis Dare - Live At Summer Breeze 2026",
+"date": "2026-12-02",
+"precision": "exact",
+"type": "album",
+"pochette": "https://cdn-images.dzcdn.net/images/cover/fe157cfcd08eff730770bff700bc04d8/500x500-000000-80-0-0.jpg",
+"source": "deezer",
+"deezer_id": 1146216211,
+"refs": [
+"dz:2829401"
+],
+"duree": "36",
+"kind": "sorti",
+"jour": "2026-12-24",
+"changes": []
+},
+{
+"groupe": "Nordheim",
+"album": "Nordklang",
+"date": "2026-12-04",
+"precision": "exact",
+"type": "album",
+"pochette": "https://cdn-images.dzcdn.net/images/cover/3c60e86d3a29b10cb541dd7680c4c2c6/500x500-000000-80-0-0.jpg",
+"source": "deezer",
+"deezer_id": 1159418641,
+"refs": [
+"dz:5172492"
+],
+"duree": "71",
+"kind": "sorti",
+"jour": "2026-12-24",
+"changes": []
+},
+{
+"groupe": "Aether Realm",
+"album": "Get Fukt",
+"date": "2026-12-08",
+"precision": "exact",
+"type": "ep",
+"pochette": "https://cdn-images.dzcdn.net/images/cover/66c24688f6af97cf5a34835a8f24e3d9/500x500-000000-80-0-0.jpg",
+"source": "deezer",
+"deezer_id": 1057103722,
+"refs": [
+"dz:4330202"
+],
+"kind": "sorti",
+"jour": "2026-12-24",
+"changes": []
+},
+{
+"groupe": "Druadan Forest",
+"album": "North",
+"date": "2026-12-11",
+"precision": "exact",
+"type": "album",
+"pochette": "https://cdn-images.dzcdn.net/images/cover/d5e3157ad38be355a8fd160b5278739f/500x500-000000-80-0-0.jpg",
+"source": "deezer",
+"deezer_id": 1171310252,
+"refs": [
+"dz:13358927"
+],
+"duree": "48",
+"kind": "sorti",
+"jour": "2026-12-24",
+"changes": []
+},
+{
+"groupe": "Nordheim",
+"album": "Valhalla",
+"date": "2026-12-11",
+"precision": "exact",
+"type": "album",
+"pochette": "https://cdn-images.dzcdn.net/images/cover/f7c84571e7345c92e53353c42e4060be/500x500-000000-80-0-0.jpg",
+"source": "deezer",
+"deezer_id": 1163191782,
+"refs": [
+"dz:5172492"
+],
+"duree": "78",
+"kind": "sorti",
+"jour": "2026-12-24",
 "changes": []
 }
 ]
