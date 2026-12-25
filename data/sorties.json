@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T11:57:02Z",
+ "generated": "2026-12-25T12:27:29Z",
  "sources": [
   "manuel",
   "musicbrainz",
@@ -1175,6 +1175,22 @@
    "refs": [
     "mb:28240f99-fcce-4577-8e2a-966000957603"
    ]
+  },
+  {
+   "groupe": "Ereb Altor",
+   "album": "Ulfven",
+   "date": "2017-07-06",
+   "precision": "exact",
+   "type": "album",
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/71329407d3eaaa26011169d17980386c/500x500-000000-80-0-0.jpg",
+   "source": "deezer+musicbrainz",
+   "mb_rg": "b11a1eed-2df4-42ce-8fa7-cefd14d37b24",
+   "refs": [
+    "dz:363103",
+    "mb:87a8e838-0b79-4d06-93f6-d8536635bfbc"
+   ],
+   "deezer_id": 281960062,
+   "duree": "49"
   },
   {
    "groupe": "Blind Guardian",
@@ -5587,6 +5603,22 @@
    ]
   },
   {
+   "groupe": "Ereb Altor",
+   "album": "Järtecken",
+   "date": "2019-09-19",
+   "precision": "exact",
+   "type": "album",
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/cce8100706e696493a6d3a86cc1bafe2/500x500-000000-80-0-0.jpg",
+   "source": "deezer+musicbrainz",
+   "mb_rg": "65872df1-06de-4f4f-a0d6-dd96b58aa1b2",
+   "refs": [
+    "dz:363103",
+    "mb:87a8e838-0b79-4d06-93f6-d8536635bfbc"
+   ],
+   "deezer_id": 281662562,
+   "duree": "48"
+  },
+  {
    "groupe": "As I Lay Dying",
    "album": "Shaped by Fire",
    "date": "2019-09-20",
@@ -6712,13 +6744,11 @@
    "precision": "exact",
    "type": "album",
    "pochette": "https://cdn-images.dzcdn.net/images/cover/5d5ea05547542acdb6a6f062fd64a4f9/500x500-000000-80-0-0.jpg",
-   "source": "deezer+musicbrainz",
-   "mb_rg": "de42d2ab-e4ce-4312-8ce3-49d074a9fb33",
-   "refs": [
-    "dz:393199",
-    "mb:6ac3eac8-02dd-47b4-8ee9-f789d93c0405"
-   ],
+   "source": "deezer",
    "deezer_id": 120539442,
+   "refs": [
+    "dz:393199"
+   ],
    "duree": "44"
   },
   {
@@ -8950,6 +8980,22 @@
    "duree": "93"
   },
   {
+   "groupe": "Ereb Altor",
+   "album": "Eldens Boning",
+   "date": "2021-05-07",
+   "precision": "exact",
+   "type": "ep",
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/c798975c3ac37a65cc1daed33d72ca87/500x500-000000-80-0-0.jpg",
+   "source": "deezer+musicbrainz",
+   "mb_rg": "2d98a881-5304-4578-9bf7-eb98af8b0740",
+   "refs": [
+    "dz:363103",
+    "mb:87a8e838-0b79-4d06-93f6-d8536635bfbc"
+   ],
+   "deezer_id": 284594832,
+   "duree": "24"
+  },
+  {
    "groupe": "Nordjevel",
    "album": "Fenriir",
    "date": "2021-05-07",
@@ -10538,6 +10584,22 @@
    "duree": "107"
   },
   {
+   "groupe": "Ereb Altor",
+   "album": "Vargtimman",
+   "date": "2022-01-14",
+   "precision": "exact",
+   "type": "album",
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/6bbdddfabc6dba6ec2ca1fc6560ae32c/500x500-000000-80-0-0.jpg",
+   "source": "deezer+musicbrainz",
+   "mb_rg": "fe186f12-0823-4ef2-b9fd-1dd8f30ee690",
+   "refs": [
+    "dz:363103",
+    "mb:87a8e838-0b79-4d06-93f6-d8536635bfbc"
+   ],
+   "deezer_id": 261645412,
+   "duree": "42"
+  },
+  {
    "groupe": "Shadow Of Intent",
    "album": "Elegy",
    "date": "2022-01-14",
@@ -11317,6 +11379,19 @@
    ],
    "deezer_id": 293639592,
    "duree": "39"
+  },
+  {
+   "groupe": "Ereb Altor",
+   "album": "Bonus and Rare",
+   "date": "2022-05-25",
+   "precision": "exact",
+   "type": "ep",
+   "pochette": "https://coverartarchive.org/release-group/a56d518c-7ea3-4141-b144-fdd54b8d235e/front-500",
+   "source": "musicbrainz",
+   "mb_rg": "a56d518c-7ea3-4141-b144-fdd54b8d235e",
+   "refs": [
+    "mb:87a8e838-0b79-4d06-93f6-d8536635bfbc"
+   ]
   },
   {
    "groupe": "TrollfesT",
@@ -15213,13 +15288,11 @@
    "precision": "exact",
    "type": "album",
    "pochette": "https://cdn-images.dzcdn.net/images/cover/bfe0dc8d6d5c74ece6035a6d66e14c5c/500x500-000000-80-0-0.jpg",
-   "source": "deezer+musicbrainz",
-   "mb_rg": "aef9b442-0eee-4403-81bd-69cb4c3a40c7",
-   "refs": [
-    "dz:393199",
-    "mb:6ac3eac8-02dd-47b4-8ee9-f789d93c0405"
-   ],
+   "source": "deezer",
    "deezer_id": 556356032,
+   "refs": [
+    "dz:393199"
+   ],
    "duree": "48"
   },
   {
@@ -16204,6 +16277,22 @@
     "dz:882"
    ],
    "duree": "56"
+  },
+  {
+   "groupe": "Ereb Altor",
+   "album": "Hälsingemörker",
+   "date": "2025-02-07",
+   "precision": "exact",
+   "type": "album",
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/27165c3f10652f11df5dfda742208de0/500x500-000000-80-0-0.jpg",
+   "source": "deezer+musicbrainz",
+   "mb_rg": "054edab3-756f-4dcd-bd87-ab6742479a26",
+   "refs": [
+    "dz:363103",
+    "mb:87a8e838-0b79-4d06-93f6-d8536635bfbc"
+   ],
+   "deezer_id": 661839521,
+   "duree": "46"
   },
   {
    "groupe": "Saor",

@@ -2798,5 +2798,12 @@
   "disambiguation": null,
   "verified": false,
   "checked": "2026-12-19"
+ },
+ "ereb altor": {
+  "mbid": "87a8e838-0b79-4d06-93f6-d8536635bfbc",
+  "name": "Ereb Altor",
+  "disambiguation": "Swedish black/doom/viking metal",
+  "verified": true,
+  "checked": "2026-12-25"
  }
 }
