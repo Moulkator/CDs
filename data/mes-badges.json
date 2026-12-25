@@ -1,5 +1,5 @@
 {
- "maj": "2026-12-24T14:45:57.778Z",
+ "maj": "2026-12-25T11:36:23.583Z",
  "statuts_sorties": {
   "dimmu borgir|grand serpent rising": "Téléchargé",
   "black messiah|walls of vanaheim": "À écouter",
@@ -8127,6 +8127,27 @@
  ],
  "achetes": [
   {
+   "groupe": "Ereb Altor",
+   "album": "Blot - Ilt - Taut",
+   "date": "2026-12-10",
+   "style": "",
+   "pays": "",
+   "annee": "2016",
+   "duree": "45",
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/cc920b0ad0d9e6d09a5204d6e0b23860/500x500-000000-80-0-0.jpg",
+   "historique": "Commandé le 10 déc. 2026, reçu le 24 déc. 2026",
+   "pending_review": "1",
+   "review_reason": "reçu après commande ; à compléter",
+   "langue": "",
+   "duree_verifiee": "",
+   "note": "",
+   "preview": "",
+   "auto_confidence": "",
+   "auto_source": "",
+   "auto_fields": "",
+   "manual_verified": ""
+  },
+  {
    "groupe": "Gloryhammer",
    "album": "Space 1993: Wrath of Kor-Virliath",
    "style": "Power Metal/Comedy",
@@ -8999,7 +9020,9 @@
   "nordheim|nordklang",
   "nanowar of steel|where barbagiannis dare live at summer breeze 2026",
   "folkheim|wayra",
-  "as i lay dying|relentless"
+  "as i lay dying|relentless",
+  "aether realm|season of bloodshed",
+  "aether realm|get fukt"
  ],
  "decouvertes": [
   "Dark Tranquillity",
