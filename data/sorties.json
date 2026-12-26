@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-26T11:24:57Z",
+ "generated": "2026-12-26T20:36:23Z",
  "sources": [
   "manuel",
   "musicbrainz",
@@ -19626,19 +19626,6 @@
     "dz:5172492"
    ],
    "duree": "71"
-  },
-  {
-   "groupe": "Aether Realm",
-   "album": "Get Fukt",
-   "date": "2026-12-08",
-   "precision": "exact",
-   "type": "ep",
-   "pochette": "https://cdn-images.dzcdn.net/images/cover/66c24688f6af97cf5a34835a8f24e3d9/500x500-000000-80-0-0.jpg",
-   "source": "deezer",
-   "deezer_id": 1057103722,
-   "refs": [
-    "dz:4330202"
-   ]
   },
   {
    "groupe": "Aether Realm",
