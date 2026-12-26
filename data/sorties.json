@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-25T21:45:33Z",
+ "generated": "2026-12-26T11:24:57Z",
  "sources": [
   "manuel",
   "musicbrainz",
@@ -14830,20 +14830,6 @@
    "duree": "38"
   },
   {
-   "groupe": "Lorelei",
-   "album": "Lore of Lies",
-   "date": "2024-04-03",
-   "precision": "exact",
-   "type": "album",
-   "pochette": "https://cdn-images.dzcdn.net/images/cover/bd19327d01220aa9e34580d9d1fa2fcd/500x500-000000-80-0-0.jpg",
-   "source": "deezer",
-   "deezer_id": 8855337,
-   "refs": [
-    "dz:96268462"
-   ],
-   "duree": "41"
-  },
-  {
    "groupe": "Korpiklaani",
    "album": "Rankarumpu",
    "date": "2024-04-05",
@@ -19528,11 +19514,13 @@
    "precision": "exact",
    "type": "album",
    "pochette": "https://f4.bcbits.com/img/a0115146291_10.jpg",
-   "source": "manuel+musicbrainz",
+   "source": "deezer+manuel+musicbrainz",
    "mb_rg": "d432444a-a6a8-48d2-9af4-5a14e090ea77",
    "refs": [
+    "dz:435101921",
     "mb:abd04e0d-a059-4d1c-ad3f-1b754ca67641"
    ],
+   "deezer_id": 1078546292,
    "duree": "39"
   },
   {
