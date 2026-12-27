@@ -1,5 +1,5 @@
 {
-"jour": "2026-12-26",
+"jour": "2026-12-27",
 "items": [
 {
 "groupe": "Wolfchant",
@@ -1595,13 +1595,11 @@
 "precision": "exact",
 "type": "album",
 "pochette": "https://cdn-images.dzcdn.net/images/cover/5aa88149a41599cbddbca7c6cd60ecab/500x500-000000-80-0-0.jpg",
-"source": "deezer+musicbrainz",
-"mb_rg": "e5216388-5045-45e7-83eb-caa432174b35",
-"refs": [
-"dz:13208305",
-"mb:dd1a9aa9-cfd4-4115-adc8-411a30af7f14"
-],
+"source": "deezer",
 "deezer_id": 48565292,
+"refs": [
+"dz:13208305"
+],
 "duree": "78"
 },
 {
@@ -3015,13 +3013,11 @@
 "precision": "exact",
 "type": "album",
 "pochette": "https://cdn-images.dzcdn.net/images/cover/da22124de9c522a93d9dcd9925e57fa3/500x500-000000-80-0-0.jpg",
-"source": "deezer+musicbrainz",
-"mb_rg": "dbcfb371-446b-46ca-9d2e-c79df6e69204",
-"refs": [
-"dz:422313",
-"mb:09deef08-8610-4295-9ea4-544950f45b32"
-],
+"source": "deezer",
 "deezer_id": 61663972,
+"refs": [
+"dz:422313"
+],
 "duree": "77"
 },
 {
@@ -7303,13 +7299,11 @@
 "precision": "exact",
 "type": "album",
 "pochette": "https://cdn-images.dzcdn.net/images/cover/62cd692a1d46ee617dc5394663c96ce1/500x500-000000-80-0-0.jpg",
-"source": "deezer+musicbrainz",
-"mb_rg": "a0578ed5-9682-4df6-af46-6a5acb4d9002",
-"refs": [
-"dz:13208305",
-"mb:dd1a9aa9-cfd4-4115-adc8-411a30af7f14"
-],
+"source": "deezer",
 "deezer_id": 147403332,
+"refs": [
+"dz:13208305"
+],
 "duree": "61"
 },
 {
@@ -11156,15 +11150,13 @@
 "album": "Flawless Victory",
 "date": "2022-04-15",
 "precision": "exact",
-"type": "ep",
+"type": "album",
 "pochette": "https://cdn-images.dzcdn.net/images/cover/11ba985776c611159eee10836415a3c5/500x500-000000-80-0-0.jpg",
-"source": "deezer+musicbrainz",
-"mb_rg": "13aba076-7952-4991-b146-04e7cfa33500",
-"refs": [
-"dz:422313",
-"mb:09deef08-8610-4295-9ea4-544950f45b32"
-],
+"source": "deezer",
 "deezer_id": 306619857,
+"refs": [
+"dz:422313"
+],
 "duree": "18"
 },
 {
@@ -13139,13 +13131,11 @@
 "precision": "exact",
 "type": "album",
 "pochette": "https://cdn-images.dzcdn.net/images/cover/526eb4c7c31d31b25421088539dcaa9e/500x500-000000-80-0-0.jpg",
-"source": "deezer+musicbrainz",
-"mb_rg": "7e7c8848-410a-4695-825a-30b108a16d98",
-"refs": [
-"dz:13208305",
-"mb:dd1a9aa9-cfd4-4115-adc8-411a30af7f14"
-],
+"source": "deezer",
 "deezer_id": 394766377,
+"refs": [
+"dz:13208305"
+],
 "duree": "49"
 },
 {
@@ -14977,6 +14967,20 @@
 "duree": "44"
 },
 {
+"groupe": "Atavistia",
+"album": "Inane Ducam",
+"date": "2024-05-06",
+"precision": "exact",
+"type": "ep",
+"pochette": "https://cdn-images.dzcdn.net/images/cover/1150348fc0838ccae31c29725dabba05/500x500-000000-80-0-0.jpg",
+"source": "deezer",
+"deezer_id": 582632202,
+"refs": [
+"dz:13208305"
+],
+"duree": "23"
+},
+{
 "groupe": "Aquilus",
 "album": "Bellum II",
 "date": "2024-05-11",
@@ -15337,22 +15341,6 @@
 "duree": "50"
 },
 {
-"groupe": "Atavistia",
-"album": "Inane ducam",
-"date": "2024-07-19",
-"precision": "exact",
-"type": "ep",
-"pochette": "https://cdn-images.dzcdn.net/images/cover/1150348fc0838ccae31c29725dabba05/500x500-000000-80-0-0.jpg",
-"source": "deezer+musicbrainz",
-"mb_rg": "716590e9-aff8-42d6-8e0d-e1d028c73a5f",
-"refs": [
-"dz:13208305",
-"mb:dd1a9aa9-cfd4-4115-adc8-411a30af7f14"
-],
-"deezer_id": 582632202,
-"duree": "23"
-},
-{
 "groupe": "Kronos",
 "album": "The Hellenic Terror",
 "date": "2024-07-25",
@@ -15470,6 +15458,20 @@
 "duree": "43"
 },
 {
+"groupe": "Powerglove",
+"album": "The Super Smash Bros. EP",
+"date": "2024-08-29",
+"precision": "exact",
+"type": "ep",
+"pochette": "https://cdn-images.dzcdn.net/images/cover/15d7e046baa4d8ddad6f031473340b91/500x500-000000-80-0-0.jpg",
+"source": "deezer",
+"deezer_id": 635768501,
+"refs": [
+"dz:422313"
+],
+"duree": "12"
+},
+{
 "groupe": "Lamb Of God",
 "album": "Ashes of the Wake (20th Anniversary Edition)",
 "date": "2024-08-30",
@@ -15482,22 +15484,6 @@
 "dz:2216"
 ],
 "duree": "79"
-},
-{
-"groupe": "Powerglove",
-"album": "The Super Smash Bros. EP",
-"date": "2024-08-30",
-"precision": "exact",
-"type": "ep",
-"pochette": "https://cdn-images.dzcdn.net/images/cover/15d7e046baa4d8ddad6f031473340b91/500x500-000000-80-0-0.jpg",
-"source": "deezer+musicbrainz",
-"mb_rg": "4a19ba11-25fb-4f90-a890-ca8a3f37c568",
-"refs": [
-"dz:422313",
-"mb:09deef08-8610-4295-9ea4-544950f45b32"
-],
-"deezer_id": 635768501,
-"duree": "12"
 },
 {
 "groupe": "Wintersun",
@@ -17797,13 +17783,11 @@
 "precision": "exact",
 "type": "album",
 "pochette": "https://cdn-images.dzcdn.net/images/cover/648dc7bec68ceb97cc4779601a242dc8/500x500-000000-80-0-0.jpg",
-"source": "deezer+musicbrainz",
-"mb_rg": "2b92f583-c937-4d21-9d6e-61a48076a385",
-"refs": [
-"dz:13208305",
-"mb:dd1a9aa9-cfd4-4115-adc8-411a30af7f14"
-],
+"source": "deezer",
 "deezer_id": 830640571,
+"refs": [
+"dz:13208305"
+],
 "duree": "106"
 },
 {
@@ -18610,13 +18594,11 @@
 "precision": "exact",
 "type": "album",
 "pochette": "https://cdn-images.dzcdn.net/images/cover/0a5f18a0f81d5027cce9ed869dd89bfe/500x500-000000-80-0-0.jpg",
-"source": "deezer+musicbrainz",
-"mb_rg": "0d7ffae7-3808-433d-81b9-c2c3c1702860",
-"refs": [
-"dz:13208305",
-"mb:dd1a9aa9-cfd4-4115-adc8-411a30af7f14"
-],
+"source": "deezer",
 "deezer_id": 901156102,
+"refs": [
+"dz:13208305"
+],
 "duree": "86"
 },
 {
