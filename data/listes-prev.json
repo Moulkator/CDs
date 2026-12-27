@@ -1,5 +1,5 @@
 {
-"date": "2026-12-20",
+"date": "2026-12-27",
 "collection": [
 {
 "groupe": "3 Fromages",
@@ -11643,6 +11643,67 @@
 "review_reason": "",
 "pending_review": "1",
 "manual_verified": ""
+},
+{
+"groupe": "Ereb Altor",
+"album": "Blot - Ilt - Taut",
+"date": "2026-12-10",
+"style": "",
+"pays": "",
+"annee": "2016",
+"duree": "45",
+"pochette": "https://cdn-images.dzcdn.net/images/cover/cc920b0ad0d9e6d09a5204d6e0b23860/500x500-000000-80-0-0.jpg",
+"historique": "Commandé le 10 déc. 2026, reçu le 24 déc. 2026",
+"pending_review": "1",
+"review_reason": "reçu après commande ; à compléter",
+"langue": "",
+"duree_verifiee": "",
+"note": "",
+"preview": "",
+"auto_confidence": "",
+"auto_source": "",
+"auto_fields": "",
+"manual_verified": ""
+},
+{
+"groupe": "Metallica",
+"album": "Master of Puppets",
+"style": "Thrash Metal",
+"pays": "USA",
+"langue": "Anglais",
+"annee": "1986",
+"duree": "55",
+"duree_verifiee": "1",
+"historique": "Cadeau de JC pour Noël 2026",
+"note": "Le site référençait S&M mais JC a pris MoP parce que la pochette de S&M était en fait la pochette de MoP sur la liste lol",
+"pochette": "https://cdn-images.dzcdn.net/images/cover/291e2af9295ca885b154eee75dfa0432/500x500-000000-80-0-0.jpg",
+"preview": "https://cdnt-preview.dzcdn.net/api/1/1/7/d/e/0/7dee9f3fe45b02061a324bc8f3904d1b.mp3?hdnea=exp=1798199622~acl=/api/1/1/7/d/e/0/7dee9f3fe45b02061a324bc8f3904d1b.mp3*~data=user_id=0,application_id=42~hmac=3304dcf0dd5b01c6e98e2060287bc94795056f6e7343382d7ae203e58efc5824",
+"auto_confidence": "",
+"auto_source": "",
+"auto_fields": "",
+"review_reason": "",
+"pending_review": "1",
+"manual_verified": ""
+},
+{
+"groupe": "Iotunn",
+"album": "Access All Worlds",
+"style": "Epic Progressive Death Metal",
+"pays": "Danemark",
+"langue": "Anglais",
+"annee": "2021",
+"note": "",
+"pochette": "https://cdn-images.dzcdn.net/images/cover/b9a6c02c27a55e2a55cc9b9b6403fb4c/500x500-000000-80-0-0.jpg",
+"preview": "https://cdnt-preview.dzcdn.net/api/1/1/1/7/6/0/176f9d51790b098a401c2b449c83f773.mp3?hdnea=exp=1787675539~acl=/api/1/1/1/7/6/0/176f9d51790b098a401c2b449c83f773.mp3*~data=user_id=0,application_id=42~hmac=31378ab439b521e3cb9029f22bd9d49f457a8427c439ca220eb810ddef04520e",
+"historique": "Acheté le 25 déc. 2026",
+"duree": "",
+"duree_verifiee": "",
+"auto_confidence": "",
+"auto_source": "",
+"auto_fields": "",
+"review_reason": "acheté (depuis la liste de souhaits) ; à compléter",
+"pending_review": "1",
+"manual_verified": ""
 }
 ],
 "wishlist": [
@@ -11663,7 +11724,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -11683,7 +11744,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -11703,7 +11764,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -11723,7 +11784,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -11743,7 +11804,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -11763,7 +11824,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -11783,7 +11844,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -11803,7 +11864,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -11823,7 +11884,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -11843,7 +11904,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -11863,7 +11924,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -11883,7 +11944,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -11903,7 +11964,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -11923,7 +11984,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -11943,7 +12004,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -11963,7 +12024,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -11983,7 +12044,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -12003,7 +12064,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -12023,7 +12084,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -12043,7 +12104,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -12063,7 +12124,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -12083,7 +12144,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -12103,7 +12164,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -12123,7 +12184,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -12143,7 +12204,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -12163,7 +12224,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -12183,7 +12244,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -12203,7 +12264,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -12223,7 +12284,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -12243,7 +12304,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -12263,7 +12324,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -12283,7 +12344,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -12303,7 +12364,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -12323,7 +12384,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -12343,7 +12404,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -12363,7 +12424,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -12383,7 +12444,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -12403,7 +12464,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -12423,7 +12484,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -12443,7 +12504,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -12463,7 +12524,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -12483,7 +12544,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -12503,7 +12564,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -12523,7 +12584,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -12543,7 +12604,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -12563,7 +12624,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -12583,7 +12644,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -12603,7 +12664,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -12623,7 +12684,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -12643,7 +12704,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -12663,7 +12724,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -12683,7 +12744,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -12703,7 +12764,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -12723,7 +12784,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -12743,7 +12804,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -12763,7 +12824,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -12783,7 +12844,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -12803,7 +12864,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -12823,7 +12884,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -12843,7 +12904,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -12863,7 +12924,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -12883,7 +12944,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -12903,7 +12964,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -12923,7 +12984,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -12943,7 +13004,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -12963,7 +13024,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -12983,7 +13044,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -13003,7 +13064,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -13023,7 +13084,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -13043,7 +13104,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -13063,7 +13124,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -13083,7 +13144,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -13103,7 +13164,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -13123,7 +13184,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -13143,7 +13204,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -13163,7 +13224,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -13183,7 +13244,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -13194,8 +13255,8 @@
 "langue": "Anglais",
 "annee": "1999",
 "note": "",
-"pochette": "https://cdn-images.dzcdn.net/images/cover/d54a60499e494039d187a0ca7ed3f2f6/500x500-000000-80-0-0.jpg",
-"preview": "https://cdnt-preview.dzcdn.net/api/1/1/a/2/6/0/a26b5702643997af607e27d29753befc.mp3?hdnea=exp=1787675528~acl=/api/1/1/a/2/6/0/a26b5702643997af607e27d29753befc.mp3*~data=user_id=0,application_id=42~hmac=6aff181de11e24c60470e18e9a7dcb78013875e1e6badad4745662b3f5852262",
+"pochette": "https://cdn-images.dzcdn.net/images/cover/1c7495825f67d7b7547e63db632b4f26/500x500-000000-80-0-0.jpg",
+"preview": "https://cdnt-preview.dzcdn.net/api/1/1/a/b/4/0/ab4fff5e01dee3b9749746cd0ddf26c6.mp3?hdnea=exp=1798199393~acl=/api/1/1/a/b/4/0/ab4fff5e01dee3b9749746cd0ddf26c6.mp3*~data=user_id=0,application_id=42~hmac=0d7ba9146b3916de44be1b9ab7a02a6b57e0463dba0c219a2ebb5d58b7b71537",
 "historique": "",
 "duree": "",
 "duree_verifiee": "",
@@ -13203,7 +13264,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -13223,7 +13284,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -13243,7 +13304,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -13263,7 +13324,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -13283,7 +13344,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -13303,7 +13364,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -13323,7 +13384,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -13343,7 +13404,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -13363,7 +13424,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -13383,7 +13444,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -13403,7 +13464,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -13423,7 +13484,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -13443,7 +13504,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -13463,7 +13524,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -13483,7 +13544,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -13503,7 +13564,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -13523,7 +13584,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -13543,7 +13604,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -13563,7 +13624,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -13583,7 +13644,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -13603,7 +13664,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -13623,7 +13684,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -13643,7 +13704,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -13663,7 +13724,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -13683,7 +13744,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -13703,7 +13764,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -13723,7 +13784,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -13743,7 +13804,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -13763,7 +13824,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -13783,7 +13844,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -13803,7 +13864,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -13823,7 +13884,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -13843,7 +13904,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -13863,7 +13924,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -13883,7 +13944,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -13903,7 +13964,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -13923,7 +13984,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -13943,27 +14004,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
-"manual_verified": ""
-},
-{
-"groupe": "Iotunn",
-"album": "Access All Worlds",
-"style": "Epic Progressive Death Metal",
-"pays": "Danemark",
-"langue": "Anglais",
-"annee": "2021",
-"note": "",
-"pochette": "https://cdn-images.dzcdn.net/images/cover/b9a6c02c27a55e2a55cc9b9b6403fb4c/500x500-000000-80-0-0.jpg",
-"preview": "https://cdnt-preview.dzcdn.net/api/1/1/1/7/6/0/176f9d51790b098a401c2b449c83f773.mp3?hdnea=exp=1787675539~acl=/api/1/1/1/7/6/0/176f9d51790b098a401c2b449c83f773.mp3*~data=user_id=0,application_id=42~hmac=31378ab439b521e3cb9029f22bd9d49f457a8427c439ca220eb810ddef04520e",
-"historique": "",
-"duree": "",
-"duree_verifiee": "",
-"auto_confidence": "",
-"auto_source": "",
-"auto_fields": "",
-"review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -13983,7 +14024,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -14003,7 +14044,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -14023,7 +14064,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -14043,7 +14084,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -14063,7 +14104,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -14083,7 +14124,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -14103,7 +14144,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -14123,7 +14164,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -14143,7 +14184,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -14163,7 +14204,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -14183,7 +14224,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -14203,7 +14244,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -14223,7 +14264,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -14243,7 +14284,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -14263,7 +14304,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -14283,7 +14324,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -14303,7 +14344,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -14323,7 +14364,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -14343,7 +14384,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -14363,7 +14404,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -14383,7 +14424,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -14403,7 +14444,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -14423,7 +14464,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -14443,7 +14484,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -14463,7 +14504,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -14483,7 +14524,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -14503,7 +14544,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -14523,7 +14564,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -14543,7 +14584,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -14563,7 +14604,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -14583,7 +14624,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -14603,7 +14644,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -14623,7 +14664,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -14643,7 +14684,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
@@ -14663,7 +14704,7 @@
 "auto_source": "",
 "auto_fields": "",
 "review_reason": "",
-"pending_review": "",
+"pending_review": "1",
 "manual_verified": ""
 },
 {
