@@ -1,5 +1,5 @@
 {
-"jour": "2026-12-28",
+"jour": "2026-12-29",
 "items": [
 {
 "groupe": "Wolfchant",
@@ -13,35 +13,6 @@
 "refs": [
 "mb:e4c8b5a5-514d-4f5d-bf3f-7b20bdf6821b"
 ]
-},
-{
-"groupe": "Mesarthim",
-"album": "TYPE III",
-"date": "2016-12-20",
-"precision": "exact",
-"type": "ep",
-"pochette": "https://coverartarchive.org/release-group/9a9b0a63-cad6-4b76-b856-42a953e19bbb/front-500",
-"source": "musicbrainz",
-"mb_rg": "9a9b0a63-cad6-4b76-b856-42a953e19bbb",
-"refs": [
-"mb:910506c5-f932-47ce-a617-d9812614be2f"
-]
-},
-{
-"groupe": "Slechtvalk",
-"album": "Where Wandering Shadows and Mists Collide",
-"date": "2016-12-20",
-"precision": "exact",
-"type": "album",
-"pochette": "https://cdn-images.dzcdn.net/images/cover/f98a81ea38e580eb065fb3e3e67ce77c/500x500-000000-80-0-0.jpg",
-"source": "deezer+musicbrainz",
-"mb_rg": "6a71972e-6a96-4db0-b045-e3d4e7ad092e",
-"refs": [
-"dz:399322",
-"mb:6e98d3ea-1fb4-49e4-96a7-9534b047509b"
-],
-"deezer_id": 14562914,
-"duree": "54"
 },
 {
 "groupe": "Kreator",
