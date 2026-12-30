@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-30T12:18:00Z",
+ "generated": "2026-12-30T22:35:27Z",
  "sources": [
   "manuel",
   "musicbrainz",
@@ -122,14 +122,12 @@
    "date": "2017-01-01",
    "precision": "exact",
    "type": "album",
-   "pochette": "https://cdn-images.dzcdn.net/images/cover/2acdbd78086970f8fc514cfae674c559/500x500-000000-80-0-0.jpg",
-   "source": "deezer+musicbrainz",
+   "pochette": "https://coverartarchive.org/release-group/71984613-897b-462b-8886-fb4bd858dbc5/front-500",
+   "source": "musicbrainz",
    "mb_rg": "71984613-897b-462b-8886-fb4bd858dbc5",
    "refs": [
-    "dz:11934793",
     "mb:19148ae2-3570-4104-a2ab-5a4765a6d007"
    ],
-   "deezer_id": 391264217,
    "duree": "41"
   },
   {
@@ -1108,14 +1106,12 @@
    "date": "2017-06-30",
    "precision": "exact",
    "type": "ep",
-   "pochette": "https://cdn-images.dzcdn.net/images/cover/3163c4e12a3e3025d7f8bc230b6db91b/500x500-000000-80-0-0.jpg",
-   "source": "deezer+musicbrainz",
+   "pochette": "https://coverartarchive.org/release-group/db5139a7-cd51-44a8-9b04-e882b852045e/front-500",
+   "source": "musicbrainz",
    "mb_rg": "db5139a7-cd51-44a8-9b04-e882b852045e",
    "refs": [
-    "dz:11934793",
     "mb:19148ae2-3570-4104-a2ab-5a4765a6d007"
    ],
-   "deezer_id": 391264847,
    "duree": "34"
   },
   {
@@ -1867,6 +1863,19 @@
   },
   {
    "groupe": "Blut Aus Nord",
+   "album": "Deus salutis meæ",
+   "date": "2017-10-27",
+   "precision": "exact",
+   "type": "album",
+   "pochette": "https://coverartarchive.org/release-group/2741e879-7f2a-4d3b-ad24-0ba7899f9d81/front-500",
+   "source": "musicbrainz",
+   "mb_rg": "2741e879-7f2a-4d3b-ad24-0ba7899f9d81",
+   "refs": [
+    "mb:c21db200-1f7c-4c23-b518-cf7fac6b8e85"
+   ]
+  },
+  {
+   "groupe": "Blut Aus Nord",
    "album": "Deus Salutis Meae",
    "date": "2017-10-27",
    "precision": "exact",
@@ -1878,19 +1887,6 @@
     "dz:1039573"
    ],
    "duree": "34"
-  },
-  {
-   "groupe": "Blut Aus Nord",
-   "album": "Deus salutis meæ",
-   "date": "2017-10-27",
-   "precision": "exact",
-   "type": "album",
-   "pochette": "https://coverartarchive.org/release-group/2741e879-7f2a-4d3b-ad24-0ba7899f9d81/front-500",
-   "source": "musicbrainz",
-   "mb_rg": "2741e879-7f2a-4d3b-ad24-0ba7899f9d81",
-   "refs": [
-    "mb:c21db200-1f7c-4c23-b518-cf7fac6b8e85"
-   ]
   },
   {
    "groupe": "Evertale",
@@ -2176,14 +2172,12 @@
    "date": "2018-01-02",
    "precision": "exact",
    "type": "album",
-   "pochette": "https://cdn-images.dzcdn.net/images/cover/b4e1c6c93a8b086ecc7c5afe6ccd138f/500x500-000000-80-0-0.jpg",
-   "source": "deezer+musicbrainz",
+   "pochette": "https://coverartarchive.org/release-group/4b16e369-da8e-4472-b9ec-a4b687a01864/front-500",
+   "source": "musicbrainz",
    "mb_rg": "4b16e369-da8e-4472-b9ec-a4b687a01864",
    "refs": [
-    "dz:11934793",
     "mb:19148ae2-3570-4104-a2ab-5a4765a6d007"
    ],
-   "deezer_id": 391075117,
    "duree": "63"
   },
   {
@@ -3047,20 +3041,6 @@
    ]
   },
   {
-   "groupe": "Moongates Guardian",
-   "album": ".​.​.​And in the Glade a Light Was Seen",
-   "date": "2018-05-19",
-   "precision": "exact",
-   "type": "album",
-   "pochette": "https://cdn-images.dzcdn.net/images/cover/2577cff3388dbbc7f9c6d17c8830dfeb/500x500-000000-80-0-0.jpg",
-   "source": "deezer",
-   "deezer_id": 391353097,
-   "refs": [
-    "dz:11934793"
-   ],
-   "duree": "53"
-  },
-  {
    "groupe": "Exmortus",
    "album": "The Sound of Steel",
    "date": "2018-05-23",
@@ -3151,48 +3131,6 @@
     "dz:5121365"
    ],
    "duree": "34"
-  },
-  {
-   "groupe": "Moongates Guardian",
-   "album": "The Eagle's Song",
-   "date": "2018-06-01",
-   "precision": "exact",
-   "type": "album",
-   "pochette": "https://cdn-images.dzcdn.net/images/cover/7fa07aae0a5327c73608c9ec6bafd646/500x500-000000-80-0-0.jpg",
-   "source": "deezer",
-   "deezer_id": 391236197,
-   "refs": [
-    "dz:11934793"
-   ],
-   "duree": "38"
-  },
-  {
-   "groupe": "Moongates Guardian",
-   "album": "In the Beginning",
-   "date": "2018-06-01",
-   "precision": "exact",
-   "type": "album",
-   "pochette": "https://cdn-images.dzcdn.net/images/cover/cf6095cff19573dbaee23e5f43a8392c/500x500-000000-80-0-0.jpg",
-   "source": "deezer",
-   "deezer_id": 391420747,
-   "refs": [
-    "dz:11934793"
-   ],
-   "duree": "50"
-  },
-  {
-   "groupe": "Moongates Guardian",
-   "album": "Oath of Feanor",
-   "date": "2018-06-01",
-   "precision": "exact",
-   "type": "ep",
-   "pochette": "https://cdn-images.dzcdn.net/images/cover/a8f31f6237cbada03a8d044a28f3cd9e/500x500-000000-80-0-0.jpg",
-   "source": "deezer",
-   "deezer_id": 391261737,
-   "refs": [
-    "dz:11934793"
-   ],
-   "duree": "30"
   },
   {
    "groupe": "Thorium",
@@ -4224,14 +4162,12 @@
    "date": "2019-01-01",
    "precision": "exact",
    "type": "album",
-   "pochette": "https://cdn-images.dzcdn.net/images/cover/3e6d87c681e981cb0dfe7b088a615ce0/500x500-000000-80-0-0.jpg",
-   "source": "deezer+musicbrainz",
+   "pochette": "https://coverartarchive.org/release-group/980e6738-bb8c-4579-b34a-b832be5e0408/front-500",
+   "source": "musicbrainz",
    "mb_rg": "980e6738-bb8c-4579-b34a-b832be5e0408",
    "refs": [
-    "dz:11934793",
     "mb:19148ae2-3570-4104-a2ab-5a4765a6d007"
    ],
-   "deezer_id": 391064077,
    "duree": "43"
   },
   {
@@ -5622,6 +5558,22 @@
    "duree": "42"
   },
   {
+   "groupe": "Blut Aus Nord",
+   "album": "Hallucinogen",
+   "date": "2019-09-20",
+   "precision": "exact",
+   "type": "album",
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/4050cd20269dc32e7481540449d1d489/500x500-000000-80-0-0.jpg",
+   "source": "deezer+musicbrainz",
+   "mb_rg": "b08fe7a4-4928-4f27-a382-93743983fdfa",
+   "refs": [
+    "dz:1039573",
+    "mb:c21db200-1f7c-4c23-b518-cf7fac6b8e85"
+   ],
+   "deezer_id": 106517342,
+   "duree": "49"
+  },
+  {
    "groupe": "Panopticon",
    "album": "Scars II (The Basics)",
    "date": "2019-09-20",
@@ -5798,20 +5750,6 @@
    ],
    "deezer_id": 114100862,
    "duree": "22"
-  },
-  {
-   "groupe": "Blut Aus Nord",
-   "album": "Hallucinogen",
-   "date": "2019-10-11",
-   "precision": "exact",
-   "type": "album",
-   "pochette": "https://cdn-images.dzcdn.net/images/cover/4050cd20269dc32e7481540449d1d489/500x500-000000-80-0-0.jpg",
-   "source": "deezer",
-   "deezer_id": 106517342,
-   "refs": [
-    "dz:1039573"
-   ],
-   "duree": "49"
   },
   {
    "groupe": "Mesarthim",
@@ -6263,13 +6201,11 @@
    "precision": "exact",
    "type": "album",
    "pochette": "https://cdn-images.dzcdn.net/images/cover/e29d02509baf6989f44965a41c24d2ff/500x500-000000-80-0-0.jpg",
-   "source": "deezer+musicbrainz",
+   "source": "musicbrainz",
    "mb_rg": "a5fe379b-7abd-4b26-b5e8-29fc00a7e3d0",
    "refs": [
-    "dz:11934793",
     "mb:19148ae2-3570-4104-a2ab-5a4765a6d007"
    ],
-   "deezer_id": 391071527,
    "duree": "48"
   },
   {
@@ -7876,13 +7812,11 @@
    "precision": "exact",
    "type": "ep",
    "pochette": "https://cdn-images.dzcdn.net/images/cover/efabb35924bf56be2df4744056a02f67/500x500-000000-80-0-0.jpg",
-   "source": "deezer+musicbrainz",
-   "mb_rg": "42e0db22-3895-41d2-a5b0-1e696309223e",
-   "refs": [
-    "dz:4502",
-    "mb:d50a4b89-ff1f-4659-9fde-f76f8d5b3c89"
-   ],
+   "source": "deezer",
    "deezer_id": 163538172,
+   "refs": [
+    "dz:4502"
+   ],
    "duree": "19"
   },
   {
@@ -8294,13 +8228,11 @@
    "precision": "exact",
    "type": "album",
    "pochette": "https://cdn-images.dzcdn.net/images/cover/0ec450d74421668e574fe86cb36f8e99/500x500-000000-80-0-0.jpg",
-   "source": "deezer+musicbrainz",
+   "source": "musicbrainz",
    "mb_rg": "28bb1c45-0ed5-44bc-9a00-f13f608a52a0",
    "refs": [
-    "dz:11934793",
     "mb:19148ae2-3570-4104-a2ab-5a4765a6d007"
    ],
-   "deezer_id": 391051207,
    "duree": "42"
   },
   {
@@ -9704,13 +9636,11 @@
    "precision": "exact",
    "type": "album",
    "pochette": "https://cdn-images.dzcdn.net/images/cover/7941dfc7cc1693cbd5fc3e5144895c26/500x500-000000-80-0-0.jpg",
-   "source": "deezer+musicbrainz",
-   "mb_rg": "07d37eb4-5cc3-4aea-94b5-cb8ed35ccbe4",
-   "refs": [
-    "dz:4502",
-    "mb:d50a4b89-ff1f-4659-9fde-f76f8d5b3c89"
-   ],
+   "source": "deezer",
    "deezer_id": 231230882,
+   "refs": [
+    "dz:4502"
+   ],
    "duree": "49"
   },
   {
@@ -10441,14 +10371,12 @@
    "date": "2022-01-01",
    "precision": "exact",
    "type": "album",
-   "pochette": "https://cdn-images.dzcdn.net/images/cover/5cce0bdd50d72a0455a325d9360e988b/500x500-000000-80-0-0.jpg",
-   "source": "deezer+musicbrainz",
+   "pochette": "https://coverartarchive.org/release-group/66d94e9d-f946-4bf0-ac8a-0a5a5dfbdf0e/front-500",
+   "source": "musicbrainz",
    "mb_rg": "66d94e9d-f946-4bf0-ac8a-0a5a5dfbdf0e",
    "refs": [
-    "dz:11934793",
     "mb:19148ae2-3570-4104-a2ab-5a4765a6d007"
    ],
-   "deezer_id": 433162317,
    "duree": "45"
   },
   {
@@ -11293,16 +11221,18 @@
   },
   {
    "groupe": "Blut Aus Nord",
-   "album": "Disharmonium - Undreamable Abysses",
+   "album": "Disharmonium – Undreamable Abysses",
    "date": "2022-05-20",
    "precision": "exact",
    "type": "album",
    "pochette": "https://cdn-images.dzcdn.net/images/cover/137d294c1ce6481d7ec3a73e22a77d61/500x500-000000-80-0-0.jpg",
-   "source": "deezer",
-   "deezer_id": 293899432,
+   "source": "deezer+musicbrainz",
+   "mb_rg": "86ea35cf-735b-46d1-84db-f4b2b2991ee3",
    "refs": [
-    "dz:1039573"
+    "dz:1039573",
+    "mb:c21db200-1f7c-4c23-b518-cf7fac6b8e85"
    ],
+   "deezer_id": 293899432,
    "duree": "46"
   },
   {
@@ -12777,14 +12707,12 @@
    "date": "2023-02-24",
    "precision": "exact",
    "type": "album",
-   "pochette": "https://cdn-images.dzcdn.net/images/cover/e686bdfc0e45149a142738d3b157e63b/500x500-000000-80-0-0.jpg",
-   "source": "deezer+musicbrainz",
+   "pochette": "https://coverartarchive.org/release-group/6316f2ff-4cef-434f-a056-557a2cf7f99b/front-500",
+   "source": "musicbrainz",
    "mb_rg": "6316f2ff-4cef-434f-a056-557a2cf7f99b",
    "refs": [
-    "dz:11934793",
     "mb:19148ae2-3570-4104-a2ab-5a4765a6d007"
    ],
-   "deezer_id": 413127347,
    "duree": "34"
   },
   {
@@ -13567,16 +13495,18 @@
   },
   {
    "groupe": "Blut Aus Nord",
-   "album": "​Disharmonium - Nahab",
+   "album": "Disharmonium – Nahab",
    "date": "2023-08-25",
    "precision": "exact",
    "type": "album",
    "pochette": "https://cdn-images.dzcdn.net/images/cover/b69a26b439395946bd73bd699854558f/500x500-000000-80-0-0.jpg",
-   "source": "deezer",
-   "deezer_id": 441042307,
+   "source": "deezer+musicbrainz",
+   "mb_rg": "87cdffa8-b239-47dc-a4fe-1f17ab3eba97",
    "refs": [
-    "dz:1039573"
+    "dz:1039573",
+    "mb:c21db200-1f7c-4c23-b518-cf7fac6b8e85"
    ],
+   "deezer_id": 441042307,
    "duree": "44"
   },
   {
@@ -17636,11 +17566,13 @@
    "precision": "exact",
    "type": "album",
    "pochette": "https://cdn-images.dzcdn.net/images/cover/9c9fbb5b4019bca384c5e84e6d0c6876/500x500-000000-80-0-0.jpg",
-   "source": "deezer",
-   "deezer_id": 815429361,
+   "source": "deezer+musicbrainz",
+   "mb_rg": "2870bdaa-d7a4-4e77-bd75-5af0dd77c4a1",
    "refs": [
-    "dz:1039573"
+    "dz:1039573",
+    "mb:c21db200-1f7c-4c23-b518-cf7fac6b8e85"
    ],
+   "deezer_id": 815429361,
    "duree": "52"
   },
   {
