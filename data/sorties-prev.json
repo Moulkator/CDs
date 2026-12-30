@@ -1,5 +1,5 @@
 {
-"jour": "2026-12-29",
+"jour": "2026-12-30",
 "items": [
 {
 "groupe": "Wolfchant",
@@ -1861,19 +1861,6 @@
 },
 {
 "groupe": "Blut Aus Nord",
-"album": "Deus salutis meæ",
-"date": "2017-10-27",
-"precision": "exact",
-"type": "album",
-"pochette": "https://coverartarchive.org/release-group/2741e879-7f2a-4d3b-ad24-0ba7899f9d81/front-500",
-"source": "musicbrainz",
-"mb_rg": "2741e879-7f2a-4d3b-ad24-0ba7899f9d81",
-"refs": [
-"mb:c21db200-1f7c-4c23-b518-cf7fac6b8e85"
-]
-},
-{
-"groupe": "Blut Aus Nord",
 "album": "Deus Salutis Meae",
 "date": "2017-10-27",
 "precision": "exact",
@@ -1885,6 +1872,19 @@
 "dz:1039573"
 ],
 "duree": "34"
+},
+{
+"groupe": "Blut Aus Nord",
+"album": "Deus salutis meæ",
+"date": "2017-10-27",
+"precision": "exact",
+"type": "album",
+"pochette": "https://coverartarchive.org/release-group/2741e879-7f2a-4d3b-ad24-0ba7899f9d81/front-500",
+"source": "musicbrainz",
+"mb_rg": "2741e879-7f2a-4d3b-ad24-0ba7899f9d81",
+"refs": [
+"mb:c21db200-1f7c-4c23-b518-cf7fac6b8e85"
+]
 },
 {
 "groupe": "Evertale",
@@ -5616,22 +5616,6 @@
 "duree": "42"
 },
 {
-"groupe": "Blut Aus Nord",
-"album": "Hallucinogen",
-"date": "2019-09-20",
-"precision": "exact",
-"type": "album",
-"pochette": "https://cdn-images.dzcdn.net/images/cover/4050cd20269dc32e7481540449d1d489/500x500-000000-80-0-0.jpg",
-"source": "deezer+musicbrainz",
-"mb_rg": "b08fe7a4-4928-4f27-a382-93743983fdfa",
-"refs": [
-"dz:1039573",
-"mb:c21db200-1f7c-4c23-b518-cf7fac6b8e85"
-],
-"deezer_id": 106517342,
-"duree": "49"
-},
-{
 "groupe": "Panopticon",
 "album": "Scars II (The Basics)",
 "date": "2019-09-20",
@@ -5808,6 +5792,20 @@
 ],
 "deezer_id": 114100862,
 "duree": "22"
+},
+{
+"groupe": "Blut Aus Nord",
+"album": "Hallucinogen",
+"date": "2019-10-11",
+"precision": "exact",
+"type": "album",
+"pochette": "https://cdn-images.dzcdn.net/images/cover/4050cd20269dc32e7481540449d1d489/500x500-000000-80-0-0.jpg",
+"source": "deezer",
+"deezer_id": 106517342,
+"refs": [
+"dz:1039573"
+],
+"duree": "49"
 },
 {
 "groupe": "Mesarthim",
@@ -11289,18 +11287,16 @@
 },
 {
 "groupe": "Blut Aus Nord",
-"album": "Disharmonium – Undreamable Abysses",
+"album": "Disharmonium - Undreamable Abysses",
 "date": "2022-05-20",
 "precision": "exact",
 "type": "album",
 "pochette": "https://cdn-images.dzcdn.net/images/cover/137d294c1ce6481d7ec3a73e22a77d61/500x500-000000-80-0-0.jpg",
-"source": "deezer+musicbrainz",
-"mb_rg": "86ea35cf-735b-46d1-84db-f4b2b2991ee3",
-"refs": [
-"dz:1039573",
-"mb:c21db200-1f7c-4c23-b518-cf7fac6b8e85"
-],
+"source": "deezer",
 "deezer_id": 293899432,
+"refs": [
+"dz:1039573"
+],
 "duree": "46"
 },
 {
@@ -13565,18 +13561,16 @@
 },
 {
 "groupe": "Blut Aus Nord",
-"album": "Disharmonium – Nahab",
+"album": "​Disharmonium - Nahab",
 "date": "2023-08-25",
 "precision": "exact",
 "type": "album",
 "pochette": "https://cdn-images.dzcdn.net/images/cover/b69a26b439395946bd73bd699854558f/500x500-000000-80-0-0.jpg",
-"source": "deezer+musicbrainz",
-"mb_rg": "87cdffa8-b239-47dc-a4fe-1f17ab3eba97",
-"refs": [
-"dz:1039573",
-"mb:c21db200-1f7c-4c23-b518-cf7fac6b8e85"
-],
+"source": "deezer",
 "deezer_id": 441042307,
+"refs": [
+"dz:1039573"
+],
 "duree": "44"
 },
 {
@@ -14793,6 +14787,20 @@
 ],
 "deezer_id": 520590632,
 "duree": "38"
+},
+{
+"groupe": "Lorelei",
+"album": "Lore of Lies",
+"date": "2024-04-03",
+"precision": "exact",
+"type": "album",
+"pochette": "https://cdn-images.dzcdn.net/images/cover/bd19327d01220aa9e34580d9d1fa2fcd/500x500-000000-80-0-0.jpg",
+"source": "deezer",
+"deezer_id": 8855337,
+"refs": [
+"dz:96268462"
+],
+"duree": "41"
 },
 {
 "groupe": "Korpiklaani",
@@ -17622,13 +17630,11 @@
 "precision": "exact",
 "type": "album",
 "pochette": "https://cdn-images.dzcdn.net/images/cover/9c9fbb5b4019bca384c5e84e6d0c6876/500x500-000000-80-0-0.jpg",
-"source": "deezer+musicbrainz",
-"mb_rg": "2870bdaa-d7a4-4e77-bd75-5af0dd77c4a1",
-"refs": [
-"dz:1039573",
-"mb:c21db200-1f7c-4c23-b518-cf7fac6b8e85"
-],
+"source": "deezer",
 "deezer_id": 815429361,
+"refs": [
+"dz:1039573"
+],
 "duree": "52"
 },
 {
