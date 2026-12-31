@@ -1,5 +1,5 @@
 {
-"jour": "2026-12-30",
+"jour": "2026-12-31",
 "items": [
 {
 "groupe": "Wolfchant",
@@ -7806,11 +7806,13 @@
 "precision": "exact",
 "type": "ep",
 "pochette": "https://cdn-images.dzcdn.net/images/cover/efabb35924bf56be2df4744056a02f67/500x500-000000-80-0-0.jpg",
-"source": "deezer",
-"deezer_id": 163538172,
+"source": "deezer+musicbrainz",
+"mb_rg": "42e0db22-3895-41d2-a5b0-1e696309223e",
 "refs": [
-"dz:4502"
+"dz:4502",
+"mb:d50a4b89-ff1f-4659-9fde-f76f8d5b3c89"
 ],
+"deezer_id": 163538172,
 "duree": "19"
 },
 {
@@ -9630,11 +9632,13 @@
 "precision": "exact",
 "type": "album",
 "pochette": "https://cdn-images.dzcdn.net/images/cover/7941dfc7cc1693cbd5fc3e5144895c26/500x500-000000-80-0-0.jpg",
-"source": "deezer",
-"deezer_id": 231230882,
+"source": "deezer+musicbrainz",
+"mb_rg": "07d37eb4-5cc3-4aea-94b5-cb8ed35ccbe4",
 "refs": [
-"dz:4502"
+"dz:4502",
+"mb:d50a4b89-ff1f-4659-9fde-f76f8d5b3c89"
 ],
+"deezer_id": 231230882,
 "duree": "49"
 },
 {
@@ -14034,13 +14038,11 @@
 "precision": "exact",
 "type": "album",
 "pochette": "https://cdn-images.dzcdn.net/images/cover/3328b4ba470f2b7a8a4324c6c3e2b971/500x500-000000-80-0-0.jpg",
-"source": "deezer+musicbrainz",
+"source": "musicbrainz",
 "mb_rg": "f11d29dc-93fd-4ba7-9a0d-3d32c4d15f2c",
 "refs": [
-"dz:11934793",
 "mb:19148ae2-3570-4104-a2ab-5a4765a6d007"
 ],
-"deezer_id": 523305392,
 "duree": "46"
 },
 {
