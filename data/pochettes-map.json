@@ -1,5 +1,5 @@
 {
-"maj": "2026-12-31T22:17:49Z",
+"maj": "2027-01-01T13:10:59Z",
 "ok": {
 "https://cdn-images.dzcdn.net/images/cover/00089ece00a7edbf419ffc0c2dc1fe24/500x500-000000-80-0-0.jpg": "data/pochettes/mini/389d30cdf4f4c6c3.jpg",
 "https://cdn-images.dzcdn.net/images/cover/0016c164ef0515fe3aac8337996e1b95/500x500-000000-80-0-0.jpg": "data/pochettes/mini/3cc326744815c775.jpg",
@@ -819,6 +819,7 @@
 "https://cdn-images.dzcdn.net/images/cover/8d78c032c0d70e9298c9336ec84d3ac2/500x500-000000-80-0-0.jpg": "data/pochettes/mini/e8fe72a47158f4a8.jpg",
 "https://cdn-images.dzcdn.net/images/cover/8d8408df1a3b1bbba9b7f424dfb3aa6b/500x500-000000-80-0-0.jpg": "data/pochettes/mini/f173cc677abe37a2.jpg",
 "https://cdn-images.dzcdn.net/images/cover/8dce5f13f482b7d6eb8f46d575413016/500x500-000000-80-0-0.jpg": "data/pochettes/mini/98d35a135a3f34b6.jpg",
+"https://cdn-images.dzcdn.net/images/cover/8de1377c74fd50bbe6adf8dc263be487/500x500-000000-80-0-0.jpg": "data/pochettes/mini/80e5413d8568fe22.jpg",
 "https://cdn-images.dzcdn.net/images/cover/8e1a4450469c760593c09e9451e1f85e/500x500-000000-80-0-0.jpg": "data/pochettes/mini/6d66475ac5599487.jpg",
 "https://cdn-images.dzcdn.net/images/cover/8e933c58644d213830c6b837845e41da/500x500-000000-80-0-0.jpg": "data/pochettes/mini/81ef69dd4b167ef0.jpg",
 "https://cdn-images.dzcdn.net/images/cover/8ebf8dc6801982a45f73cf932d371db8/500x500-000000-80-0-0.jpg": "data/pochettes/mini/6fa4f1c714c623df.jpg",
@@ -1621,7 +1622,6 @@
 "https://coverartarchive.org/release-group/cce69aa8-8a28-4a32-8761-59d165caeeac/front-500": "data/pochettes/mini/b9cd9fd913bc97a3.jpg",
 "https://coverartarchive.org/release-group/cda068db-b5b3-49df-b72f-796cd81ae355/front-500": "data/pochettes/mini/3114c4b34543f9cb.jpg",
 "https://coverartarchive.org/release-group/ce28463f-51a0-48f6-a025-0cbd83f71080/front-500": "data/pochettes/mini/6512e3761d515e1b.jpg",
-"https://coverartarchive.org/release-group/d1bd9222-e0c4-4c99-a8eb-c911d31469cd/front-500": "data/pochettes/mini/c6cd983afa31b02f.jpg",
 "https://coverartarchive.org/release-group/d2f16a7c-0e38-4b97-8542-a0e6989b723e/front-500": "data/pochettes/mini/b4b227621ad4fdf8.jpg",
 "https://coverartarchive.org/release-group/d4380a14-ea14-4806-8b3f-98f351a9bec3/front-500": "data/pochettes/mini/3797240cfdce2a65.jpg",
 "https://coverartarchive.org/release-group/d8bb23aa-1955-43bc-a60c-c767f65d3f54/front-500": "data/pochettes/mini/bcca2d1d8191b884.jpg",
