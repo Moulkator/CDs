@@ -8478,6 +8478,22 @@
 ]
 },
 {
+"groupe": "Iotunn",
+"album": "Access All Worlds",
+"date": "2021-02-26",
+"precision": "exact",
+"type": "album",
+"pochette": "https://cdn-images.dzcdn.net/images/cover/b9a6c02c27a55e2a55cc9b9b6403fb4c/500x500-000000-80-0-0.jpg",
+"source": "deezer+musicbrainz",
+"mb_rg": "eea7a972-2e18-420a-9cd0-7af267fffb8a",
+"refs": [
+"dz:9968256",
+"mb:221026b4-4dbb-4ec9-8105-db847ecc97da"
+],
+"deezer_id": 191725792,
+"duree": "62"
+},
+{
 "groupe": "Kreator",
 "album": "Under the Guillotine",
 "date": "2021-02-26",
@@ -15713,6 +15729,22 @@
 "duree": "92"
 },
 {
+"groupe": "Iotunn",
+"album": "Kinship",
+"date": "2024-10-25",
+"precision": "exact",
+"type": "album",
+"pochette": "https://cdn-images.dzcdn.net/images/cover/eb8886596ca5b46737c909f8129cec03/500x500-000000-80-0-0.jpg",
+"source": "deezer+musicbrainz",
+"mb_rg": "95bde586-b5fc-44af-b840-be884a16ffb0",
+"refs": [
+"dz:9968256",
+"mb:221026b4-4dbb-4ec9-8105-db847ecc97da"
+],
+"deezer_id": 616484631,
+"duree": "68"
+},
+{
 "groupe": "Wintersun",
 "album": "TIME I 2.0 (instrumental)",
 "date": "2024-10-29",
@@ -17753,6 +17785,20 @@
 ],
 "deezer_id": 843077062,
 "duree": "17"
+},
+{
+"groupe": "Iotunn",
+"album": "Waves over Copenhell (Live)",
+"date": "2026-01-09",
+"precision": "exact",
+"type": "album",
+"pochette": "https://cdn-images.dzcdn.net/images/cover/8977d6a3e335b4df3d79415cb00ab991/500x500-000000-80-0-0.jpg",
+"source": "deezer",
+"deezer_id": 830908511,
+"refs": [
+"dz:9968256"
+],
+"duree": "52"
 },
 {
 "groupe": "Carrion Vael",
