@@ -1,0 +1,66 @@
+/* Page Historique et fenêtre « Derniers ajouts » (assets/historique.js) */
+#pageHistorique{display:none}
+#pageHistorique.on{display:block}
+#pageHistorique .wrap{max-width:820px;margin:0 auto;padding:18px 18px 48px}
+body.has-mp #pageHistorique .wrap{padding-bottom:calc(var(--mp-h,90px) + 32px)}
+#pageHistorique>.wrap>header{text-align:center;margin-bottom:16px}
+#pageHistorique h1{font-size:1.7rem;letter-spacing:2px;text-transform:uppercase;margin:0}
+#pageHistorique h1 span{color:var(--gold)}
+#pageHistorique>.wrap>header p{color:var(--muted);margin:6px auto 0;font-size:.9rem;max-width:56ch;line-height:1.45}
+.h-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:6px}
+#ajoutsModal .h-chips{justify-content:flex-start}
+.h-chip{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:999px;padding:8px 14px;font-family:inherit;font-weight:600;font-size:.82rem;line-height:1.1;cursor:pointer}
+.h-chip span{color:var(--muted);font-weight:500;margin-left:3px}
+.h-chip:hover{border-color:var(--gold)}
+.h-chip.on{background:linear-gradient(135deg,var(--gold),#e0b94a);color:#0c0e11;border-color:transparent}
+.h-chip.on span{color:#3a2f0a}
+.h-jour{margin:22px 0 8px;font-size:.95rem;color:var(--gold)}
+.h-carte{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px}
+.h-carte>header{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:.8rem;color:var(--muted);margin-bottom:4px}
+.h-carte time{color:var(--text);font-weight:700;font-variant-numeric:tabular-nums}
+.h-tag{border:1px solid var(--line);border-radius:999px;padding:1px 8px;font-size:.74rem}
+.h-tout{margin-left:auto}
+.h-tout:empty{display:none}
+.h-tout,.h-un,.h-plus{border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:8px;padding:6px 10px;font-family:inherit;font-weight:600;font-size:.78rem;line-height:1.1;cursor:pointer}
+.h-un{flex:0 0 auto;min-width:36px;min-height:34px;font-size:1rem;color:var(--muted)}
+.h-tout:hover,.h-un:hover,.h-plus:hover,.h-suite:hover{border-color:var(--gold);color:var(--gold)}
+.h-tout.sur{border-color:#a02c2c;color:#ff9a9a}
+.h-tout:disabled,.h-un:disabled,.h-plus:disabled{opacity:.5;cursor:default}
+.h-ligne{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:.88rem;line-height:1.4}
+.h-ico{flex:0 0 20px;height:20px;border-radius:6px;display:grid;place-items:center;font-weight:800;font-size:.85rem;line-height:1}
+.h-ico.plus{background:rgba(76,175,80,.18);color:#7ed482}
+.h-ico.moins{background:rgba(160,44,44,.28);color:#ff9a9a}
+.h-ico.modif{background:rgba(201,162,39,.18);color:#e0b94a}
+.h-txt{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.h-txt q{quotes:"«\a0" "\a0»"}
+.h-poch{width:38px;height:38px;object-fit:cover;border-radius:5px;vertical-align:middle;background:#12141a}
+.h-res{color:#7ed482;font-size:.8rem;margin-top:3px}
+.h-reste{font-size:.82rem;padding-top:6px;border-top:1px solid var(--line)}
+.h-plus{margin-top:6px}
+.h-ligne .h-plus{margin-top:0;flex:0 0 auto}
+.h-suite{display:block;margin:18px auto 0;border:1px solid var(--line);background:var(--panel2);color:var(--text);border-radius:10px;padding:11px 20px;font-family:inherit;font-weight:600;font-size:.88rem;line-height:1.1;cursor:pointer}
+.h-vide{text-align:center;color:var(--muted);padding:22px 0;font-size:.9rem}
+
+#ajoutsBtn{display:none}
+body.owner.collection-mode #ajoutsBtn{display:inline-block}
+#ajoutsModal .panel{max-width:760px;min-height:auto;border:1px solid var(--line);margin-top:22px;padding:18px;border-radius:16px}
+.aj-liste{display:flex;flex-direction:column;gap:8px}
+.aj-row{display:flex;gap:12px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:8px}
+.aj-cov{flex:0 0 64px;height:64px;border-radius:8px;overflow:hidden;background:#12141a;display:grid;place-items:center;color:#4a3f5e;font-size:1.5rem}
+.aj-cov img{width:100%;height:100%;object-fit:cover;display:block}
+.aj-txt{min-width:0;flex:1}
+.aj-t{font-weight:700;font-size:.92rem;overflow-wrap:anywhere}
+.aj-g{color:var(--gold);font-weight:600;font-size:.84rem}
+.aj-i{font-size:.8rem;margin-top:3px;line-height:1.4}
+.aj-mut{color:var(--muted)}
+.aj-fl{color:var(--muted)}
+.aj-att{color:#e0b94a}
+@media (max-width:640px){#pageHistorique h1{font-size:1.35rem}#ajoutsModal h2{font-size:1.15rem}#ajoutsModal .toolbar{flex-wrap:nowrap}#ajoutsModal .toolbar-right{flex:0 0 auto}}
+/* accès à l'historique, à côté du bouton Propriétaire */
+#topnav .histo{border:1px solid #2a2f3a;background:#1c2028;color:#e8e4da;border-radius:999px;padding:7px 10px;font-size:.8rem;font-weight:600;text-decoration:none;white-space:nowrap}
+#topnav .histo:hover{border-color:#c9a227}
+#topnav .histo.active{background:linear-gradient(135deg,#c9a227,#e0b94a);color:#0c0e11;border-color:transparent}
+#topnav .histo .lbl{display:none}
+@media (min-width:1500px){#topnav .histo .lbl{display:inline}}
+/* écrans moyens : on resserre la barre pour que « Rechercher » reste visible */
+@media (min-width:641px) and (max-width:1500px){#topnav .owner.on .lbl{display:none}#topnav .navlinks{gap:2px}#topnav .navlinks a{padding:8px 9px}}

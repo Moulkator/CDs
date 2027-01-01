@@ -32,13 +32,14 @@
     deactivate:function(){ if(!confirm('Désactiver le mode propriétaire sur cet appareil ? (le jeton sera oublié ici)')) return; localStorage.removeItem(KEY_TOKEN); render(); fire(false); }
   };
   function fire(on){ try{ document.dispatchEvent(new CustomEvent('owner-changed',{detail:{owner:on}})); }catch(e){} }
-  function currentPage(){ var hsh=(location.hash||'').replace('#',''); if(['ecouter','decouvrir','recherche','aleatoire','concerts','sorties','collection'].indexOf(hsh)>=0) return hsh; return 'wishlist'; }
-  function showPage(cur){ var lists=document.getElementById('pageLists'), sort=document.getElementById('pageSorties'); if(!lists||!sort) return; var onLists=(cur==='wishlist'||cur==='collection'); lists.classList.toggle('on',onLists); sort.classList.toggle('on',!onLists); }
+  function currentPage(){ var hsh=(location.hash||'').replace('#',''); if(hsh==='historique' && Owner.isOn()) return hsh; if(['ecouter','decouvrir','recherche','aleatoire','concerts','sorties','collection'].indexOf(hsh)>=0) return hsh; return 'wishlist'; }
+  function showPage(cur){ var lists=document.getElementById('pageLists'), sort=document.getElementById('pageSorties'); if(!lists||!sort) return; var onLists=(cur==='wishlist'||cur==='collection'), his=document.getElementById('pageHistorique'); lists.classList.toggle('on',onLists); sort.classList.toggle('on',!onLists&&cur!=='historique'); if(his) his.classList.toggle('on',cur==='historique'); }
   function render(){
     var nav=document.getElementById('topnav'); if(!nav) return;
     var cur=currentPage(), on=Owner.isOn(); showPage(cur);
-    var pg=PAGES.filter(function(p){ return p.id===cur; })[0]; document.title='La Moulkothèque'+(pg?' — '+pg.label:'');
+    var pg=PAGES.filter(function(p){ return p.id===cur; })[0]; document.title='La Moulkothèque'+(pg?' — '+pg.label:cur==='historique'?' — Historique':'');
     nav.innerHTML='<a class="brand" href="index.html#wishlist">♫ LA MOULKOTHÈQUE</a><div class="navlinks">'+PAGES.map(function(p){ return '<a href="'+p.href+'" data-page="'+p.id+'" class="'+(p.id===cur?'active':'')+'">'+p.label+'</a>'; }).join('')+'</div>'+
+      (on?'<a class="histo'+(cur==='historique'?' active':'')+'" href="index.html#historique" title="Historique des modifs (et annulation)" aria-label="Historique des modifs">🕘<span class="lbl"> Historique</span></a>':'')+
       '<button type="button" class="owner '+(on?'on':'')+'" title="'+(on?'Mode propriétaire actif sur cet appareil — cliquer pour désactiver':'Mode invité — cliquer pour passer en mode propriétaire (jeton GitHub)')+'"><span class="ico">'+(on?'🔓':'🔑')+'</span><span class="lbl"> '+(on?'Propriétaire':'Mode invité')+'</span></button>';
     nav.querySelector('.owner').addEventListener('click',function(){ on?Owner.deactivate():Owner.activate(); });
     document.body.classList.toggle('owner',on);

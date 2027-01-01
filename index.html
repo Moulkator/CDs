@@ -91,7 +91,8 @@ body.has-mp .wrap{padding-bottom:calc(var(--mp-h,90px) + 24px)}
 @media (max-width:520px){#notifSorties{padding:0 8px}#notifSorties .nrow{flex-wrap:wrap}#notifSorties .ninfo{flex:1 1 calc(100% - 60px)}#notifSorties .nbtn{flex:1 1 0}}
 </style>
 <link rel="stylesheet" href="assets/nav.css">
-<script src="assets/sync.js?v=1"></script>
+<link rel="stylesheet" href="assets/historique.css?v=1">
+<script src="assets/sync.js?v=2"></script>
 <script src="assets/yt.js"></script>
 <script src="assets/covers.js"></script>
 </head>
@@ -157,6 +158,7 @@ body.has-mp .wrap{padding-bottom:calc(var(--mp-h,90px) + 24px)}
           <option value="unverified">Non vérifiés</option>
         </select>
         <button class="btn ghost" id="statsBtn" style="display:none">Statistiques</button>
+        <button class="btn ghost" id="ajoutsBtn">Derniers ajouts</button>
         <span id="listStatus" class="status"></span>
       </div>
       <div class="toolbar-right">
@@ -245,9 +247,26 @@ body.has-mp .wrap{padding-bottom:calc(var(--mp-h,90px) + 24px)}
     </div>
   </div>
 </div>
+<div class="modal" id="ajoutsModal">
+  <div class="panel">
+    <div class="toolbar" style="margin-bottom:12px">
+      <h2 style="margin:0">Derniers ajouts et commandes</h2>
+      <div class="toolbar-right"><button class="btn ghost" id="ajoutsClose">Fermer</button></div>
+    </div>
+    <div class="h-chips" id="ajChips"></div>
+    <div id="ajListe"></div>
+  </div>
+</div>
 <div class="suggestbox" id="suggestBox"></div>
 
 <div id="toast" style="display:none;position:fixed;left:16px;bottom:16px;z-index:80;background:var(--panel2);color:var(--muted);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:.8rem"></div>
+</div>
+<div id="pageHistorique">
+<div class="wrap">
+  <header><h1>Historique <span>des modifs</span></h1><p>Tout ce qui a été changé sur le site, depuis tous tes appareils. La flèche ↩ annule un changement sans toucher à ce que tu as fait depuis, et une annulation s’annule aussi.</p></header>
+  <div class="h-chips" id="hChips"></div>
+  <div id="hListe"></div>
+</div>
 </div>
 <div id="pageSorties">
 <div class="wrap">
@@ -528,7 +547,7 @@ function detectRepo(){ var m=location.hostname.match(/^([^.]+)\.github\.io$/); v
 
 function listHash(list){ var s=JSON.stringify((list||[]).map(normalizeRow)), h=0; for(var i=0;i<s.length;i++){ h=(h*31+s.charCodeAt(i))|0; } return String(h)+':'+s.length; }
 function moveToCollection(idx){ if(CFG.mode!=='wishlist' || !STATE.editMode) return; var row=STATE.draft[idx]; if(!row) return; if(!window.confirm('Déplacer « '+row.groupe+' — '+row.album+' » dans la collection et le retirer de la liste de souhaits ?')) return;
-  var moved=deepClone(row); moved.historique=''; moved.pending_review='1'; moved.review_reason='déplacé depuis la liste de souhaits ; à compléter (date d\'achat…)';
+  var moved=deepClone(row); moved.historique=''; moved.pending_review='1'; moved.review_reason='déplacé depuis la liste de souhaits ; à compléter (date d\'achat…)'; delete moved.ajoute_le;
   Sync.modifier('collection', [], [normalizeRow(moved)]); retirerSouhaitListe(row); fillHeaderCount(); renderList(); renderStatus(); toast('Ajouté à la collection'); }
 // retire un album de la liste de souhaits, y compris du brouillon si l'édition est ouverte
 function retirerSouhaitListe(r){ var k=dedupKey(r), keep=function(x){ return dedupKey(x)!==k; }; Sync.changer('wishlist', function(l){ return l.filter(keep); });
@@ -540,23 +559,23 @@ function clesHorsListe(){ var inColl={}; Sync.regarder('collection').forEach(fun
 function readCmd(){ return isOwner() ? (Sync.regarder('badges').commandes||[]) : []; }
 function cmdKeyIdx(g,a){ return norm(g)+'|'+norm(a).replace(/\b(deluxe|edition|bonus|remastered|remaster|digipak|version)\b/g,'').trim(); }
 function cmdOfIdx(r){ var k=cmdKeyIdx(r.groupe,r.album); return readCmd().filter(function(c){ return cmdKeyIdx(c.groupe,c.album)===k; })[0]||null; }
-function cmdJoursIdx(d){ var t=new Date(d); if(isNaN(t)) return ''; var n=Math.round((Date.now()-t.getTime())/864e5); return n<=0?"aujourd'hui":n===1?'hier':'il y a '+n+' j'; }
+function cmdJoursIdx(d){ var t=new Date(d); if(isNaN(t)) return ''; var n=Math.round((Date.parse(Sync.aujourdhui())-t.getTime())/864e5); return n<=0?"aujourd'hui":n===1?'hier':'il y a '+n+' j'; }
 function fmtDateIdx(d){ var p=(d||'').split('-'); if(p.length<3) return d||''; var M=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.']; return parseInt(p[2],10)+' '+M[parseInt(p[1],10)-1]+' '+p[0]; }
 function cmdMarkupIdx(r){ var c=cmdOfIdx(r); if(c) return '<div class="cmdline"><span class="cmdbadge" title="Commandé le '+esc(fmtDateIdx(c.date))+'">🛒 Commandé le '+esc(fmtDateIdx(c.date))+' · '+esc(cmdJoursIdx(c.date))+'</span><button type="button" class="btn ghost mini cmd-recu" data-k="'+esc(cmdKeyIdx(r.groupe,r.album))+'">📦 Reçu → collection</button></div>'; return '<div class="cmdline"><button type="button" class="btn ghost mini cmd-add" data-k="'+esc(cmdKeyIdx(r.groupe,r.album))+'">🛒 Commandé</button></div>'; }
 function cmdChanger(f){ Sync.changer('badges', function(b){ f(b); return b; }); adopterTout(); try{ window.dispatchEvent(new CustomEvent('commandes-changed-idx')); }catch(e){} }
 function cmdAddIdx(r, date){ if(cmdOfIdx(r)) return; var c={groupe:r.groupe,album:r.album,date:date,style:r.style||'',pays:r.pays||'',annee:r.annee||'',duree:r.duree||'',pochette:r.pochette||''};
   cmdChanger(function(b){ b.commandes=(b.commandes||[]).concat([c]); });
   if(CFG.mode==='wishlist'){ retirerSouhaitListe(r); fillHeaderCount(); toast('Commande enregistrée — retirée de la liste de souhaits'); } else toast('Commande enregistrée'); }
-function cmdRecuIdx(r){ var c=cmdOfIdx(r); if(!c) return; c=deepClone(c); var today=new Date().toISOString().slice(0,10), k=cmdKeyIdx(c.groupe,c.album), autre=function(x){ return cmdKeyIdx(x.groupe,x.album)!==k; };
-  var moved=normalizeRow(Object.assign({}, c, {historique:'Commandé le '+fmtDateIdx(c.date)+', reçu le '+fmtDateIdx(today), pending_review:'1', review_reason:'reçu après commande ; à compléter'}));
+function cmdRecuIdx(r){ var c=cmdOfIdx(r); if(!c) return; c=deepClone(c); var today=Sync.aujourdhui(), k=cmdKeyIdx(c.groupe,c.album), autre=function(x){ return cmdKeyIdx(x.groupe,x.album)!==k; };
+  var moved=normalizeRow(Object.assign({}, c, {historique:'Commandé le '+fmtDateIdx(c.date)+', reçu le '+fmtDateIdx(today), commande_le:c.date||'', recu_le:today, pending_review:'1', review_reason:'reçu après commande ; à compléter'})); delete moved.date;
   if((DATASETS.collection||[]).every(autre)) Sync.modifier('collection', [], [moved]);
   cmdChanger(function(b){ b.commandes=(b.commandes||[]).filter(autre); if((b.achetes||[]).every(autre)) b.achetes=(b.achetes||[]).concat([moved]); });
   if(CFG.mode==='collection'){ fillHeaderCount(); fillStyleFilter(); renderList(); }
   toast('Reçu : ajouté à la collection'); }
-function possedeIdx(r){ var today=new Date().toISOString().slice(0,10); var moved=normalizeRow(Object.assign({}, r, {historique:'Acheté le '+fmtDateIdx(today), pending_review:'1', review_reason:'acheté (depuis la liste de souhaits) ; à compléter'}));
+function possedeIdx(r){ var today=Sync.aujourdhui(); var moved=normalizeRow(Object.assign({}, r, {historique:'Acheté le '+fmtDateIdx(today), pending_review:'1', review_reason:'acheté (depuis la liste de souhaits) ; à compléter'})); delete moved.ajoute_le;
   var k=dedupKey(moved); if(!(DATASETS.collection||[]).some(function(x){ return dedupKey(x)===k; })) Sync.modifier('collection', [], [moved]);
   retirerSouhaitListe(r); fillHeaderCount(); renderList(); toast('Ajouté à la collection'); }
-window.ListesAPI={ posseder:function(cell){ var r=currentRows()[parseInt(cell.getAttribute('data-idx'),10)]; if(!r) return; if(!window.confirm('Marquer « '+r.groupe+' — '+r.album+' » comme possédé ?\nIl passe dans la collection et sort de la liste de souhaits.')) return; possedeIdx(r); } };
+window.ListesAPI={ horsListe:function(r){ return !!clesHorsListe()[dedupKey(r)]; }, posseder:function(cell){ var r=currentRows()[parseInt(cell.getAttribute('data-idx'),10)]; if(!r) return; if(!window.confirm('Marquer « '+r.groupe+' — '+r.album+' » comme possédé ?\nIl passe dans la collection et sort de la liste de souhaits.')) return; possedeIdx(r); } };
 function bindCmdIdx(grid){ Array.prototype.forEach.call(grid.querySelectorAll('.cmd-add'), function(btn){ btn.addEventListener('click', function(e){ e.stopPropagation(); var k=btn.getAttribute('data-k'); var r=currentRows().filter(function(x){ return cmdKeyIdx(x.groupe,x.album)===k; })[0]; if(!r) return; var d=prompt('Date de la commande (AAAA-MM-JJ) :', new Date().toISOString().slice(0,10)); if(d===null) return; d=d.trim(); if(!/^\d{4}-\d{2}-\d{2}$/.test(d)){ toast('Format attendu : AAAA-MM-JJ'); return; } cmdAddIdx(r,d); renderList(); }); });
   Array.prototype.forEach.call(grid.querySelectorAll('.cmd-recu'), function(btn){ btn.addEventListener('click', function(e){ e.stopPropagation(); var k=btn.getAttribute('data-k'); var r=currentRows().filter(function(x){ return cmdKeyIdx(x.groupe,x.album)===k; })[0]; if(!r) return; cmdRecuIdx(r); renderList(); }); }); }
 function renderCmdPanel(){ var host=document.getElementById('cmdPanel'); if(!host) return; var list=readCmd(); STATE.cmdVu=JSON.stringify(list); if(CFG.mode!=='collection' || !list.length){ host.style.display='none'; host.innerHTML=''; return; } host.style.display=''; host.innerHTML='<div class="cmdtitle">🛒 Commandes en cours ('+list.length+')</div>'+list.slice().sort(function(a,b){ return (a.date||'')<(b.date||'')?-1:1; }).map(function(c){ return '<div class="cmdrow"><span><b>'+esc(c.groupe)+'</b> — '+esc(c.album)+'</span><span class="cmdwhen">commandé le '+esc(fmtDateIdx(c.date))+' · '+esc(cmdJoursIdx(c.date))+'</span><button type="button" class="btn ghost mini cmd-recu-p" data-k="'+esc(cmdKeyIdx(c.groupe,c.album))+'">📦 Reçu → collection</button><button type="button" class="btn ghost mini danger cmd-annul-p" data-k="'+esc(cmdKeyIdx(c.groupe,c.album))+'">✕</button></div>'; }).join('');
@@ -583,7 +602,7 @@ function isFreshPreview(url){ if(!url) return false; var m=String(url).match(/[?
   function renderRecentWish(){ var box=$('recentWish'); if(!box) return;
     if(CFG.mode!=='wishlist' || STATE.editMode){ box.style.display='none'; return; }
     loadRecentDates();
-    var today=new Date().toISOString().slice(0,10);
+    var today=Sync.aujourdhui();
     var list=STATE.list.map(function(r){ return {r:r,d:rwDate(r)}; }).filter(function(x){ return x.d && x.d<=today; })
       .sort(function(a,b){ return a.d<b.d?1:a.d>b.d?-1:0; });
     var reste=list.length-RW.n; list=list.slice(0,RW.n);
@@ -835,7 +854,7 @@ function isFreshPreview(url){ if(!url) return false; var m=String(url).match(/[?
     if(knownOf(item.groupe,item.album)==='collection'){ toast('Déjà dans ta collection'); return; }
     STATE.souhaits=STATE.souhaits.filter(function(a){return souhaitKey(a)!==k;});
     var st=STATE.artistStyle[norm(item.groupe)]||{};
-    STATE.achetes.push({groupe:item.groupe,album:item.album,style:item.style||st.style||'',pays:item.pays||st.pays||'',langue:'',annee:(item.date||item.annee||'').slice(0,4),duree:item.duree||'',note:'',pochette:item.pochette||'',preview:'',historique:item.historique||'',auto_source:'ajouté depuis '+(item._from||'Sorties à surveiller'),auto_fields:'',pending_review:'1',review_reason:'ajouté via le badge Acheté ; à compléter'});
+    STATE.achetes.push({groupe:item.groupe,album:item.album,style:item.style||st.style||'',pays:item.pays||st.pays||'',langue:'',annee:(item.date||item.annee||'').slice(0,4),duree:item.duree||'',note:'',pochette:item.pochette||'',preview:'',historique:item.historique||'',commande_le:item.commande_le||'',recu_le:item.recu_le||'',auto_source:'ajouté depuis '+(item._from||'Sorties à surveiller'),auto_fields:'',pending_review:'1',review_reason:'ajouté via le badge Acheté ; à compléter'});
     toast('Ajouté à la collection personnelle');
   }
   function souhaitKey(a){ return key(a.groupe,a.album); }
@@ -849,10 +868,10 @@ function isFreshPreview(url){ if(!url) return false; var m=String(url).match(/[?
   }
   function achatKey(a){ return key(a.groupe,a.album); }
   function cmdOf(g,a){ var k=key(g,a); return STATE.commandes.filter(function(c){ return key(c.groupe,c.album)===k; })[0]||null; }
-  function cmdJours(d){ var t=new Date(d); if(isNaN(t)) return ''; var n=Math.round((Date.now()-t.getTime())/864e5); return n<=0?'aujourd\'hui':n===1?'hier':'il y a '+n+' j'; }
+  function cmdJours(d){ var t=new Date(d); if(isNaN(t)) return ''; var n=Math.round((Date.parse(Sync.aujourdhui())-t.getTime())/864e5); return n<=0?'aujourd\'hui':n===1?'hier':'il y a '+n+' j'; }
   function cmdMarkup(item){ var c=cmdOf(item.groupe,item.album); if(c){ var d=c.date?fmtDate(c.date,'exact'):'?'; return '<div class="cmdbox"><span class="badge cmdb">🛒 Commandé le '+esc(d)+' · '+esc(cmdJours(c.date))+'</span><button class="pbtn cmdbtn" data-act="cmdrecu" title="Reçu : passe dans la collection">📦 Reçu → collection</button><button class="pbtn" data-act="cmdannul" title="Annuler la commande">✕</button></div>'; } if(knownOf(item.groupe,item.album)==='collection') return ''; return '<button class="pbtn cmdbtn" data-act="cmd" title="Marquer comme commandé (en attente de réception)">🛒 Commandé</button>'; }
   function cmdAjouter(item, date){ var k=key(item.groupe,item.album); if(cmdOf(item.groupe,item.album)) return; var st=STATE.artistStyle[norm(item.groupe)]||{}; STATE.commandes.push({groupe:item.groupe,album:item.album,date:date,style:item.style||st.style||'',pays:item.pays||st.pays||'',annee:(item.date||item.annee||'').slice(0,4),duree:item.duree||'',pochette:item.pochette||''}); STATE.souhaits=STATE.souhaits.filter(function(a){return souhaitKey(a)!==k;}); persistBadges(); try{ window.dispatchEvent(new CustomEvent('commandes-changed')); }catch(e){} toast('Commande enregistrée'); }
-  function cmdRecu(item){ var c=cmdOf(item.groupe,item.album); if(!c) return; var today=new Date().toISOString().slice(0,10); var row=Object.assign({},c,{historique:'Commandé le '+fmtDate(c.date,'exact')+', reçu le '+fmtDate(today,'exact'),date:''}); STATE.commandes=STATE.commandes.filter(function(x){ return key(x.groupe,x.album)!==key(c.groupe,c.album); }); ajouterAchat(row); var k=key(c.groupe,c.album); STATE.known[k]='collection'; persistBadges(); try{ window.dispatchEvent(new CustomEvent('commandes-changed')); }catch(e){} toast('Reçu : ajouté à la collection'); }
+  function cmdRecu(item){ var c=cmdOf(item.groupe,item.album); if(!c) return; var today=Sync.aujourdhui(); var row=Object.assign({},c,{historique:'Commandé le '+fmtDate(c.date,'exact')+', reçu le '+fmtDate(today,'exact'),commande_le:c.date||'',recu_le:today,date:''}); STATE.commandes=STATE.commandes.filter(function(x){ return key(x.groupe,x.album)!==key(c.groupe,c.album); }); ajouterAchat(row); var k=key(c.groupe,c.album); STATE.known[k]='collection'; persistBadges(); try{ window.dispatchEvent(new CustomEvent('commandes-changed')); }catch(e){} toast('Reçu : ajouté à la collection'); }
   function cmdAnnuler(item){ STATE.commandes=STATE.commandes.filter(function(x){ return key(x.groupe,x.album)!==key(item.groupe,item.album); }); persistBadges(); try{ window.dispatchEvent(new CustomEvent('commandes-changed')); }catch(e){} toast('Commande annulée'); }
   function bindCmd(el,item,rerender){ var b=el.querySelector('[data-act=cmd]'); if(b) b.addEventListener('click',function(){ var d=prompt('Date de la commande (AAAA-MM-JJ) :', new Date().toISOString().slice(0,10)); if(d===null) return; d=d.trim(); if(!/^\d{4}-\d{2}-\d{2}$/.test(d)){ toast('Format attendu : AAAA-MM-JJ'); return; } cmdAjouter(item,d); rerender(); });
     var r=el.querySelector('[data-act=cmdrecu]'); if(r) r.addEventListener('click',function(){ cmdRecu(item); rerender(); }); var x=el.querySelector('[data-act=cmdannul]'); if(x) x.addEventListener('click',function(){ if(confirm('Annuler cette commande ?')) { cmdAnnuler(item); rerender(); } }); }
@@ -1636,9 +1655,10 @@ function isFreshPreview(url){ if(!url) return false; var m=String(url).match(/[?
   getJSON('data/artists.json',function(o){ over=o||[]; Sync.charger().then(demarrer); },function(){ Sync.charger().then(demarrer); });
 })();
 </script>
-<script src="assets/nav.js"></script>
+<script src="assets/nav.js?v=2"></script>
 <script src="assets/cartes.js"></script>
 <script src="assets/cadeaux.js"></script>
 <script src="assets/artiste.js?v=2"></script>
+<script src="assets/historique.js?v=1"></script>
 </body>
 </html>

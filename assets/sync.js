@@ -9,7 +9,10 @@
    Sync.voir(nom) / regarder(nom)     version du site + gestes en attente (copie / lecture seule)
    Sync.modifier(nom, avant, apres)   enregistre la différence entre deux états, puis l'envoie
    Sync.rafraichir()                  reprend ce que les autres appareils ont changé
-   Évènement window « sync » {nom, local} quand une donnée a changé. */
+   Sync.annuler(nom, sha, parent, f)  annule tout ou partie d'un ancien enregistrement (page Historique)
+   Évènement window « sync » {nom, local} quand une donnée a changé, « sync-envoye » {nom} après un envoi réussi.
+
+   Chaque envoi est un « commit » dont le message décrit les changements (avant → après) : c'est lui, l'historique. */
 (function(root){
   'use strict';
 
@@ -35,17 +38,26 @@
   function cles(liste){ var vus={}; return liste.map(function(r){ var c=cle(r), n=vus[c]=(vus[c]||0)+1; return n>1?c+'#'+n:c; }); }
   function rang(k){ var m=/#(\d+)$/.exec(k); return m?+m[1]:1; }
 
+  // même fiche dont on a corrigé le groupe ou le titre ?
+  function renomme(a,b,memePlace){ function egal(f){ return texteDe(a[f]) && texteDe(a[f])===texteDe(b[f]); }
+    if(!(egal('groupe')||egal('album'))) return false; if(egal('pochette')||egal('preview')||memePlace) return true;
+    return ['groupe','album','annee','duree','historique','date'].filter(egal).length>=3; }
+
   function diffListe(avant, apres, norme){
     var A=(avant||[]).map(norme||copie), B=(apres||[]).map(norme||copie), ka=cles(A), kb=cles(B), ia={}, ib={}, modifs=[], retraits=[], ajouts=[];
     ka.forEach(function(k,i){ ia[k]=i; }); kb.forEach(function(k,i){ ib[k]=i; });
     function nom(r){ return texteDe(r.groupe)+' — '+texteDe(r.album); }
     kb.forEach(function(k,i){
-      var b=B[i]; if(!(k in ia)){ ajouts.push({t:'+',k:k,n:nom(b),r:b}); return; }
+      var b=B[i]; if(!(k in ia)){ ajouts.push({t:'+',k:k,n:nom(b),r:b,_i:i}); return; }
       var a=A[ia[k]], c={}, n=0;
       Object.keys(Object.assign({},a,b)).forEach(function(f){ if(IGNORES[f]) return; if(texteDe(a[f])!==texteDe(b[f])){ c[f]=b[f]===undefined?null:b[f]; n++; } });
       if(n) modifs.push({t:'~',k:k,n:nom(b),c:c});
     });
-    ka.forEach(function(k,i){ if(!(k in ib)) retraits.push({t:'-',k:k,n:nom(A[i])}); });
+    ka.forEach(function(k,i){ if(!(k in ib)) retraits.push({t:'-',k:k,n:nom(A[i]),_r:A[i],_i:i}); });
+    ajouts=ajouts.filter(function(aj){ var i=-1; retraits.some(function(re,n){ if(renomme(re._r,aj.r, ka[re._i-1]===kb[aj._i-1] && ka[re._i+1]===kb[aj._i+1])){ i=n; return true; } return false; }); if(i<0) return true;
+      var a=retraits[i]._r, c={}; Object.keys(Object.assign({},a,aj.r)).forEach(function(f){ if(!IGNORES[f] && texteDe(a[f])!==texteDe(aj.r[f])) c[f]=aj.r[f]===undefined?null:aj.r[f]; });
+      modifs.push({t:'~',k:retraits[i].k,n:aj.n,c:c}); retraits.splice(i,1); return false; });
+    retraits.forEach(function(re){ delete re._r; delete re._i; }); ajouts.forEach(function(aj){ delete aj._i; });
     retraits.sort(function(x,y){ return rang(y.k)-rang(x.k); }); // les doublons par la fin : retirer le n°1 renuméroterait le n°2
     return modifs.concat(retraits, ajouts);
   }
@@ -93,10 +105,25 @@
   function diff(nom, avant, apres, norme){ return FICHIERS[nom].type===BADGES ? diffBadges(avant,apres) : diffListe(avant,apres,norme); }
   function appliquer(nom, data, ops){ if(FICHIERS[nom].type===BADGES) return appliquerBadges(data,ops); var l=appliquerListe(data,ops); if(FICHIERS[nom].tri && ops.length) l.sort(FICHIERS[nom].tri); return l; }
   function vide(nom){ return FICHIERS[nom].type===BADGES?{}:[]; }
-  function message(nom, ops){ var f=FICHIERS[nom]; if(f.type===BADGES) return 'Mise à jour des badges'; var V={'+':'ajout de ','-':'retrait de ','~':'modification de '};
+  function message(nom, ops, annule){ var f=FICHIERS[nom]; if(annule) return 'Annulation · '+message(nom,ops); if(f.type===BADGES) return 'Mise à jour des badges'; if(!ops.length) return f.titre+' : mise à jour'; var V={'+':'ajout de ','-':'retrait de ','~':'modification de '};
     return f.titre+' : '+ops.slice(0,3).map(function(o){ return V[o.t]+(o.n||o.k); }).join(' ; ')+(ops.length>3?' ; et '+(ops.length-3)+' autre(s)':''); }
 
-  var Pur={cle:cle, diffListe:diffListe, appliquerListe:appliquerListe, diffBadges:diffBadges, appliquerBadges:appliquerBadges, message:message};
+  var MUETS={preview:1,pending_review:1,review_reason:1,auto_confidence:1,auto_source:1,auto_fields:1,duree_verifiee:1,ajoute_le:1,commande_le:1,recu_le:1};
+  function court(v){ v=texteDe(v); if(/^data:/.test(v)) return '(image importée)'; return v.length>140?v.slice(0,138)+'…':v; }
+  function joli(k){ return k.split('|').map(function(m){ return m.replace(/(^| )(\p{L})/gu,function(x){ return x.toUpperCase(); }); }).join(' — '); }
+  function details(nom, avant, apres, max){ var out=[], plus=0; max=max||80;
+    function ajoute(o){ if(out.length<max) out.push(o); else plus++; }
+    if(FICHIERS[nom].type===BADGES){ var A=aplatir(avant), B=aplatir(apres);
+      diffBadges(avant,apres).forEach(function(o){ var x=o.s+'\u0001'+o.k, a=A[x], b=B[x], al=ALBUMS.indexOf(o.s)>=0, r=b||a;
+        if(al && a && b) return; // album déjà là, simple complément d'info
+        ajoute({t:a===undefined?'+':b===undefined?'-':'~', s:o.s, k:o.k, n:al?r.groupe+' — '+r.album:joli(o.k), v:DICOS.indexOf(o.s)>=0?[a||'',b||'']:undefined}); });
+    } else { var ia={}, ka=cles(avant||[]); ka.forEach(function(k,i){ ia[k]=avant[i]; });
+      diffListe(avant,apres).forEach(function(o){ if(o.t!=='~'){ ajoute({t:o.t,k:o.k,n:o.n}); return; }
+        var c={}, n=0; Object.keys(o.c).forEach(function(f){ if(MUETS[f]) return; c[f]=[court(ia[o.k][f]),court(o.c[f])]; n++; }); if(!n) return;
+        var d={t:'~',k:o.k,n:o.n,c:c}; if(c.groupe||c.album) d.k2=cle(Object.assign({},ia[o.k],o.c)); ajoute(d); }); }
+    var r={o:out}; if(plus) r.plus=plus; return r; }
+
+  var Pur={details:details, cle:cle, diffListe:diffListe, appliquerListe:appliquerListe, diffBadges:diffBadges, appliquerBadges:appliquerBadges, message:message};
   if(typeof module!=='undefined' && module.exports){ module.exports=Pur; return; }
 
   /* ------------------------------------------------------------ gestes en attente d'envoi (dans ce navigateur) */
@@ -116,9 +143,13 @@
 
   function modifier(nom, avant, apres){
     if(!proprio()) return 0;
-    var ops=diff(nom, avant, apres, normes[nom]); if(!ops.length) return 0;
+    var ops=diff(nom, avant, apres, normes[nom]);
+    if(nom==='collection') ops.forEach(function(o){ if(o.t==='+' && !o.r.ajoute_le) o.r.ajoute_le=aujourdhui(); });
+    return deposer(nom, ops, true); }
+  function aujourdhui(){ var d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+  function deposer(nom, ops, local){ if(!ops.length) return 0;
     var t=Date.now().toString(36)+Math.random().toString(36).slice(2,7); ops.forEach(function(o,i){ o.id=t+'-'+i; });
-    garder(nom, attente(nom).concat(ops)); delete vues[nom]; signaler(nom,true); planifier(nom); return ops.length; }
+    garder(nom, attente(nom).concat(ops)); delete vues[nom]; signaler(nom,local); planifier(nom); return ops.length; }
 
   /* ------------------------------------------------------------ GitHub */
   function depot(){ var r=lireLS('gh-repo-v1',null); if(r) return r; var m=location.hostname.match(/^([^.]+)\.github\.io$/), s=location.pathname.split('/').filter(Boolean); return (m&&s.length&&s[0].indexOf('.')<0)?{owner:m[1],repo:s[0]}:null; }
@@ -154,15 +185,17 @@
         if(FICHIERS[nom].type===LISTE && site.length>=10 && neuf.length<site.length*0.5){ oublier(nom, ops); poser(nom, sha, site); signaler(nom,false); etat('✖ Modification refusée : la liste « '+FICHIERS[nom].titre+' » passerait de '+site.length+' à '+neuf.length+' albums',8000); return false; }
         if(JSON.stringify(neuf)!==JSON.stringify(site)){
           if(FICHIERS[nom].type===BADGES) neuf.maj=new Date().toISOString();
-          var corps={message:message(nom,ops), content:b64(JSON.stringify(neuf,null,FICHIERS[nom].indent)), branch:'main'}; if(sha) corps.sha=sha;
+          var det=details(nom, site, neuf), an=ops.length>0 && ops.every(function(o){ return o.an; }); det.ap=appareil(); if(an) det.an=1;
+          var corps={message:message(nom,det.o,an)+'\n\n[détail] '+JSON.stringify(det), content:b64(JSON.stringify(neuf,null,FICHIERS[nom].indent)), branch:'main'}; if(sha) corps.sha=sha;
           var rep=await (await api('contents/'+FICHIERS[nom].chemin,{method:'PUT',body:corps})).json();
-          envois[nom]={t:Date.now(), ancien:sha}; sha=rep&&rep.content&&rep.content.sha||null;
+          envois[nom]={t:Date.now(), ancien:sha}; sha=rep&&rep.content&&rep.content.sha||null; var ecrit=true;
         }
         forcer[nom]=false;
         var avant=JSON.stringify(regarder(nom)); base[nom]={sha:sha,data:neuf}; oublier(nom, ops);
         if(JSON.stringify(regarder(nom))!==avant) signaler(nom,false);
         if(NOMS.some(function(n){ return n!==nom && v[n] && !(base[n]&&base[n].sha===v[n]); })) setTimeout(function(){ rafraichir(true); },0); // un autre fichier a changé entre-temps
         if(ops.length && !enAttente()) etat('✔ Enregistré',2200);
+        if(ecrit) try{ window.dispatchEvent(new CustomEvent('sync-envoye',{detail:{nom:nom}})); }catch(x){}
         return true;
       }catch(e){
         if((e.status===409 || e.status===422) && essai<6){ await pause(400*(essai+1)+Math.random()*300); continue; } // un autre appareil ou le robot vient d'écrire : on repart de sa version
@@ -177,6 +210,28 @@
     if(enAttente()) etat(s?'⚠ GitHub ne répond pas ('+s+') : modif gardée ici, nouvel essai automatique':'📴 Pas de réseau : modif gardée ici, elle partira toute seule'); else etat('');
     clearTimeout(reessai); reessai=setTimeout(pousserTout, 30000); }
   function pousserTout(){ if(!proprio()) return; NOMS.forEach(function(n){ if(attente(n).length || forcer[n]) pousser(n); }); }
+
+  function appareil(){ var u=navigator.userAgent, t=/iPad|Tablet|Android(?!.*Mobile)/i.test(u)?'Tablette':/Mobi|iPhone|Android/i.test(u)?'Téléphone':'PC'; return t+' · '+(/Firefox|FxiOS/.test(u)?'Firefox':/Edg/.test(u)?'Edge':/OPR|Opera/.test(u)?'Opera':/SamsungBrowser/.test(u)?'Samsung':/Chrome|CriOS/.test(u)?'Chrome':/Safari/.test(u)?'Safari':'navigateur'); }
+
+  /* ------------------------------------------------------------ historique et annulation */
+  // enregistrements d'un fichier, du plus récent au plus ancien
+  function journal(nom, page){ return api('commits?sha=main&path='+encodeURIComponent(FICHIERS[nom].chemin)+'&per_page=40&page='+(page||1)+'&_='+Date.now()).then(function(r){ return r.json(); }).then(function(l){ return l.map(function(c){ var m=c.commit.message, d=/\n\n\[détail\] (\{[\s\S]*\})\s*$/.exec(m), det=null; try{ det=d?JSON.parse(d[1]):null; }catch(e){}
+      return { f:nom, sha:c.sha, parent:c.parents&&c.parents[0]?c.parents[0].sha:null, t:Date.parse(c.commit.committer.date), qui:c.commit.author.name, titre:m.split('\n')[0], det:det }; }); }); }
+  function versionA(nom, ref){ if(!ref) return Promise.resolve(vide(nom)); return api('contents/'+FICHIERS[nom].chemin+'?ref='+ref,{accept:'application/vnd.github.raw+json'}).then(function(r){ return r.json(); }).catch(function(e){ if(e.status===404) return vide(nom); throw e; }); }
+  // rejoue à l'envers, sur la version actuelle, et laisse tranquille ce qui a changé depuis
+  async function annuler(nom, sha, parent, garde){
+    var v=await Promise.all([versionA(nom,sha), versionA(nom,parent)]), inv=diff(nom, v[0], v[1]), faits=[], passes=[], cur=regarder(nom);
+    if(garde) inv=inv.filter(garde);
+    if(FICHIERS[nom].type===BADGES){ var C=aplatir(cur), A=aplatir(v[0]); inv=inv.filter(function(o){ var x=o.s+'\u0001'+o.k, ok=canon(C[x])===canon(A[x]); (ok?faits:passes).push(o); return ok; }); }
+    else { var ic={}, ia={}; cles(cur).forEach(function(k,i){ ic[k]=cur[i]; }); cles(v[0]).forEach(function(k,i){ ia[k]=v[0][i]; });
+      inv=inv.filter(function(o){ var c=ic[o.k], ok;
+        if(o.t==='+') ok=!c; else if(o.t==='-') ok=!!c;
+        else { ok=false; if(c){ Object.keys(o.c).forEach(function(f){ if(texteDe(c[f])!==texteDe(ia[o.k][f])) delete o.c[f]; }); ok=Object.keys(o.c).some(function(f){ return !MUETS[f]; }); } }
+        (ok?faits:passes).push(o); return ok; }); }
+    if(FICHIERS[nom].type===LISTE && cur.length>=10 && inv.filter(function(o){ return o.t==='-'; }).length>cur.length*0.5) throw new Error('trop');
+    // un album retiré doit aussi perdre sa marque « acheté » / « souhaité », sinon il reviendrait tout seul
+    var s={collection:'achetes',wishlist:'souhaits'}[nom]; if(s){ var B=aplatir(regarder('badges')); deposer('badges', inv.filter(function(o){ return o.t==='-' && B[s+'\u0001'+o.k]; }).map(function(o){ return {t:'x',s:s,k:o.k,an:1}; }), false); }
+    inv.forEach(function(o){ o.an=1; }); deposer(nom, inv, false); return {faits:faits, passes:passes}; }
 
   /* ------------------------------------------------------------ lecture */
   var chargement=null, dernier=0;
@@ -214,7 +269,7 @@
   window.addEventListener('storage',function(e){ NOMS.forEach(function(n){ if(e.key===cleAttente(n)){ delete vues[n]; } }); });
   document.addEventListener('owner-changed',function(e){ if(e.detail&&e.detail.owner) rafraichir(true); });
 
-  root.Sync=Object.assign({ charger:charger, rafraichir:rafraichir, pret:function(n){ return !!base[n]; }, voir:voir, regarder:regarder, modifier:modifier, planifier:planifier, proprio:proprio, enAttente:enAttente,
+  root.Sync=Object.assign({ charger:charger, rafraichir:rafraichir, pret:function(n){ return !!base[n]; }, voir:voir, regarder:regarder, modifier:modifier, planifier:planifier, journal:journal, versionA:versionA, annuler:annuler, aujourdhui:aujourdhui, proprio:proprio, enAttente:enAttente,
     changer:function(nom,f){ var a=voir(nom), b=f(copie(a)); return modifier(nom, a, b); },
     norme:function(nom,f){ normes[nom]=f; }, complement:function(nom,f){ complement[nom]=f; } }, Pur);
 })(typeof window!=='undefined'?window:this);
