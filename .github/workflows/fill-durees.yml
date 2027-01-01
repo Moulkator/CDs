@@ -16,6 +16,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main   # la dernière version au démarrage, pas celle du déclenchement : sinon un passage mis en attente refait les mêmes notifications
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

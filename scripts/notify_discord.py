@@ -8,6 +8,9 @@ Le fichier data/sorties-prev.json garde la version précédente pour comparer.
 Au tout premier lancement (pas de fichier précédent), rien n'est envoyé : on
 prend juste la photo de départ, pour ne pas recevoir 200 messages d'un coup.
 
+Le fichier data/notifs-discord.json est la mémoire des notifications : une sortie
+qui disparaît puis réapparaît (panne d'une source) n'est pas annoncée deux fois.
+
 Variables d'environnement :
   DISCORD_WEBHOOK  URL du webhook (secret GitHub)  — obligatoire
   SITE_URL         adresse du site, pour les pochettes hébergées dans le dépôt
@@ -30,6 +33,7 @@ PREV_FILE = os.path.join(DATA, "sorties-prev.json")
 COLL_FILE = os.path.join(DATA, "collection.json")
 WISH_FILE = os.path.join(DATA, "wishlist.json")
 BADGES_FILE = os.path.join(DATA, "mes-badges.json")
+VUS_FILE = os.path.join(DATA, "notifs-discord.json")  # sorties déjà vues / déjà annoncées
 LOG_FILE = os.path.join(DATA, "events-log.json")  # journal des événements, lu par le résumé hebdo
 
 WEBHOOK = os.environ.get("DISCORD_WEBHOOK", "").strip()
@@ -38,6 +42,7 @@ MENTION = f"<@{USER_ID}> " if USER_ID else ""
 SITE_URL = os.environ.get("SITE_URL", "https://moulkator.github.io/CDs/").rstrip("/") + "/"
 MAX_MESSAGES = 15  # au-delà, un message récapitulatif
 TODAY = date.today()
+RATTRAPAGE = timedelta(days=45)   # au-delà, une sortie découverte en retard n'est plus une nouveauté
 
 MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."]
 
@@ -51,6 +56,15 @@ def album_key(groupe, album):
     a = norm(album)
     a = re.sub(r"\b(deluxe|edition|bonus|remaster(ed)?|digipak|version)\b", "", a).strip()
     return norm(groupe) + "|" + a
+
+
+def cle_vue(it):
+    """Comme album_key, mais garde les lettres non latines (sinon tous les titres en cyrillique se confondent)."""
+    def n(s):
+        s = "".join(c for c in unicodedata.normalize("NFD", s or "") if not unicodedata.combining(c))
+        return re.sub(r"[\W_]+", " ", s.lower()).strip()
+    a = re.sub(r"\b(deluxe|edition|bonus|remaster(ed)?|digipak|version)\b", "", n(it.get("album"))).strip()
+    return n(it.get("groupe")) + "|" + re.sub(r" +", " ", a)
 
 
 def load_json(path, default):
@@ -111,6 +125,25 @@ def prev_day(prev_data):
         return date.fromisoformat(prev_data.get("jour", ""))
     except (ValueError, TypeError, AttributeError):
         return TODAY - timedelta(days=7)
+
+
+def noter_vus(vus, items):
+    """Retient chaque sortie vue : « vu » = dernier jour où elle était dans la liste,
+    « sorti » = date de sortie une fois celle-ci atteinte (donc déjà annoncée, ou sortie avant qu'on la suive)."""
+    for it in items:
+        d = parse_date(it.get("date"))
+        if d and d < TODAY - 2 * RATTRAPAGE:
+            continue   # trop ancien pour être annoncé un jour : inutile de s'en souvenir
+        e = vus.setdefault(cle_vue(it), {})
+        e["vu"] = TODAY.isoformat()
+        if is_past(it) and it.get("precision") == "exact":
+            e["sorti"] = d.isoformat()
+
+
+def deja_sorti(e, it):
+    """La sortie a-t-elle déjà été annoncée ? (une vraie nouvelle date, plus de 10 jours après, compte comme une autre sortie)"""
+    s, d = parse_date((e or {}).get("sorti")), parse_date(it.get("date"))
+    return bool(s) and (not d or d <= s + timedelta(days=10))
 
 
 def artist_info(groupe, rows):
@@ -193,7 +226,7 @@ def main():
             json.dump({"items": cur}, f, ensure_ascii=False, indent=0)
         print("Premier passage : photo de départ enregistrée, aucune notification envoyée.")
         return
-    prev = {album_key(i["groupe"], i["album"]): i for i in prev_data.get("items", [])}
+    prev = {cle_vue(i): i for i in prev_data.get("items", [])}
     avant = prev_day(prev_data)  # « sorti » = pas encore sorti au passage précédent, sorti aujourd'hui
     known = {}
     coll, wish = load_json(COLL_FILE, []), load_json(WISH_FILE, [])
@@ -205,20 +238,29 @@ def main():
     exclus = set(badges.get("sorties_exclues", []))
     ignores = set(badges.get("groupes_ignores", []))
 
+    vus = load_json(VUS_FILE, None)
+    if vus is None:   # première fois : tout ce qui est connu ou déjà passé dans le journal est réputé annoncé
+        vus = {}
+        # (sauf ce qui vient de sortir depuis le passage précédent : à annoncer maintenant)
+        noter_vus(vus, [i for i in load_json(LOG_FILE, []) + list(prev.values()) if is_past(i, avant) or not is_past(i)])
+
     events = []
     for it in cur:
         k = album_key(it["groupe"], it["album"])
         if k in exclus or norm(it["groupe"]) in ignores:
             continue
-        old = prev.get(k)
-        if old is None:
+        old, e = prev.get(cle_vue(it)), vus.get(cle_vue(it))
+        d = parse_date(it.get("date"))
+        recent = not d or d >= TODAY - RATTRAPAGE
+        if old is None and e is None:
             # nouvelle entrée ; si elle est déjà sortie depuis longtemps, c'est un rattrapage, pas une annonce
-            d = parse_date(it.get("date"))
-            if d and d < TODAY - timedelta(days=45):
-                continue
-            events.append(("sorti" if is_past(it) else "annonce", it))
-        elif is_past(it) and not is_past(old, avant) and it.get("precision") == "exact":
+            if recent:
+                events.append(("sorti" if is_past(it) else "annonce", it))
+        elif (is_past(it) and it.get("precision") == "exact" and recent and not deja_sorti(e, it)
+              and (old is None or not is_past(old, avant))):
             events.append(("sorti", it))
+        elif old is None:
+            continue   # avait disparu et revient : déjà annoncée
         else:
             changes = []
             if (it.get("date") or "") != (old.get("date") or "") or (it.get("precision") or "") != (old.get("precision") or ""):
@@ -274,6 +316,12 @@ def main():
 
     with open(PREV_FILE, "w", encoding="utf-8") as f:
         json.dump({"jour": TODAY.isoformat(), "items": cur}, f, ensure_ascii=False, indent=0)
+    noter_vus(vus, cur)
+    oubli = (TODAY - timedelta(days=365)).isoformat()
+    vieux = (TODAY - 2 * RATTRAPAGE).isoformat()
+    vus = {k: e for k, e in vus.items() if e.get("vu", "") >= oubli and e.get("sorti", "9999") >= vieux}
+    with open(VUS_FILE, "w", encoding="utf-8") as f:
+        json.dump(vus, f, ensure_ascii=False, indent=0, sort_keys=True)
 
 
 if __name__ == "__main__":

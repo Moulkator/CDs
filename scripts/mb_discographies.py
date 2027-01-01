@@ -15,7 +15,7 @@ import time
 from datetime import date, timedelta
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from update_sorties import mb_get, deezer_get, norm, load_json, DATA  # noqa: E402
+from update_sorties import mb_get, deezer_get, norm, load_json, DATA, SansReponse, DEEZER_ETAT  # noqa: E402
 
 DOSSIER = os.path.join(DATA, "discos-mb")
 INDEX = os.path.join(DOSSIER, "_index.json")
@@ -107,8 +107,14 @@ def main():
                 break
         noms = {norm(a.get("groupe")): a for a in artists}
         conf = noms.get(k, {})
-        dz, dza = deezer_disco(conf.get("search") or conf.get("groupe") or k, conf.get("deezer_id"),
-                               {norm(g.get("title") or "") for g in rgs})
+        try:
+            dz, dza = deezer_disco(conf.get("search") or conf.get("groupe") or k, conf.get("deezer_id"),
+                                   {norm(g.get("title") or "") for g in rgs})
+        except SansReponse:   # on garde l'ancienne fiche plutôt que d'en écrire une sans pochettes
+            if DEEZER_ETAT["coupe"]:
+                print("  … Deezer ne répond pas, la suite au prochain passage")
+                break
+            continue
         data = {
             "mbid": cibles[k],
             "ma": ma,

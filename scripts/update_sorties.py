@@ -80,24 +80,40 @@ def mb_get(path, params, retries=3):
     return None
 
 
+class SansReponse(Exception):
+    """La source n'a pas répondu (panne, accès refusé, quota) — à ne pas confondre avec « rien trouvé »."""
+
+
+DEEZER_ETAT = {"echecs": 0, "coupe": False}
+
+
 def deezer_get(path, params=None, retries=3):
+    """Renvoie la réponse, None si Deezer répond « introuvable », et lève SansReponse s'il ne répond pas.
+    Après 5 échecs d'affilée (ex. 403 sur tout le passage, les 16 et 24/12/2026), on n'insiste plus."""
+    if DEEZER_ETAT["coupe"]:
+        raise SansReponse("Deezer")
     for attempt in range(retries):
         try:
             r = session.get(DEEZER + path, params=params or {}, timeout=30)
             r.raise_for_status()
             js = r.json()
             if isinstance(js, dict) and js.get("error"):
-                code = js["error"].get("code")
-                if code == 4:  # quota
+                if js["error"].get("code") in (4, 700):  # quota, service occupé
                     time.sleep(5)
                     continue
+                DEEZER_ETAT["echecs"] = 0
                 return None
+            DEEZER_ETAT["echecs"] = 0
             time.sleep(0.25)
             return js
-        except requests.RequestException as e:
+        except (requests.RequestException, ValueError) as e:
             print(f"  ! Deezer {path}: {e}", file=sys.stderr)
             time.sleep(2)
-    return None
+    DEEZER_ETAT["echecs"] += 1
+    if DEEZER_ETAT["echecs"] >= 5:
+        DEEZER_ETAT["coupe"] = True
+        print("!! Deezer ne répond plus : ignoré pour le reste de ce passage, les sorties déjà connues sont conservées", file=sys.stderr)
+    raise SansReponse("Deezer")
 
 
 def titles_match(found_titles, artist):
@@ -243,12 +259,13 @@ def parse_date(raw):
 # --------------------------------------------------------------------- Deezer
 
 def deezer_releases(artist):
+    """Renvoie la liste des sorties, ou None si la recherche ne renvoie aucun groupe du tout."""
     if artist.get("deezer_id"):
         hits = [{"id": artist["deezer_id"]}]
     else:
         js = deezer_get("/search/artist", {"q": artist["search"], "limit": 5})
         if not js or not js.get("data"):
-            return []
+            return None
         target = norm(artist["search"])
         hits = [a for a in js["data"] if norm(a.get("name", "")) == target and f"dz:{a.get('id')}" not in REFUSED]
     albums = None
@@ -420,7 +437,9 @@ def main():
         cur["refs"] = sorted(set(cur.get("refs", []) + item.get("refs", [])))
 
     n = len(artists)
-    failed = set()   # groupes dont MusicBrainz n'a pas répondu : on garde leurs sorties du passage précédent
+    failed = set()     # groupes dont MusicBrainz n'a pas répondu : on garde leurs sorties du passage précédent
+    failed_dz = set()  # pareil pour Deezer
+    avaient_dz = {norm(i.get("groupe", "")) for i in prev_by_key.values() if "deezer" in (i.get("source") or "")}
     for i, artist in enumerate(artists, 1):
         print(f"[{i}/{n}] {artist['groupe']}")
         try:
@@ -437,15 +456,27 @@ def main():
             failed.add(norm(artist["groupe"]))
             print(f"  ! MusicBrainz échec {artist['groupe']}: {e}", file=sys.stderr)
         try:
-            for it in deezer_releases(artist):
+            rels = deezer_releases(artist)
+            if rels is None and norm(artist["groupe"]) in avaient_dz:
+                raise SansReponse("recherche vide pour un groupe pourtant connu")
+            for it in rels or []:
                 add(it)
         except Exception as e:
-            print(f"  ! Deezer échec {artist['groupe']}: {e}", file=sys.stderr)
-    for k, it in prev_by_key.items():
-        if norm(it.get("groupe", "")) in failed and k not in merged:
-            merged[k] = it
-    if failed:
-        print(f"{len(failed)} groupe(s) sans réponse MusicBrainz ce passage, sorties précédentes reportées")
+            failed_dz.add(norm(artist["groupe"]))
+            if not DEEZER_ETAT["coupe"]:
+                print(f"  ! Deezer échec {artist['groupe']}: {e}", file=sys.stderr)
+    # une source muette n'efface rien : on reprend ce qu'elle avait donné la fois d'avant
+    limite = TODAY - timedelta(days=LOOKBACK_DAYS)
+    for it in prev_by_key.values():
+        g, src = norm(it.get("groupe", "")), (it.get("source") or "")
+        if not ((g in failed and "musicbrainz" in src) or (g in failed_dz and "deezer" in src)):
+            continue
+        d, _ = parse_date(it.get("date") or "")
+        if (d and d < limite) or (it.get("refs") and all(x in REFUSED for x in it["refs"])):
+            continue
+        add(dict(it))
+    if failed or failed_dz:
+        print(f"Sans réponse ce passage : {len(failed)} groupe(s) chez MusicBrainz, {len(failed_dz)} chez Deezer — sorties précédentes reportées")
         if i % 25 == 0:
             with open(CACHE_FILE, "w", encoding="utf-8") as f:
                 json.dump(cache, f, ensure_ascii=False, indent=1)
@@ -499,12 +530,15 @@ def main():
                 it["pochette"] = img
                 print(f"  ✓ pochette trouvée : {it['groupe']} — {it['album']}")
         if not it.get("duree") and it.get("deezer_id"):
-            detail = deezer_get(f"/album/{it['deezer_id']}")
+            try:
+                detail = deezer_get(f"/album/{it['deezer_id']}")
+            except SansReponse:
+                detail = None
             if detail and detail.get("duration") and detail.get("record_type") != "single":
                 it["duree"] = str(round(detail["duration"] / 60))
     items = sorted(items, key=lambda x: (x["date"] or "9999", norm(x["groupe"])))
     prev_n = len(previous.get("items", []))
-    if prev_n >= 100 and len(items) < 0.6 * prev_n and os.environ.get("FORCE_SORTIES") != "1":
+    if prev_n >= 100 and len(items) < 0.85 * prev_n and os.environ.get("FORCE_SORTIES") != "1":
         print(f"!! Seulement {len(items)} sorties contre {prev_n} au passage précédent : sources probablement défaillantes, fichier conservé tel quel (FORCE_SORTIES=1 pour forcer)", file=sys.stderr)
         with open(CACHE_FILE, "w", encoding="utf-8") as f:
             json.dump(cache, f, ensure_ascii=False, indent=1)
