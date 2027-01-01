@@ -778,29 +778,41 @@
 "date": "2017-05-17",
 "precision": "exact",
 "type": "album",
-"pochette": "https://cdn-images.dzcdn.net/images/cover/925e18ea1bf951a5f7154c32f2cd4a1b/500x500-000000-80-0-0.jpg",
-"source": "deezer+musicbrainz",
+"pochette": "https://coverartarchive.org/release-group/55534e75-a37d-4692-af0e-fd5c33f322aa/front-500",
+"source": "musicbrainz",
 "mb_rg": "55534e75-a37d-4692-af0e-fd5c33f322aa",
 "refs": [
-"dz:4421",
 "mb:ef58d4c9-0d40-42ba-bfab-9186c1483edd"
 ],
-"deezer_id": 321191537,
 "duree": "70"
 },
 {
 "groupe": "Blink-182",
-"album": "California (Deluxe)",
+"album": "California (Deluxe Edition)",
 "date": "2017-05-19",
 "precision": "exact",
 "type": "album",
-"pochette": "https://cdn-images.dzcdn.net/images/cover/9c849b28de4560c15d16688017f2756e/500x500-000000-80-0-0.jpg",
+"pochette": "https://cdn-images.dzcdn.net/images/cover/7122399c367c6364ff733adef21f5ddf/500x500-000000-80-0-0.jpg",
 "source": "deezer",
-"deezer_id": 53863102,
+"deezer_id": 906144932,
 "refs": [
 "dz:409"
 ],
 "duree": "73"
+},
+{
+"groupe": "Dragonforce",
+"album": "Reaching into Infinity (Special Edition)",
+"date": "2017-05-19",
+"precision": "exact",
+"type": "album",
+"pochette": "https://cdn-images.dzcdn.net/images/cover/90b4e65009e7e3b117167fb7fdbcf9b9/500x500-000000-80-0-0.jpg",
+"source": "deezer",
+"deezer_id": 15662804,
+"refs": [
+"dz:4421"
+],
+"duree": "70"
 },
 {
 "groupe": "Papa Roach",
@@ -1816,20 +1828,6 @@
 "duree": "57"
 },
 {
-"groupe": "Zgard",
-"album": "Within the Swirl of Black Vigor",
-"date": "2017-10-21",
-"precision": "exact",
-"type": "album",
-"pochette": "https://cdn-images.dzcdn.net/images/cover/d32d0353c5fca1dc3302ae2dbe4253a5/500x500-000000-80-0-0.jpg",
-"source": "deezer",
-"deezer_id": 50602742,
-"refs": [
-"dz:1845461"
-],
-"duree": "55"
-},
-{
 "groupe": "Justin(e)",
 "album": "06 72 43 58 15",
 "date": "2017-10-23",
@@ -2079,6 +2077,20 @@
 "dz:15730"
 ],
 "duree": "44"
+},
+{
+"groupe": "Sum 41",
+"album": "Half Hour Of Power",
+"date": "2017-12-08",
+"precision": "exact",
+"type": "ep",
+"pochette": "https://cdn-images.dzcdn.net/images/cover/88129fb972f8d18569c63c0e96867839/500x500-000000-80-0-0.jpg",
+"source": "deezer",
+"deezer_id": 52664872,
+"refs": [
+"dz:459"
+],
+"duree": "26"
 },
 {
 "groupe": "Hegemon",
@@ -3811,14 +3823,12 @@
 "date": "2018-10-26",
 "precision": "exact",
 "type": "album",
-"pochette": "https://cdn-images.dzcdn.net/images/cover/f905315589b13b81e061a338e8a5d394/500x500-000000-80-0-0.jpg",
-"source": "deezer+musicbrainz",
+"pochette": "https://coverartarchive.org/release-group/90524cc1-a37f-4076-9f8e-6c9473deb2b2/front-500",
+"source": "musicbrainz",
 "mb_rg": "90524cc1-a37f-4076-9f8e-6c9473deb2b2",
 "refs": [
-"dz:1212522",
 "mb:a885dbb0-f85e-4960-8f73-395e9ab6eb23"
 ],
-"deezer_id": 69832402,
 "duree": "55"
 },
 {
@@ -4351,6 +4361,20 @@
 "duree": "49"
 },
 {
+"groupe": "Sum 41",
+"album": "Chuck",
+"date": "2019-02-01",
+"precision": "exact",
+"type": "album",
+"pochette": "https://cdn-images.dzcdn.net/images/cover/c6a0130589841326372ac87c6924ed65/500x500-000000-80-0-0.jpg",
+"source": "deezer",
+"deezer_id": 85609322,
+"refs": [
+"dz:459"
+],
+"duree": "42"
+},
+{
 "groupe": "August Burns Red",
 "album": "Phantom Sessions",
 "date": "2019-02-08",
@@ -4552,20 +4576,6 @@
 ],
 "deezer_id": 80988002,
 "duree": "70"
-},
-{
-"groupe": "Zgard",
-"album": "Reclusion",
-"date": "2019-03-08",
-"precision": "exact",
-"type": "album",
-"pochette": "https://cdn-images.dzcdn.net/images/cover/52138442c426f8ab1cd80451cb503dbd/500x500-000000-80-0-0.jpg",
-"source": "deezer",
-"deezer_id": 88926932,
-"refs": [
-"dz:1845461"
-],
-"duree": "56"
 },
 {
 "groupe": "Fallujah",
@@ -5107,20 +5117,6 @@
 "duree": "59"
 },
 {
-"groupe": "Cradle of Filth",
-"album": "Live at Dynamo Open Air 1997",
-"date": "2019-05-31",
-"precision": "exact",
-"type": "album",
-"pochette": "https://cdn-images.dzcdn.net/images/cover/8c4909ba2047b9f103638c10cc4e650d/500x500-000000-80-0-0.jpg",
-"source": "deezer",
-"deezer_id": 101383492,
-"refs": [
-"dz:121"
-],
-"duree": "38"
-},
-{
 "groupe": "Nordjevel",
 "album": "Förslavad / Krigsmakt",
 "date": "2019-05-31",
@@ -5295,20 +5291,6 @@
 ],
 "deezer_id": 102842572,
 "duree": "36"
-},
-{
-"groupe": "Lordi",
-"album": "Recordead Live - Sextourcism In Z7",
-"date": "2019-07-26",
-"precision": "exact",
-"type": "album",
-"pochette": "https://cdn-images.dzcdn.net/images/cover/8e1a4450469c760593c09e9451e1f85e/500x500-000000-80-0-0.jpg",
-"source": "deezer",
-"deezer_id": 97882852,
-"refs": [
-"dz:3085"
-],
-"duree": "94"
 },
 {
 "groupe": "Noumena",
@@ -8496,22 +8478,6 @@
 ]
 },
 {
-"groupe": "Iotunn",
-"album": "Access All Worlds",
-"date": "2021-02-26",
-"precision": "exact",
-"type": "album",
-"pochette": "https://cdn-images.dzcdn.net/images/cover/b9a6c02c27a55e2a55cc9b9b6403fb4c/500x500-000000-80-0-0.jpg",
-"source": "deezer+musicbrainz",
-"mb_rg": "eea7a972-2e18-420a-9cd0-7af267fffb8a",
-"refs": [
-"dz:9968256",
-"mb:221026b4-4dbb-4ec9-8105-db847ecc97da"
-],
-"deezer_id": 191725792,
-"duree": "62"
-},
-{
 "groupe": "Kreator",
 "album": "Under the Guillotine",
 "date": "2021-02-26",
@@ -9044,13 +9010,11 @@
 "precision": "exact",
 "type": "album",
 "pochette": "https://cdn-images.dzcdn.net/images/cover/3d97ab98d333eceed59741222bd7b141/500x500-000000-80-0-0.jpg",
-"source": "deezer+musicbrainz",
+"source": "musicbrainz",
 "mb_rg": "a28b1230-5a6a-471a-b858-c05a5eb1d17b",
 "refs": [
-"dz:1845461",
 "mb:b47b4d33-7693-4fcb-a6f1-76bcc3ebee8b"
 ],
-"deezer_id": 216773942,
 "duree": "48"
 },
 {
@@ -12686,14 +12650,12 @@
 "date": "2023-02-17",
 "precision": "exact",
 "type": "ep",
-"pochette": "https://cdn-images.dzcdn.net/images/cover/6981e0937084e04ee6446a3e3e513c0f/500x500-000000-80-0-0.jpg",
-"source": "deezer+musicbrainz",
+"pochette": "https://coverartarchive.org/release-group/eab58af0-e2fb-4889-882a-0435fdc2fc1b/front-500",
+"source": "musicbrainz",
 "mb_rg": "eab58af0-e2fb-4889-882a-0435fdc2fc1b",
 "refs": [
-"dz:1212522",
 "mb:a885dbb0-f85e-4960-8f73-395e9ab6eb23"
 ],
-"deezer_id": 387041867,
 "duree": "15"
 },
 {
@@ -13851,20 +13813,6 @@
 "duree": "22"
 },
 {
-"groupe": "Sum 41",
-"album": "All the Good Shit",
-"date": "2023-11-03",
-"precision": "exact",
-"type": "album",
-"pochette": "https://cdn-images.dzcdn.net/images/cover/b5c014fb0e4a3ca57b4f9d0548797c17/500x500-000000-80-0-0.jpg",
-"source": "deezer",
-"deezer_id": 509509861,
-"refs": [
-"dz:459"
-],
-"duree": "56"
-},
-{
 "groupe": "Watain",
 "album": "Die in Fire - Live in Hell (Live In Stockholm 2022)",
 "date": "2023-11-03",
@@ -14746,20 +14694,6 @@
 ],
 "deezer_id": 520590632,
 "duree": "38"
-},
-{
-"groupe": "Lorelei",
-"album": "Lore of Lies",
-"date": "2024-04-03",
-"precision": "exact",
-"type": "album",
-"pochette": "https://cdn-images.dzcdn.net/images/cover/bd19327d01220aa9e34580d9d1fa2fcd/500x500-000000-80-0-0.jpg",
-"source": "deezer",
-"deezer_id": 8855337,
-"refs": [
-"dz:96268462"
-],
-"duree": "41"
 },
 {
 "groupe": "Korpiklaani",
@@ -15777,22 +15711,6 @@
 "dz:6456"
 ],
 "duree": "92"
-},
-{
-"groupe": "Iotunn",
-"album": "Kinship",
-"date": "2024-10-25",
-"precision": "exact",
-"type": "album",
-"pochette": "https://cdn-images.dzcdn.net/images/cover/eb8886596ca5b46737c909f8129cec03/500x500-000000-80-0-0.jpg",
-"source": "deezer+musicbrainz",
-"mb_rg": "95bde586-b5fc-44af-b840-be884a16ffb0",
-"refs": [
-"dz:9968256",
-"mb:221026b4-4dbb-4ec9-8105-db847ecc97da"
-],
-"deezer_id": 616484631,
-"duree": "68"
 },
 {
 "groupe": "Wintersun",
@@ -17837,20 +17755,6 @@
 "duree": "17"
 },
 {
-"groupe": "Iotunn",
-"album": "Waves over Copenhell (Live)",
-"date": "2026-01-09",
-"precision": "exact",
-"type": "album",
-"pochette": "https://cdn-images.dzcdn.net/images/cover/8977d6a3e335b4df3d79415cb00ab991/500x500-000000-80-0-0.jpg",
-"source": "deezer",
-"deezer_id": 830908511,
-"refs": [
-"dz:9968256"
-],
-"duree": "52"
-},
-{
 "groupe": "Carrion Vael",
 "album": "Slay Utterly",
 "date": "2026-01-16",
@@ -18864,6 +18768,20 @@
 "dz:5477836"
 ],
 "duree": "12"
+},
+{
+"groupe": "Sum 41",
+"album": "All Killer No Filler (25th Anniversary)",
+"date": "2026-07-24",
+"precision": "exact",
+"type": "album",
+"pochette": "https://cdn-images.dzcdn.net/images/cover/6f88ea5555bc942f55a7cadb3f9e9132/500x500-000000-80-0-0.jpg",
+"source": "deezer",
+"deezer_id": 1031243662,
+"refs": [
+"dz:459"
+],
+"duree": "46"
 },
 {
 "groupe": "Finsterforst",
