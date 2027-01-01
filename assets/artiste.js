@@ -26,10 +26,11 @@
   function getJSON(u){ return fetch(u+'?_='+Math.floor(Date.now()/60000)).then(function(r){ return r.ok?r.json():null; }).catch(function(){ return null; }); }
   function charger(){
     if(DATA) return Promise.resolve(DATA);
-    return Promise.all(['data/sorties.json','data/collection.json','data/wishlist.json','data/mes-badges.json','data/artists.json','data/mbid-cache.json'].map(getJSON)).then(function(r){
-      DATA={ sorties:(r[0]&&r[0].items)||[], coll:r[1]||[], wish:r[2]||[], badges:r[3]||{}, artists:r[4]||[], mbid:r[5]||{} }; return DATA;
+    return Promise.all([getJSON('data/sorties.json'),Sync.charger(),getJSON('data/artists.json'),getJSON('data/mbid-cache.json')]).then(function(r){
+      DATA={ sorties:(r[0]&&r[0].items)||[], coll:Sync.voir('collection'), wish:Sync.voir('wishlist'), badges:Sync.voir('badges'), artists:r[2]||[], mbid:r[3]||{} }; return DATA;
     });
   }
+  window.addEventListener('sync',function(){ DATA=null; }); // une donnée a changé : on relira au prochain panneau
   function owner(){ return document.body.classList.contains('owner'); }
 
   function fmtDate(d){ if(!d) return ''; d=String(d); var m=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
@@ -136,7 +137,7 @@
     function statut(liste,cle){ (liste||[]).forEach(function(r){ if(!r||norm(r.groupe)!==ng||!r.album) return; var k=tnorm(r.album)+'|';
       if(!par[k]) ajoute(r.album,{date:String(r.annee||'').slice(0,4), type:'album', cover:r.pochette||''}); if(par[k]) par[k].st[cle]=1; }); }
     statut(D.coll,'coll'); statut(D.wish,'wish');
-    var cmd=(D.badges.commandes||[]); try{ cmd=cmd.concat(JSON.parse(localStorage.getItem('commandes-v1')||'[]')); }catch(e){}
+    var cmd=(D.badges.commandes||[]);
     if(owner()) statut(cmd,'cmd');
     var couv={}; Object.keys(par).forEach(function(k){ var x=par[k]; if(x.cover && !/coverartarchive/.test(x.cover)){ var b=norm(String(x.titre).replace(/[\(\[].*$/,'')); if(b && !couv[b]) couv[b]=x.cover; } });
     Object.keys(par).forEach(function(k){ var x=par[k]; if(!x.cover || /coverartarchive/.test(x.cover)){ var b=norm(String(x.titre).replace(/[\(\[].*$/,'')); if(couv[b]) x.cover=couv[b]; } });
