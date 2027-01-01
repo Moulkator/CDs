@@ -1,5 +1,5 @@
 {
- "maj": "2027-01-01T14:32:56.139Z",
+ "maj": "2027-01-01T15:13:05.325Z",
  "statuts_sorties": {
   "black messiah|walls of vanaheim": "À écouter",
   "zmey gorynich|i": "À écouter",
@@ -5380,7 +5380,9 @@
    "video": true,
    "title": "Forlorn Citadel - An Oath Undone (Full Album Premiere)",
    "t": 1791898039089,
-   "bad": []
+   "bad": [],
+   "v": 4,
+   "partout": true
   },
   "@artist|inferi": {
    "channelId": "UCzEWBVA5BRN1w7ftZigyUag",
@@ -8103,28 +8105,7 @@
  "youtube_skip": [
   "J0vUqvfHQeQ"
  ],
- "commandes": [
-  {
-   "groupe": "Aether Realm",
-   "album": "Season of Bloodshed",
-   "date": "2026-12-19",
-   "style": "Melodic Death Metal",
-   "pays": "USA (Greenville)",
-   "annee": "2026",
-   "duree": "47",
-   "pochette": "https://cdn-images.dzcdn.net/images/cover/66c24688f6af97cf5a34835a8f24e3d9/500x500-000000-80-0-0.jpg"
-  },
-  {
-   "groupe": "Aether Realm",
-   "album": "Redneck Vikings from Hell",
-   "date": "2026-12-19",
-   "style": "Melodic Death Metal",
-   "pays": "USA (Greenville)",
-   "annee": "2020",
-   "duree": "",
-   "pochette": "https://cdn-images.dzcdn.net/images/cover/55dfda06f0180371ad8a6f66e7798dee/250x250-000000-80-0-0.jpg"
-  }
- ],
+ "commandes": [],
  "achetes": [
   {
    "groupe": "Ereb Altor",
@@ -8263,6 +8244,50 @@
    "duree": "50",
    "pochette": "https://cdn-images.dzcdn.net/images/cover/792bc1065226f0f9c39a40e30f3dff85/500x500-000000-80-0-0.jpg",
    "historique": "Commandé le 21 nov. 2026, reçu le 7 déc. 2026",
+   "pending_review": "1",
+   "review_reason": "reçu après commande ; à compléter",
+   "langue": "",
+   "duree_verifiee": "",
+   "note": "",
+   "preview": "",
+   "auto_confidence": "",
+   "auto_source": "",
+   "auto_fields": "",
+   "manual_verified": ""
+  },
+  {
+   "groupe": "Aether Realm",
+   "album": "Redneck Vikings from Hell",
+   "style": "Melodic Death Metal",
+   "pays": "USA (Greenville)",
+   "annee": "2020",
+   "duree": "",
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/55dfda06f0180371ad8a6f66e7798dee/250x250-000000-80-0-0.jpg",
+   "historique": "Commandé le 19 déc. 2026, reçu le 1 janv. 2027",
+   "commande_le": "2026-12-19",
+   "recu_le": "2027-01-01",
+   "pending_review": "1",
+   "review_reason": "reçu après commande ; à compléter",
+   "langue": "",
+   "duree_verifiee": "",
+   "note": "",
+   "preview": "",
+   "auto_confidence": "",
+   "auto_source": "",
+   "auto_fields": "",
+   "manual_verified": ""
+  },
+  {
+   "groupe": "Aether Realm",
+   "album": "Season of Bloodshed",
+   "style": "Melodic Death Metal",
+   "pays": "USA (Greenville)",
+   "annee": "2026",
+   "duree": "47",
+   "pochette": "https://cdn-images.dzcdn.net/images/cover/66c24688f6af97cf5a34835a8f24e3d9/500x500-000000-80-0-0.jpg",
+   "historique": "Commandé le 19 déc. 2026, reçu le 1 janv. 2027",
+   "commande_le": "2026-12-19",
+   "recu_le": "2027-01-01",
    "pending_review": "1",
    "review_reason": "reçu après commande ; à compléter",
    "langue": "",
@@ -9032,11 +9057,11 @@
   "Heidevolk",
   "Wolfheart",
   "Vanir",
-  "Satyricon",
-  "Old Man's Child",
   "Mors Principium Est",
   "Before the Dawn",
+  "Satyricon",
   "Primordial",
+  "Old Man's Child",
   "Elvenking",
   "Be'lakor",
   "Enslaved",
@@ -9057,11 +9082,9 @@
   "Abbath",
   "van Canto",
   "Graveworm",
-  "PATRIARKH",
   "Battlelore",
   "Agathodaimon",
   "Eternal Tears of Sorrow",
-  "Dark Funeral",
   "Bloodred Hourglass",
   "In Mourning",
   "Sentenced",
@@ -9074,6 +9097,8 @@
   "Tryglav",
   "Nevermore",
   "Debauchery",
-  "Fractal Gates"
+  "Fractal Gates",
+  "Moonspell",
+  "Marianas Rest"
  ]
 }
