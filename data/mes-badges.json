@@ -1,5 +1,5 @@
 {
- "maj": "2027-01-01T13:47:57.224Z",
+ "maj": "2027-01-01T14:32:56.139Z",
  "statuts_sorties": {
   "black messiah|walls of vanaheim": "À écouter",
   "zmey gorynich|i": "À écouter",
@@ -5380,9 +5380,7 @@
    "video": true,
    "title": "Forlorn Citadel - An Oath Undone (Full Album Premiere)",
    "t": 1791898039089,
-   "bad": [],
-   "v": 4,
-   "partout": true
+   "bad": []
   },
   "@artist|inferi": {
    "channelId": "UCzEWBVA5BRN1w7ftZigyUag",
@@ -9034,11 +9032,11 @@
   "Heidevolk",
   "Wolfheart",
   "Vanir",
+  "Satyricon",
+  "Old Man's Child",
   "Mors Principium Est",
   "Before the Dawn",
-  "Satyricon",
   "Primordial",
-  "Old Man's Child",
   "Elvenking",
   "Be'lakor",
   "Enslaved",
@@ -9059,9 +9057,11 @@
   "Abbath",
   "van Canto",
   "Graveworm",
+  "PATRIARKH",
   "Battlelore",
   "Agathodaimon",
   "Eternal Tears of Sorrow",
+  "Dark Funeral",
   "Bloodred Hourglass",
   "In Mourning",
   "Sentenced",
@@ -9074,8 +9074,6 @@
   "Tryglav",
   "Nevermore",
   "Debauchery",
-  "Fractal Gates",
-  "Moonspell",
-  "Marianas Rest"
+  "Fractal Gates"
  ]
 }
