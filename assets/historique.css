@@ -73,3 +73,22 @@ body.owner.collection-mode:not(.editing-mode) #ajoutsBtn{display:inline-block}
 @media (min-width:641px) and (max-width:1500px){#topnav .owner.on .lbl{display:none}#topnav .navlinks{gap:2px}#topnav .navlinks a{padding:8px 9px}}
 /* fiche d'un album sur téléphone : ne déborde plus à droite */
 @media (max-width:640px){#albumModal .form-grid{grid-template-columns:minmax(0,1fr)}#albumModal .form-grid>*{min-width:0}#albumModal .fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#albumModal .fields label,#albumModal .cover-box label{min-width:0}#albumModal input,#albumModal textarea{width:100%;min-width:0;max-width:100%}#albumModal .cover-preview{max-width:220px;margin-left:auto;margin-right:auto}}
+/* fenêtre de provenance (assets/provenance.js) */
+#provFen{width:min(460px,calc(100vw - 24px));margin:12vh auto auto;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--text);box-shadow:0 20px 60px rgba(0,0,0,.6);font-size:.9rem;max-height:84vh;overflow:auto}
+#provFen::backdrop{background:rgba(8,9,12,.78)}
+@media (max-width:640px){#provFen{margin-top:7vh;padding:16px}}
+.pv-tete{display:flex;gap:12px;align-items:center;margin-bottom:16px}
+.pv-titre{font-weight:800;font-size:1.05rem;margin-bottom:3px}
+.pv-champ{display:block;font-weight:600;font-size:.84rem}
+.pv-champ .aj-mut{font-weight:400}
+.pv-champ input{display:block;width:100%;margin-top:6px;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-family:inherit;font-size:16px;color-scheme:dark}
+.pv-champ input:focus{outline:2px solid var(--gold);outline-offset:0;border-color:transparent}
+.pv-chips{justify-content:flex-start;margin:10px 0 16px}
+.pv-dl{display:flex;gap:8px;align-items:stretch;margin-top:6px}
+.pv-dl input{margin-top:0;flex:1 1 auto;width:auto;min-width:0}
+.pv-dl .h-plus{margin-top:0;flex:0 0 auto}
+.pv-info{margin:12px 0 0;font-size:.82rem}
+.pv-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+.pv-actions button{font-family:inherit;font-weight:700;font-size:.92rem;border-radius:10px;padding:12px 18px;cursor:pointer}
+.pv-non{border:1px solid var(--line);background:var(--panel2);color:var(--text)}
+.pv-oui{border:0;background:linear-gradient(135deg,var(--gold),#e0b94a);color:#0c0e11}

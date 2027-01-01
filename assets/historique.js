@@ -25,7 +25,7 @@
   var filtreAj='tout';
   // ce que dit le champ « Historique » en plus des dates déjà affichées : la provenance
   function provenance(x){ var h=String(x.r.historique||''), ote=function(mot,iso){ h=h.replace(new RegExp(mot+'\\s+le\\s+'+RE_DATE,'i'),function(m){ return !iso||dateApres(m,mot)===iso?' ':m; }); };
-    if(x.cmd){ ote('command[ée]e?'); ote('re[çc]ue?'); } ote('achet[ée]e?',x.date); return h.replace(/\s+/g,' ').replace(/^[\s,;·–—-]+|[\s,;·–—-]+$/g,''); }
+    if(x.cmd){ ote('command[ée]e?'); ote('re[çc]ue?'); } else ote('re[çc]ue?',x.date); ote('achet[ée]e?',x.date); return h.replace(/\s+/g,' ').replace(/^[\s,;·–—-]+|[\s,;·–—-]+$/g,''); }
   function ligneAjout(x,i){
     var r=x.r, info='', p=provenance(x), n=String(r.note||'').trim();
     if(x.attente){ var att=x.cmd?jours(x.cmd,Sync.aujourdhui()):0; info='🛒 Commandé le '+esc(fmt(x.cmd))+' · <b class="aj-att">en attente'+(att>0?' depuis '+pluriel(att,'jour'):'')+'</b>'; }
