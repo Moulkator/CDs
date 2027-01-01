@@ -23,25 +23,31 @@
     return out.sort(function(a,b){ return a.date<b.date?1:a.date>b.date?-1:0; }); }
 
   var filtreAj='tout';
-  function ligneAjout(x){
-    var r=x.r, h=String(r.historique||'').trim(), info='';
-    if(x.attente){ var n=x.cmd?jours(x.cmd,Sync.aujourdhui()):0; info='🛒 Commandé le '+esc(fmt(x.cmd))+' · <b class="aj-att">en attente'+(n>0?' depuis '+pluriel(n,'jour'):'')+'</b>'; }
+  // ce que dit le champ « Historique » en plus des dates déjà affichées : la provenance
+  function provenance(x){ var h=String(x.r.historique||''), ote=function(mot,iso){ h=h.replace(new RegExp(mot+'\\s+le\\s+'+RE_DATE,'i'),function(m){ return !iso||dateApres(m,mot)===iso?' ':m; }); };
+    if(x.cmd){ ote('command[ée]e?'); ote('re[çc]ue?'); } ote('achet[ée]e?',x.date); return h.replace(/\s+/g,' ').replace(/^[\s,;·–—-]+|[\s,;·–—-]+$/g,''); }
+  function ligneAjout(x,i){
+    var r=x.r, info='', p=provenance(x), n=String(r.note||'').trim();
+    if(x.attente){ var att=x.cmd?jours(x.cmd,Sync.aujourdhui()):0; info='🛒 Commandé le '+esc(fmt(x.cmd))+' · <b class="aj-att">en attente'+(att>0?' depuis '+pluriel(att,'jour'):'')+'</b>'; }
     else if(x.cmd && x.recu){ var j=jours(x.cmd,x.recu); info='🛒 Commandé le '+esc(fmt(x.cmd))+' <span class="aj-fl">→</span> 📦 reçu le '+esc(fmt(x.recu))+(j>0?' <span class="aj-mut">('+pluriel(j,'jour')+')</span>':''); }
-    else { info='📀 Ajouté le '+esc(fmt(x.date)); if(h && h!=='Acheté le '+fmt(x.date)) info+='<br><span class="aj-mut">'+esc(h)+'</span>'; }
-    return '<div class="aj-row"><div class="aj-cov">'+(r.pochette?'<img src="'+esc(r.pochette)+'" alt="" loading="lazy" data-g="'+esc(r.groupe)+'" data-a="'+esc(r.album)+'">':'♫')+'</div><div class="aj-txt"><div class="aj-t">'+esc(r.album)+'</div><div class="aj-g">'+esc(r.groupe)+'</div><div class="aj-i">'+info+'</div></div></div>'; }
+    else info='📀 Ajouté le '+esc(fmt(x.date));
+    info+=p?'<div class="aj-prov">'+esc(p)+'</div>':'<div><button type="button" class="aj-plus" data-i="'+i+'">＋ Ajouter la provenance</button></div>';
+    if(n) info+='<div class="aj-mut aj-note">📝 '+esc(n)+'</div>';
+    return '<div class="aj-row"><div class="aj-cov">'+(r.pochette?'<img src="'+esc(r.pochette)+'" alt="" loading="lazy" data-g="'+esc(r.groupe)+'" data-a="'+esc(r.album)+'">':'♫')+'</div><div class="aj-txt"><div class="aj-t">'+esc(r.album)+'</div><div class="aj-g">'+esc(r.groupe)+'</div><div class="aj-i">'+info+'</div></div><button type="button" class="aj-mod" data-i="'+i+'" title="Modifier cet album" aria-label="Modifier '+esc(r.album)+'">✎</button></div>'; }
   function rendreAjouts(){
     var tous=ajouts(), cmds=tous.filter(function(x){ return !!x.cmd; }), autres=tous.filter(function(x){ return !x.cmd; }), l=filtreAj==='cmd'?cmds:filtreAj==='autres'?autres:tous, att=l.filter(function(x){ return x.attente; }), faits=l.filter(function(x){ return !x.attente; });
     $('ajChips').innerHTML=[['tout','Tout',tous.length],['cmd','Commandes',cmds.length],['autres','Autres ajouts',autres.length]].map(function(c){ return '<button type="button" class="h-chip'+(filtreAj===c[0]?' on':'')+'" data-f="'+c[0]+'">'+c[1]+' <span>'+c[2]+'</span></button>'; }).join('');
-    var html=att.length?'<h3 class="h-jour">En attente de réception</h3><div class="aj-liste">'+att.map(ligneAjout).join('')+'</div>':'', mois='';
-    faits.forEach(function(x){ var m=x.date.slice(0,7); if(m!==mois){ if(mois) html+='</div>'; mois=m; var t=LONGS[+m.slice(5)-1]; html+='<h3 class="h-jour">'+t.charAt(0).toUpperCase()+t.slice(1)+' '+m.slice(0,4)+'</h3><div class="aj-liste">'; } html+=ligneAjout(x); });
+    var html=att.length?'<h3 class="h-jour">En attente de réception</h3><div class="aj-liste">'+att.map(function(x){ return ligneAjout(x,tous.indexOf(x)); }).join('')+'</div>':'', mois='';
+    faits.forEach(function(x){ var m=x.date.slice(0,7); if(m!==mois){ if(mois) html+='</div>'; mois=m; var t=LONGS[+m.slice(5)-1]; html+='<h3 class="h-jour">'+t.charAt(0).toUpperCase()+t.slice(1)+' '+m.slice(0,4)+'</h3><div class="aj-liste">'; } html+=ligneAjout(x,tous.indexOf(x)); });
     if(mois) html+='</div>';
     $('ajListe').innerHTML=html||'<div class="h-vide">Rien pour ce filtre.</div>';
+    Array.prototype.forEach.call($('ajListe').querySelectorAll('.aj-mod,.aj-plus'),function(b){ b.addEventListener('click',function(){ var x=tous[+b.getAttribute('data-i')]; ListesAPI.modifier(x.r,{commande:x.attente, provenance:b.classList.contains('aj-plus')}); }); });
     Array.prototype.forEach.call($('ajChips').children,function(b){ b.addEventListener('click',function(){ filtreAj=b.getAttribute('data-f'); rendreAjouts(); }); }); }
   function fermerAjouts(){ $('ajoutsModal').classList.remove('show'); }
   $('ajoutsBtn').addEventListener('click',function(){ rendreAjouts(); $('ajoutsModal').classList.add('show'); $('ajoutsModal').scrollTop=0; });
   $('ajoutsClose').addEventListener('click',fermerAjouts);
   $('ajoutsModal').addEventListener('click',function(e){ if(e.target===$('ajoutsModal')) fermerAjouts(); });
-  document.addEventListener('keydown',function(e){ if(e.key==='Escape') fermerAjouts(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape' && !$('albumModal').classList.contains('show')) fermerAjouts(); });
   window.addEventListener('hashchange',fermerAjouts);
 
   /* ============================================================ Page Historique */

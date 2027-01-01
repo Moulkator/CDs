@@ -42,7 +42,8 @@ body.has-mp #pageHistorique .wrap{padding-bottom:calc(var(--mp-h,90px) + 32px)}
 .h-vide{text-align:center;color:var(--muted);padding:22px 0;font-size:.9rem}
 
 #ajoutsBtn{display:none}
-body.owner.collection-mode #ajoutsBtn{display:inline-block}
+body.owner.collection-mode:not(.editing-mode) #ajoutsBtn{display:inline-block}
+#pageLists #albumModal{z-index:65} /* la fiche s'ouvre par-dessus « Derniers ajouts » */
 #ajoutsModal .panel{max-width:760px;min-height:auto;border:1px solid var(--line);margin-top:22px;padding:18px;border-radius:16px}
 .aj-liste{display:flex;flex-direction:column;gap:8px}
 .aj-row{display:flex;gap:12px;align-items:center;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:8px}
@@ -55,6 +56,12 @@ body.owner.collection-mode #ajoutsBtn{display:inline-block}
 .aj-mut{color:var(--muted)}
 .aj-fl{color:var(--muted)}
 .aj-att{color:#e0b94a}
+.aj-prov{color:#e0b94a;overflow-wrap:anywhere}
+.aj-note{overflow-wrap:anywhere}
+.aj-plus{border:0;background:none;color:var(--muted);padding:4px 0;font-family:inherit;font-size:.8rem;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px}
+.aj-plus:hover{color:var(--gold)}
+.aj-mod{flex:0 0 auto;align-self:center;width:40px;height:40px;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:10px;font-size:1.05rem;cursor:pointer}
+.aj-mod:hover{border-color:var(--gold);color:var(--gold)}
 @media (max-width:640px){#pageHistorique h1{font-size:1.35rem}#ajoutsModal h2{font-size:1.15rem}#ajoutsModal .toolbar{flex-wrap:nowrap}#ajoutsModal .toolbar-right{flex:0 0 auto}}
 /* accès à l'historique, à côté du bouton Propriétaire */
 #topnav .histo{border:1px solid #2a2f3a;background:#1c2028;color:#e8e4da;border-radius:999px;padding:7px 10px;font-size:.8rem;font-weight:600;text-decoration:none;white-space:nowrap}
@@ -64,3 +71,5 @@ body.owner.collection-mode #ajoutsBtn{display:inline-block}
 @media (min-width:1500px){#topnav .histo .lbl{display:inline}}
 /* écrans moyens : on resserre la barre pour que « Rechercher » reste visible */
 @media (min-width:641px) and (max-width:1500px){#topnav .owner.on .lbl{display:none}#topnav .navlinks{gap:2px}#topnav .navlinks a{padding:8px 9px}}
+/* fiche d'un album sur téléphone : ne déborde plus à droite */
+@media (max-width:640px){#albumModal .form-grid{grid-template-columns:minmax(0,1fr)}#albumModal .form-grid>*{min-width:0}#albumModal .fields{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}#albumModal .fields label,#albumModal .cover-box label{min-width:0}#albumModal input,#albumModal textarea{width:100%;min-width:0;max-width:100%}#albumModal .cover-preview{max-width:220px;margin-left:auto;margin-right:auto}}
